@@ -230,13 +230,7 @@
 "settings.version" = "Version";
 
 /** Search **/
-"search.empty.message" = "Find passwords, cards and 2FA codes by name, username or website.";
-"search.empty.title" = "Search for things";
 "search.find" = "Find";
-"search.prompt" = "Passwords, cards and 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Passwords";
-"search.title" = "Search";
 
 /** Import **/
 "import.button" = "Import Passwords";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Cards";
 "cards.title" = "Cards";
-"search.section.cards" = "Cards";
 "cards.createItem" = "New Card";
 "cards.empty.title" = "No cards";
 "cards.search.prompt" = "Search cards";
+"codes.search.prompt" = "Search 2FA";
 "cards.delete.title" = "Delete Card?";
 "cards.copyNumber" = "Copy Card Number";
 "card.field.holder" = "Cardholder";

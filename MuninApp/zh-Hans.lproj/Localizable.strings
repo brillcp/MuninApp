@@ -230,13 +230,7 @@
 "settings.version" = "版本";
 
 /** Search **/
-"search.empty.message" = "按名称、用户名或网站查找密码、卡片和 2FA 代码。";
-"search.empty.title" = "搜索";
 "search.find" = "查找";
-"search.prompt" = "密码、卡片和 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "密码";
-"search.title" = "搜索";
 
 /** Import **/
 "import.button" = "导入密码";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "卡片";
 "cards.title" = "卡片";
-"search.section.cards" = "卡片";
 "cards.createItem" = "新建卡片";
 "cards.empty.title" = "没有卡片";
 "cards.search.prompt" = "搜索卡片";
+"codes.search.prompt" = "搜索 2FA";
 "cards.delete.title" = "删除卡片？";
 "cards.copyNumber" = "拷贝卡号";
 "card.field.holder" = "持卡人";

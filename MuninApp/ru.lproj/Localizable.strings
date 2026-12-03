@@ -230,13 +230,7 @@
 "settings.version" = "Версия";
 
 /** Search **/
-"search.empty.message" = "Ищите пароли, карты и коды 2FA по названию, имени пользователя или сайту.";
-"search.empty.title" = "Поиск";
 "search.find" = "Найти";
-"search.prompt" = "Пароли, карты и 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Пароли";
-"search.title" = "Поиск";
 
 /** Import **/
 "import.button" = "Импортировать пароли";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Карты";
 "cards.title" = "Карты";
-"search.section.cards" = "Карты";
 "cards.createItem" = "Новая карта";
 "cards.empty.title" = "Нет карт";
 "cards.search.prompt" = "Поиск карт";
+"codes.search.prompt" = "Поиск 2FA";
 "cards.delete.title" = "Удалить карту?";
 "cards.copyNumber" = "Скопировать номер карты";
 "card.field.holder" = "Владелец карты";

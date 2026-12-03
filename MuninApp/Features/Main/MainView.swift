@@ -3,24 +3,23 @@ import SwiftUI
 /// The root view of the unlocked app, with a sidebar on macOS and iPad and a
 /// tab bar on iPhone.
 ///
-/// The main section holds the vault, 2FA, and cards tabs. On iOS, Settings and Search
-/// are tabs too; on macOS, the sidebar is a fixed ``MainSidebar``, and
-/// Settings is a separate window opened from the user's initials at its
-/// bottom. On iOS, the Search tab sits at the trailing edge of the tab bar and
-/// opens passwords in its own navigation stack.
+/// The main section holds the vault, 2FA, and cards tabs, each with its own
+/// search field. On iOS, Settings is a tab too; on macOS, the sidebar is a
+/// fixed ``MainSidebar``, and Settings is a separate window opened from the
+/// user's initials at its bottom.
 struct MainView: View {
     /// The vault session, used to hold the AutoFill guide while a new recovery
     /// key is shown.
     @Environment(VaultSession.self) private var session
-    /// The vault model shared by the vault, Search, and the macOS menu bar.
+    /// The vault model shared by the vault and the macOS menu bar.
     @Environment(VaultViewModel.self) private var vaultModel
     /// The subscription state, used to show the paywall while the vault is read-only.
     @Environment(SubscriptionManager.self) private var subscriptions
     /// The AutoFill setup state, used to present the setup guide.
     @Environment(AutoFillSetup.self) private var autoFill
-    /// The 2FA model shared by the 2FA and Search tabs.
+    /// The 2FA model, which receives accounts from `otpauth` links.
     @Environment(TwoFactorViewModel.self) private var twoFactorModel
-    /// The cards model shared by the Cards and Search tabs.
+    /// The cards model, whose save failures show an alert here.
     @Environment(CardsViewModel.self) private var cardsModel
 
     /// The selected section, which ⌘1, ⌘2, and ⌘3 also change on macOS.
@@ -69,7 +68,6 @@ struct MainView: View {
                 Text(message)
             }
             #if os(iOS)
-            .tabViewSearchActivation(.searchTabSelection)
             .scrollIndicators(.never)
             #else
             .focusedSceneValue(\.mainSection, $selection)
@@ -86,8 +84,6 @@ extension MainView {
         case twoFactor
         /// The stored cards.
         case cards
-        /// Search, on iOS.
-        case search
         /// Settings, on iOS.
         case settings
     }
@@ -133,9 +129,6 @@ private extension MainView {
                     SettingsView()
                         .leadingNavigationTitle("settings.title")
                 }
-            }
-            Tab(value: Section.search, role: .search) {
-                SearchView(vaultModel: vaultModel, twoFactorModel: twoFactorModel, cardsModel: cardsModel)
             }
         }
         .tabViewStyle(.sidebarAdaptable)

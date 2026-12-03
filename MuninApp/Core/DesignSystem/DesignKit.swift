@@ -58,8 +58,6 @@ nonisolated enum DesignKit {
         static let cards = "creditcard"
         /// Settings.
         static let settings = "gearshape"
-        /// Search.
-        static let search = "magnifyingglass"
 
         // MARK: Actions
         /// Add a 2FA account.

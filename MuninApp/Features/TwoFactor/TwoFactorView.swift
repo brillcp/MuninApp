@@ -26,7 +26,7 @@ struct TwoFactorView: View {
     @State private var importMessage: String?
 
     /// The view model that loads, adds, and deletes accounts.
-    let viewModel: TwoFactorViewModel
+    @Bindable var viewModel: TwoFactorViewModel
 
     var body: some View {
         NavigationStack {
@@ -36,6 +36,7 @@ struct TwoFactorView: View {
                         errorMessage: viewModel.items.isEmpty ? viewModel.errorMessage : nil,
                         isEmpty: viewModel.items.isEmpty && viewModel.undecryptableCount == 0,
                         hasLoaded: viewModel.hasLoaded,
+                        searchText: viewModel.visibleItems.isEmpty ? viewModel.searchText : nil,
                         onRetry: { Task { await viewModel.refresh() } },
                         onAdd: { isAdding = true }
                     )
@@ -44,6 +45,7 @@ struct TwoFactorView: View {
                 .leadingNavigationTitle("codes.title", subtitle: Text(LocalizedKey("codes.subtitle", viewModel.items.count)), showsLockButton: true)
                 .navigationSplitViewStyle(.prominentDetail)
                 .toolbar { toolbarContent }
+                .searchable(text: $viewModel.searchText, placement: .list, prompt: "codes.search.prompt")
                 .safeAreaInset(edge: .bottom) {
                     SubscriptionBanners()
                 }

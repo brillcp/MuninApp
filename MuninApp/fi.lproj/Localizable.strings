@@ -230,13 +230,7 @@
 "settings.version" = "Versio";
 
 /** Search **/
-"search.empty.message" = "Etsi salasanoja, kortteja ja 2FA-koodeja nimen, käyttäjänimen tai verkkosivuston perusteella.";
-"search.empty.title" = "Haku";
 "search.find" = "Etsi";
-"search.prompt" = "Salasanat, kortit ja 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Salasanat";
-"search.title" = "Haku";
 
 /** Import **/
 "import.button" = "Tuo salasanoja";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Kortit";
 "cards.title" = "Kortit";
-"search.section.cards" = "Kortit";
 "cards.createItem" = "Uusi kortti";
 "cards.empty.title" = "Ei kortteja";
 "cards.search.prompt" = "Hae kortteja";
+"codes.search.prompt" = "Hae 2FA";
 "cards.delete.title" = "Poistetaanko kortti?";
 "cards.copyNumber" = "Kopioi kortin numero";
 "card.field.holder" = "Kortinhaltija";

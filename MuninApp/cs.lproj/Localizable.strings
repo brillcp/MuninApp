@@ -230,13 +230,7 @@
 "settings.version" = "Verze";
 
 /** Search **/
-"search.empty.message" = "Hledejte hesla, karty a kódy 2FA podle názvu, uživatelského jména nebo webu.";
-"search.empty.title" = "Hledat";
 "search.find" = "Najít";
-"search.prompt" = "Hesla, karty a 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Hesla";
-"search.title" = "Hledat";
 
 /** Import **/
 "import.button" = "Importovat hesla";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Karty";
 "cards.title" = "Karty";
-"search.section.cards" = "Karty";
 "cards.createItem" = "Nová karta";
 "cards.empty.title" = "Žádné karty";
 "cards.search.prompt" = "Hledat karty";
+"codes.search.prompt" = "Hledat 2FA";
 "cards.delete.title" = "Smazat kartu?";
 "cards.copyNumber" = "Kopírovat číslo karty";
 "card.field.holder" = "Držitel karty";

@@ -22,6 +22,7 @@ struct AutoFillView: View {
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button(role: .cancel, action: model.cancel)
+                            .tint(.primary)
                     }
                 }
         }

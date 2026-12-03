@@ -230,13 +230,7 @@
 "settings.version" = "Версія";
 
 /** Search **/
-"search.empty.message" = "Знаходьте паролі, картки та коди 2FA за назвою, іменем користувача або сайтом.";
-"search.empty.title" = "Шукайте що завгодно";
 "search.find" = "Знайти";
-"search.prompt" = "Паролі, картки та 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Паролі";
-"search.title" = "Пошук";
 
 /** Import **/
 "import.button" = "Імпортувати паролі";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Картки";
 "cards.title" = "Картки";
-"search.section.cards" = "Картки";
 "cards.createItem" = "Нова картка";
 "cards.empty.title" = "Немає карток";
 "cards.search.prompt" = "Пошук карток";
+"codes.search.prompt" = "Пошук 2FA";
 "cards.delete.title" = "Видалити картку?";
 "cards.copyNumber" = "Скопіювати номер картки";
 "card.field.holder" = "Власник картки";

@@ -4,6 +4,11 @@ import UniformTypeIdentifiers
 /// A view that shows the password list and the selected password's detail,
 /// and handles creating, editing, deleting, and importing passwords.
 struct VaultView: View {
+    #if os(iOS)
+    /// The horizontal size class. In a compact width, the detail opens in a
+    /// sheet instead of a column.
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
     /// The subscription status; without a subscription, the vault is read-only.
     @Environment(SubscriptionManager.self) private var subscriptions
     /// The AutoFill status, which shows a banner while AutoFill is off.
@@ -30,6 +35,8 @@ struct VaultView: View {
     /// The item shown in the detail panel on macOS. It persists after
     /// deselection so the panel animates out with its content.
     @State private var panelItem: PasswordItem?
+    /// The password open in a sheet on iOS in a compact width, such as on iPhone.
+    @State private var sheetItem: PasswordItem?
 
     /// The passwords and their selection.
     @Bindable var viewModel: VaultViewModel
@@ -126,8 +133,9 @@ private extension VaultView {
     /// panel closes, `panelItem` keeps the last item so its content animates
     /// out with it.
     ///
-    /// On iOS, a `NavigationSplitView` pushes the detail when a row is tapped
-    /// on iPhone.
+    /// On iOS in a compact width, such as on iPhone, tapping a row opens the
+    /// detail in a sheet at half height, which can be pulled up to full height.
+    /// In a regular width, the detail is a `NavigationSplitView` column.
     @ViewBuilder
     var columns: some View {
         #if os(macOS)
@@ -145,12 +153,26 @@ private extension VaultView {
                 .animation(DesignKit.Motion.quickBouncy, value: isDetailVisible)
         }
         #else
-        NavigationSplitView {
-            listColumn
-        } detail: {
-            PasswordDetail(item: viewModel.selectedItem, viewModel: viewModel)
+        if horizontalSizeClass == .compact {
+            NavigationStack {
+                listColumn
+            }
+            .sheet(item: $sheetItem) { item in
+                PasswordDetail(item: viewModel.items.first { $0.id == item.id }, viewModel: viewModel, isInSheet: true)
+            }
+        } else {
+            NavigationSplitView {
+                listColumn
+            } detail: {
+                PasswordDetail(item: viewModel.selectedItem, viewModel: viewModel)
+            }
         }
         #endif
+    }
+
+    /// Opens a password in the sheet, on iOS in a compact width.
+    func openSheet(_ item: PasswordItem) {
+        sheetItem = item
     }
 
     /// The list's navigation chrome: the title, the toolbar, and on macOS, the
@@ -162,7 +184,8 @@ private extension VaultView {
         VaultPasswordList(
             viewModel: viewModel,
             pendingDeletion: $pendingDeletion,
-            onEdit: startEditing
+            onEdit: startEditing,
+            onOpen: openSheet
         )
         .leadingNavigationTitle("vault.title", subtitle: Text(LocalizedKey("vault.subtitle", viewModel.items.count)), showsLockButton: true)
         .toolbar { toolbarContent }
@@ -173,6 +196,7 @@ private extension VaultView {
                 }
             }
         }
+        .searchable(text: $viewModel.searchText, placement: .list, prompt: "vault.search.prompt")
         #if os(macOS)
         .dropDestination(for: URL.self) { urls, _ in
             guard !subscriptions.isReadOnly,
@@ -180,7 +204,6 @@ private extension VaultView {
             prepareImport(from: url)
             return true
         }
-        .searchable(text: $viewModel.searchText, prompt: "vault.search.prompt")
         .searchFocused($isSearchFocused)
         .focusedSceneValue(\.searchFocusRequest, searchFocusRequest)
         .onChange(of: searchFocusRequest.count) { isSearchFocused = true }

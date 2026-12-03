@@ -230,13 +230,7 @@
 "settings.version" = "Wersja";
 
 /** Search **/
-"search.empty.message" = "Znajduj hasła, karty i kody 2FA po nazwie, nazwie użytkownika lub witrynie.";
-"search.empty.title" = "Szukaj";
 "search.find" = "Znajdź";
-"search.prompt" = "Hasła, karty i 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Hasła";
-"search.title" = "Szukaj";
 
 /** Import **/
 "import.button" = "Importuj hasła";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Karty";
 "cards.title" = "Karty";
-"search.section.cards" = "Karty";
 "cards.createItem" = "Nowa karta";
 "cards.empty.title" = "Brak kart";
 "cards.search.prompt" = "Szukaj kart";
+"codes.search.prompt" = "Szukaj 2FA";
 "cards.delete.title" = "Usunąć kartę?";
 "cards.copyNumber" = "Kopiuj numer karty";
 "card.field.holder" = "Posiadacz karty";

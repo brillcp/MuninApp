@@ -230,13 +230,7 @@
 "settings.version" = "Versjon";
 
 /** Search **/
-"search.empty.message" = "Finn passord, kort og 2FA-koder etter navn, brukernavn eller nettsted.";
-"search.empty.title" = "Søk";
 "search.find" = "Søk";
-"search.prompt" = "Passord, kort og 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Passord";
-"search.title" = "Søk";
 
 /** Import **/
 "import.button" = "Importer passord";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Kort";
 "cards.title" = "Kort";
-"search.section.cards" = "Kort";
 "cards.createItem" = "Nytt kort";
 "cards.empty.title" = "Ingen kort";
 "cards.search.prompt" = "Søk i kort";
+"codes.search.prompt" = "Søk i 2FA";
 "cards.delete.title" = "Slette kortet?";
 "cards.copyNumber" = "Kopier kortnummer";
 "card.field.holder" = "Kortinnehaver";

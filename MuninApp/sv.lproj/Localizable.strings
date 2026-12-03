@@ -230,13 +230,7 @@
 "settings.version" = "Version";
 
 /** Search **/
-"search.empty.message" = "Hitta lösenord, kort och 2FA-koder efter namn, användarnamn eller webbplats.";
-"search.empty.title" = "Sök";
 "search.find" = "Hitta";
-"search.prompt" = "Lösenord, kort och 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Lösenord";
-"search.title" = "Sök";
 
 /** Import **/
 "import.button" = "Importera lösenord";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Kort";
 "cards.title" = "Kort";
-"search.section.cards" = "Kort";
 "cards.createItem" = "Nytt kort";
 "cards.empty.title" = "Inga kort";
 "cards.search.prompt" = "Sök kort";
+"codes.search.prompt" = "Sök 2FA";
 "cards.delete.title" = "Radera kort?";
 "cards.copyNumber" = "Kopiera kortnummer";
 "card.field.holder" = "Kortinnehavare";

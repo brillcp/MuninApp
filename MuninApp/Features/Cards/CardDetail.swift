@@ -4,9 +4,12 @@ import SwiftUI
 /// deleting it.
 ///
 /// On iOS, Edit (⌘E) appears in the toolbar. On macOS, the panel has its own
-/// Edit button in its header. Delete asks for confirmation first. When
-/// `dismissesWhenDeleted` is true, the view dismisses itself once the card is
-/// gone.
+/// Edit button in its header. Delete asks for confirmation first.
+///
+/// On iOS, the card's name and icon are the navigation title. On iPhone, the
+/// view is presented in a sheet that opens at half height and can be pulled up
+/// to full height, with a Close button, and closes itself once the card is
+/// deleted.
 struct CardDetail: View {
     /// The subscription state. While the vault is read-only, Edit shows the
     /// paywall and Delete is disabled.
@@ -24,11 +27,26 @@ struct CardDetail: View {
     let item: CardItem?
     /// The view model that decrypts, copies, edits, and deletes the card.
     let viewModel: CardsViewModel
-    /// A Boolean value that indicates whether the view dismisses itself when the
+    /// A Boolean value that indicates whether the view is presented in a sheet,
+    /// with its own navigation bar and Close button. It closes itself when the
     /// card is deleted.
-    var dismissesWhenDeleted = false
+    var isInSheet = false
 
     var body: some View {
+        if isInSheet {
+            NavigationStack { detail }
+                .presentationDetents([.medium, .large])
+                .presentationBackground(.background)
+                .scrollEdgeEffectStyle(.soft, for: .top)
+        } else {
+            detail
+        }
+    }
+}
+
+private extension CardDetail {
+    /// The inspector with its toolbar, edit sheet, and delete confirmation.
+    var detail: some View {
         Group {
             if let item {
                 CardInspector(item: item, decrypt: decrypt, onCopySensitive: viewModel.copySensitive, onDelete: confirmDeletion)
@@ -36,6 +54,7 @@ struct CardDetail: View {
             }
         }
         #if os(iOS)
+        .leadingNavigationTitle(title, onCancel: cancelAction) { titleIcon }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("global.edit", systemImage: DesignKit.Icon.edit, action: startEditing)
@@ -43,6 +62,7 @@ struct CardDetail: View {
                     .keyboardShortcut("e")
             }
         }
+        .tint(.primary)
         .sensoryFeedback(.impact(weight: .light), trigger: hapticTaps)
         #else
         .safeAreaInset(edge: .top, spacing: DesignKit.Spacing.Primitive.s0) {
@@ -77,6 +97,29 @@ struct CardDetail: View {
 }
 
 private extension CardDetail {
+    #if os(iOS)
+    /// The card's name, the navigation title.
+    var title: Text {
+        Text(verbatim: item?.name ?? "")
+    }
+
+    /// The card symbol, beside the title.
+    @ViewBuilder
+    var titleIcon: some View {
+        if item != nil {
+            Image(systemName: DesignKit.Icon.cards)
+                .font(.title3)
+                .foregroundStyle(.tint)
+        }
+    }
+
+    /// The Close button's action in a sheet, or `nil` for no Close button.
+    var cancelAction: (() -> Void)? {
+        guard isInSheet else { return nil }
+        return { dismiss() }
+    }
+    #endif
+
     /// Decrypts one of the card's fields for the inspector.
     func decrypt(_ ciphertext: String, field: CardField) throws -> String {
         try viewModel.decrypt(ciphertext, field: field)
@@ -106,9 +149,8 @@ private extension CardDetail {
         editing = viewModel.editDraft(for: item)
     }
 
-    /// Dismisses the view once the card is gone, if `dismissesWhenDeleted` is
-    /// true.
+    /// Closes the sheet once the card is gone, when the view is in a sheet.
     func itemRemoved() {
-        if dismissesWhenDeleted, item == nil { dismiss() }
+        if isInSheet, item == nil { dismiss() }
     }
 }

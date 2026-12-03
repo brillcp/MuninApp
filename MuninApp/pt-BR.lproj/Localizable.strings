@@ -230,13 +230,7 @@
 "settings.version" = "Versão";
 
 /** Search **/
-"search.empty.message" = "Encontre senhas, cartões e códigos 2FA por nome, nome de usuário ou site.";
-"search.empty.title" = "Buscar";
 "search.find" = "Buscar";
-"search.prompt" = "Senhas, cartões e 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Senhas";
-"search.title" = "Buscar";
 
 /** Import **/
 "import.button" = "Importar Senhas";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Cartões";
 "cards.title" = "Cartões";
-"search.section.cards" = "Cartões";
 "cards.createItem" = "Novo cartão";
 "cards.empty.title" = "Nenhum cartão";
 "cards.search.prompt" = "Buscar cartões";
+"codes.search.prompt" = "Buscar 2FA";
 "cards.delete.title" = "Apagar cartão?";
 "cards.copyNumber" = "Copiar número do cartão";
 "card.field.holder" = "Titular";

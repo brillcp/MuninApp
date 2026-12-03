@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The first section of ``CardInspector``: a card icon above the card's name.
+/// The first section of ``CardInspector`` on macOS: a card icon above the card's name.
 struct CardInspectorHeader: View {
     /// The card's name.
     let name: String

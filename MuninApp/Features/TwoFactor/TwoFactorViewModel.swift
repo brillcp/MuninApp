@@ -4,8 +4,8 @@ import Observation
 /// An observable model that loads, decrypts, and manages the user's two-factor accounts.
 ///
 /// Entries are fetched from the server and decrypted with the unlocked vault
-/// key. Views compute codes from the decrypted accounts. The 2FA tab, Search,
-/// and imports share a single instance.
+/// key. Views compute codes from the decrypted accounts. The 2FA tab and
+/// imports share a single instance.
 @Observable
 final class TwoFactorViewModel {
     /// The session that provides the vault key.
@@ -27,6 +27,8 @@ final class TwoFactorViewModel {
     private(set) var hasLoaded = false
     /// The number of entries that couldn't be decrypted with the vault key.
     private(set) var undecryptableCount = 0
+    /// The search text that filters ``visibleItems`` by issuer and account name.
+    var searchText = ""
 
     /// Creates a view model.
     ///
@@ -43,6 +45,17 @@ final class TwoFactorViewModel {
 
 // MARK: - Public functions
 extension TwoFactorViewModel {
+    /// The accounts that match ``searchText`` by issuer or account name, or
+    /// every account while the search is empty.
+    var visibleItems: [VaultItem] {
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return items }
+        return items.filter {
+            $0.account.title.localizedCaseInsensitiveContains(query)
+                || ($0.account.subtitle?.localizedCaseInsensitiveContains(query) ?? false)
+        }
+    }
+
     /// Loads entries from the server and decrypts them off the main actor.
     ///
     /// Signs the user out if the server rejects their token.
@@ -116,6 +129,7 @@ extension TwoFactorViewModel {
     /// Removes all decrypted accounts, for example when the vault locks or the user signs out.
     func clear() {
         items = []
+        searchText = ""
         errorMessage = nil
         undecryptableCount = 0
         hasLoaded = false

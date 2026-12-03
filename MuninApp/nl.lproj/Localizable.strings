@@ -230,13 +230,7 @@
 "settings.version" = "Versie";
 
 /** Search **/
-"search.empty.message" = "Vind wachtwoorden, kaarten en 2FA-codes op naam, gebruikersnaam of website.";
-"search.empty.title" = "Zoek";
 "search.find" = "Zoek";
-"search.prompt" = "Wachtwoorden, kaarten en 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Wachtwoorden";
-"search.title" = "Zoek";
 
 /** Import **/
 "import.button" = "Importeer wachtwoorden";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Kaarten";
 "cards.title" = "Kaarten";
-"search.section.cards" = "Kaarten";
 "cards.createItem" = "Nieuwe kaart";
 "cards.empty.title" = "Geen kaarten";
 "cards.search.prompt" = "Zoek kaarten";
+"codes.search.prompt" = "2FA zoeken";
 "cards.delete.title" = "Kaart verwijderen?";
 "cards.copyNumber" = "Kopieer kaartnummer";
 "card.field.holder" = "Kaarthouder";

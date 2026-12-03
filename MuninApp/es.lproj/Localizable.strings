@@ -230,13 +230,7 @@
 "settings.version" = "Versión";
 
 /** Search **/
-"search.empty.message" = "Encuentra contraseñas, tarjetas y códigos 2FA por nombre, nombre de usuario o sitio web.";
-"search.empty.title" = "Buscar";
 "search.find" = "Buscar";
-"search.prompt" = "Contraseñas, tarjetas y 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Contraseñas";
-"search.title" = "Buscar";
 
 /** Import **/
 "import.button" = "Importar contraseñas";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Tarjetas";
 "cards.title" = "Tarjetas";
-"search.section.cards" = "Tarjetas";
 "cards.createItem" = "Nueva tarjeta";
 "cards.empty.title" = "No hay tarjetas";
 "cards.search.prompt" = "Buscar tarjetas";
+"codes.search.prompt" = "Buscar 2FA";
 "cards.delete.title" = "¿Eliminar tarjeta?";
 "cards.copyNumber" = "Copiar número de tarjeta";
 "card.field.holder" = "Titular";

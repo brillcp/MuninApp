@@ -230,13 +230,7 @@
 "settings.version" = "Έκδοση";
 
 /** Search **/
-"search.empty.message" = "Βρείτε κωδικούς, κάρτες και κωδικούς 2FA με όνομα, όνομα χρήστη ή ιστότοπο.";
-"search.empty.title" = "Αναζήτηση";
 "search.find" = "Εύρεση";
-"search.prompt" = "Κωδικοί, κάρτες και 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Κωδικοί";
-"search.title" = "Αναζήτηση";
 
 /** Import **/
 "import.button" = "Εισαγωγή κωδικών";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Κάρτες";
 "cards.title" = "Κάρτες";
-"search.section.cards" = "Κάρτες";
 "cards.createItem" = "Νέα κάρτα";
 "cards.empty.title" = "Καμία κάρτα";
 "cards.search.prompt" = "Αναζήτηση καρτών";
+"codes.search.prompt" = "Αναζήτηση 2FA";
 "cards.delete.title" = "Διαγραφή κάρτας;";
 "cards.copyNumber" = "Αντιγραφή αριθμού κάρτας";
 "card.field.holder" = "Κάτοχος κάρτας";

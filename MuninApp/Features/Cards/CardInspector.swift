@@ -6,7 +6,9 @@ import SwiftUI
 /// copied, each in its own ``CardSecretRow``; the expiry date and note are
 /// decrypted while the card is displayed. Tapping a row copies its value,
 /// except a revealed number or code, so it can be selected instead. Copied
-/// numbers and codes are cleared from the clipboard after a minute.
+/// numbers and codes are cleared from the clipboard after a minute. On macOS,
+/// ``CardInspectorHeader`` heads the form; on iOS, the card's name is in the
+/// navigation title.
 struct CardInspector: View {
     /// The subscription state; Delete is disabled while the vault is read-only.
     @Environment(SubscriptionManager.self) private var subscriptions
@@ -32,7 +34,9 @@ struct CardInspector: View {
 
     var body: some View {
         Form {
+            #if os(macOS)
             CardInspectorHeader(name: item.name)
+            #endif
 
             Section {
                 if !item.holder.isEmpty {
@@ -108,7 +112,7 @@ struct CardInspector: View {
         .sensoryFeedback(.impact(weight: .light), trigger: hapticTaps)
         #if os(iOS)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
+        .tint(.accent)
         #endif
         .task(id: item.encryptedExpiry, loadExpiry)
         .task(id: item.encryptedNote, loadNote)

@@ -5,7 +5,8 @@ import SwiftUI
 /// The password stays encrypted until it's revealed or copied; the note is
 /// decrypted while the item is displayed. Tapping a row copies its value,
 /// except the password while it's revealed, so it can be selected instead.
-/// On iOS, the background and tint use the website icon's dominant color.
+/// On iOS, the background and tint use the website icon's dominant color, and
+/// the icon and name are in the navigation title; on macOS, they head the form.
 struct PasswordInspector: View {
     /// The action that opens the item's website.
     @Environment(\.openURL) private var openURL
@@ -34,6 +35,7 @@ struct PasswordInspector: View {
 
     var body: some View {
         Form {
+            #if os(macOS)
             Section {
                 VStack(spacing: DesignKit.Spacing.Primitive.s16) {
                     WebsiteIcon(url: item.url, size: DesignKit.Spacing.Primitive.s72)
@@ -46,6 +48,7 @@ struct PasswordInspector: View {
                 .listRowBackground(Color.clear)
                 .padding(.vertical, DesignKit.Spacing.Primitive.s8)
             }
+            #endif
 
             Section {
                 DetailRow(label: "password.field.username", isCopied: copiedField == .username) {
@@ -136,7 +139,6 @@ struct PasswordInspector: View {
         .task(id: item.url) {
             tint = await WebsiteIconStore.shared.dominantColor(for: item.url)
         }
-        .navigationBarTitleDisplayMode(.inline)
         #endif
         .task(id: item.encryptedNote, loadNote)
         .onChange(of: item.encryptedPassword, hidePassword)

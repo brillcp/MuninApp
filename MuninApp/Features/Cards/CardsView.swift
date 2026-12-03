@@ -3,6 +3,11 @@ import SwiftUI
 /// A view that shows the card list and the selected card's detail, and
 /// handles creating, editing, and deleting cards.
 struct CardsView: View {
+    #if os(iOS)
+    /// The horizontal size class. In a compact width, the detail opens in a
+    /// sheet instead of a column.
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
     /// The subscription status; without a subscription, the vault is read-only.
     @Environment(SubscriptionManager.self) private var subscriptions
     /// A Boolean value that indicates whether the New Card sheet is presented.
@@ -23,6 +28,8 @@ struct CardsView: View {
     /// The card shown in the detail panel on macOS. It persists after
     /// deselection so the panel animates out with its content.
     @State private var panelItem: CardItem?
+    /// The card open in a sheet on iOS in a compact width, such as on iPhone.
+    @State private var sheetItem: CardItem?
 
     /// The cards and their selection.
     @Bindable var viewModel: CardsViewModel
@@ -55,8 +62,9 @@ private extension CardsView {
     /// The list and the detail.
     ///
     /// On macOS, the detail floats over the list's trailing edge as a glass
-    /// panel, the same way as the password panel; see ``VaultView``. On iOS, a
-    /// `NavigationSplitView` pushes the detail when a row is tapped on iPhone.
+    /// panel, the same way as the password panel; see ``VaultView``. On iOS,
+    /// the detail opens in a sheet in a compact width and in a
+    /// `NavigationSplitView` column in a regular width, as in ``VaultView``.
     @ViewBuilder
     var columns: some View {
         #if os(macOS)
@@ -74,25 +82,39 @@ private extension CardsView {
                 .animation(DesignKit.Motion.quickBouncy, value: isDetailVisible)
         }
         #else
-        NavigationSplitView {
-            listColumn
-        } detail: {
-            CardDetail(item: viewModel.selectedItem, viewModel: viewModel)
+        if horizontalSizeClass == .compact {
+            NavigationStack {
+                listColumn
+            }
+            .sheet(item: $sheetItem) { item in
+                CardDetail(item: viewModel.items.first { $0.id == item.id }, viewModel: viewModel, isInSheet: true)
+            }
+        } else {
+            NavigationSplitView {
+                listColumn
+            } detail: {
+                CardDetail(item: viewModel.selectedItem, viewModel: viewModel)
+            }
         }
         #endif
+    }
+
+    /// Opens a card in the sheet, on iOS in a compact width.
+    func openSheet(_ item: CardItem) {
+        sheetItem = item
     }
 
     /// The list's navigation chrome: the title, the toolbar, the subscription
     /// banners, and on macOS, the search field.
     var listColumn: some View {
-        CardList(viewModel: viewModel, pendingDeletion: $pendingDeletion, onEdit: startEditing)
+        CardList(viewModel: viewModel, pendingDeletion: $pendingDeletion, onEdit: startEditing, onOpen: openSheet)
             .leadingNavigationTitle("cards.title", subtitle: Text(LocalizedKey("vault.subtitle", viewModel.items.count)), showsLockButton: true)
             .toolbar { toolbarContent }
             .safeAreaInset(edge: .bottom) {
                 SubscriptionBanners()
             }
+            .searchable(text: $viewModel.searchText, placement: .list, prompt: "cards.search.prompt")
             #if os(macOS)
-            .searchable(text: $viewModel.searchText, prompt: "cards.search.prompt")
             .searchFocused($isSearchFocused)
             .focusedSceneValue(\.searchFocusRequest, searchFocusRequest)
             .onChange(of: searchFocusRequest.count, focusSearch)

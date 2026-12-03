@@ -230,13 +230,7 @@
 "settings.version" = "버전";
 
 /** Search **/
-"search.empty.message" = "이름, 사용자 이름 또는 웹 사이트로 암호, 카드 및 2FA 코드를 찾으십시오.";
-"search.empty.title" = "검색";
 "search.find" = "찾기";
-"search.prompt" = "암호, 카드 및 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "암호";
-"search.title" = "검색";
 
 /** Import **/
 "import.button" = "암호 가져오기";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "카드";
 "cards.title" = "카드";
-"search.section.cards" = "카드";
 "cards.createItem" = "새 카드";
 "cards.empty.title" = "카드 없음";
 "cards.search.prompt" = "카드 검색";
+"codes.search.prompt" = "2FA 검색";
 "cards.delete.title" = "카드를 삭제하겠습니까?";
 "cards.copyNumber" = "카드 번호 복사";
 "card.field.holder" = "카드 소유자";

@@ -230,13 +230,7 @@
 "settings.version" = "バージョン";
 
 /** Search **/
-"search.empty.message" = "名前、ユーザ名、Web サイトでパスワード、カード、2FA コードを検索できます。";
-"search.empty.title" = "検索";
 "search.find" = "検索";
-"search.prompt" = "パスワード、カード、2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "パスワード";
-"search.title" = "検索";
 
 /** Import **/
 "import.button" = "パスワードを読み込む";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "カード";
 "cards.title" = "カード";
-"search.section.cards" = "カード";
 "cards.createItem" = "新規カード";
 "cards.empty.title" = "カードがありません";
 "cards.search.prompt" = "カードを検索";
+"codes.search.prompt" = "2FAを検索";
 "cards.delete.title" = "カードを削除しますか?";
 "cards.copyNumber" = "カード番号をコピー";
 "card.field.holder" = "カード名義人";

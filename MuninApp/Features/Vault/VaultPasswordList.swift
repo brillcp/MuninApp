@@ -10,6 +10,11 @@ struct VaultPasswordList: View {
     @Environment(SubscriptionManager.self) private var subscriptions
     /// The width the macOS sidebar covers, which the rows start after.
     @Environment(\.sidebarWidth) private var sidebarWidth
+    #if os(iOS)
+    /// The horizontal size class. In a compact width, rows open their detail
+    /// in a sheet instead of pushing it.
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    #endif
 
     /// The passwords, selection and sort order.
     @Bindable var viewModel: VaultViewModel
@@ -17,6 +22,8 @@ struct VaultPasswordList: View {
     @Binding var pendingDeletion: PasswordItem?
     /// The action that the context menu's Edit item performs.
     let onEdit: (PasswordItem) -> Void
+    /// The action that opens a tapped password in a sheet, in a compact width.
+    var onOpen: (PasswordItem) -> Void = { _ in }
 
     var body: some View {
         rows
@@ -39,6 +46,8 @@ struct VaultPasswordList: View {
                         .disabled(subscriptions.isReadOnly)
                         .tint(.red)
                 }
+            } primaryAction: { ids in
+                open(ids)
             }
             .overlay {
                 VaultEmptyState(
@@ -88,11 +97,39 @@ private extension VaultPasswordList {
         #endif
     }
 
-    /// A row that pushes or selects its item.
+    /// A row that selects its item, which opens the detail in a sheet in a
+    /// compact width and pushes or shows it otherwise.
+    @ViewBuilder
     func row(_ item: PasswordItem) -> some View {
-        NavigationLink(value: item.id) {
+        if opensInSheet {
             PasswordItemRow(item: item)
-                .padding(.leading, sidebarWidth)
+                .contentShape(.rect)
+        } else {
+            NavigationLink(value: item.id) {
+                PasswordItemRow(item: item)
+                    .padding(.leading, sidebarWidth)
+            }
         }
+    }
+
+    /// Opens the tapped password: in a sheet in a compact width, otherwise by
+    /// selecting it.
+    func open(_ ids: Set<PasswordItem.ID>) {
+        guard let id = ids.first else { return }
+        if opensInSheet, let item = viewModel.items.first(where: { $0.id == id }) {
+            onOpen(item)
+        } else {
+            viewModel.selection = id
+        }
+    }
+
+    /// A Boolean value that indicates whether rows open their detail in a
+    /// sheet: on iOS in a compact width.
+    var opensInSheet: Bool {
+        #if os(iOS)
+        horizontalSizeClass == .compact
+        #else
+        false
+        #endif
     }
 }

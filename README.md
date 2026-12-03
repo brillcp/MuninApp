@@ -61,7 +61,6 @@ MuninApp/              The app target
     ├── Lock/          Sign-in and lock screen
     ├── Main/          The main window: sidebar and tabs
     ├── MenuBar/       The Mac menu bar extra
-    ├── Search/        The iOS Search tab, across passwords and 2FA accounts
     ├── Settings/      Settings and changing the master password
     ├── Subscription/  Paywall and subscription banners
     ├── TwoFactor/     The list of 2FA codes

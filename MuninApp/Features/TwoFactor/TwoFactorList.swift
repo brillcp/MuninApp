@@ -2,7 +2,8 @@ import SwiftUI
 
 /// A list of two-factor codes.
 ///
-/// Each row has a context menu to copy the code or delete the account.
+/// Each row has a context menu to copy the code or delete the account. Rows
+/// animate when accounts are added, deleted, or filtered by the search.
 struct TwoFactorList: View {
     /// The subscription state. Delete is disabled while the vault is read-only.
     @Environment(SubscriptionManager.self) private var subscriptions
@@ -18,7 +19,7 @@ struct TwoFactorList: View {
 
     var body: some View {
         List {
-            ForEach(viewModel.items) { item in
+            ForEach(viewModel.visibleItems) { item in
                 TwoFactorRow(account: item.account, clock: clock)
                     .padding(.leading, sidebarWidth)
                     .contextMenu {
@@ -37,9 +38,10 @@ struct TwoFactorList: View {
             }
         }
         #if os(macOS)
-        .alternatingRowBackgrounds(viewModel.items.isEmpty ? .disabled : .enabled)
+        .alternatingRowBackgrounds(viewModel.visibleItems.isEmpty ? .disabled : .enabled)
         #endif
         .listStyle(.plain)
+        .animation(DesignKit.Motion.listChange, value: viewModel.visibleItems.map(\.id))
     }
 }
 

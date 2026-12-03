@@ -13,9 +13,9 @@ import SwiftUI
     @State private var session: VaultSession
     /// The password list, shared by the main window and the Mac menu bar.
     @State private var vaultModel: VaultViewModel
-    /// The 2FA accounts, shared by the 2FA tab, Search, and imports.
+    /// The 2FA accounts, shared by the 2FA tab and imports.
     @State private var twoFactorModel: TwoFactorViewModel
-    /// The stored cards, shared by the Cards tab and Search.
+    /// The stored cards.
     @State private var cardsModel: CardsViewModel
     /// The App Store subscription, shared by the main window and Settings.
     @State private var subscriptions: SubscriptionManager
@@ -28,9 +28,26 @@ import SwiftUI
 
     /// Creates the shared models and, on macOS, applies the AppKit color
     /// overrides for table selection and accent.
+    ///
+    /// In Debug builds, the `-previewData` launch argument signs in as the
+    /// preview user with ``PreviewData``'s sample vault, held in memory
+    /// instead of on the server. Unlock it with ``PreviewData/masterPassword``.
     init() {
-        let api = MuninService(tokenProvider: .shared)
-        let auth = AuthManager(tokenProvider: .shared, api: api)
+        let api: any MuninAPI
+        let auth: AuthManager
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-previewData") {
+            let preview = PreviewEnvironment(state: .locked)
+            api = preview.api
+            auth = preview.auth
+        } else {
+            api = MuninService(tokenProvider: .shared)
+            auth = AuthManager(tokenProvider: .shared, api: api)
+        }
+        #else
+        api = MuninService(tokenProvider: .shared)
+        auth = AuthManager(tokenProvider: .shared, api: api)
+        #endif
         let session = VaultSession(api: api, user: auth)
         let subscriptions = SubscriptionManager(api: api, user: auth)
         _auth = State(initialValue: auth)

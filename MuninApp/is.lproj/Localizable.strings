@@ -230,13 +230,7 @@
 "settings.version" = "Útgáfa";
 
 /** Search **/
-"search.empty.message" = "Finndu aðgangsorð, kort og 2FA-kóða eftir heiti, notandanafni eða vefsvæði.";
-"search.empty.title" = "Leitaðu að hverju sem er";
 "search.find" = "Finna";
-"search.prompt" = "Aðgangsorð, kort og 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Aðgangsorð";
-"search.title" = "Leita";
 
 /** Import **/
 "import.button" = "Flytja inn aðgangsorð";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Kort";
 "cards.title" = "Kort";
-"search.section.cards" = "Kort";
 "cards.createItem" = "Nýtt kort";
 "cards.empty.title" = "Engin kort";
 "cards.search.prompt" = "Leita í kortum";
+"codes.search.prompt" = "Leita í 2FA";
 "cards.delete.title" = "Eyða korti?";
 "cards.copyNumber" = "Afrita kortanúmer";
 "card.field.holder" = "Korthafi";

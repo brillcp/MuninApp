@@ -230,13 +230,7 @@
 "settings.version" = "Version";
 
 /** Search **/
-"search.empty.message" = "Finde Passwörter, Karten und 2FA-Codes nach Name, Benutzername oder Website.";
-"search.empty.title" = "Suchen";
 "search.find" = "Suchen";
-"search.prompt" = "Passwörter, Karten und 2FA";
-"search.section.codes" = "2FA";
-"search.section.passwords" = "Passwörter";
-"search.title" = "Suchen";
 
 /** Import **/
 "import.button" = "Passwörter importieren";
@@ -302,10 +296,10 @@
 /** Cards **/
 "main.tab.cards" = "Karten";
 "cards.title" = "Karten";
-"search.section.cards" = "Karten";
 "cards.createItem" = "Neue Karte";
 "cards.empty.title" = "Keine Karten";
 "cards.search.prompt" = "Karten durchsuchen";
+"codes.search.prompt" = "2FA durchsuchen";
 "cards.delete.title" = "Karte löschen?";
 "cards.copyNumber" = "Kartennummer kopieren";
 "card.field.holder" = "Karteninhaber";

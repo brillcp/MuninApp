@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A view that shows the error, empty, and loading states of the codes list.
+/// A view that shows the error, empty, loading, and no-results states of the codes list.
 struct TwoFactorEmptyState: View {
     /// The load error, or `nil` if loading succeeded.
     let errorMessage: String?
@@ -10,6 +10,8 @@ struct TwoFactorEmptyState: View {
     ///
     /// A spinner shows until then.
     let hasLoaded: Bool
+    /// The search text that matched nothing, if any.
+    let searchText: String?
     /// The action that the Try Again button performs.
     let onRetry: () -> Void
     /// The action that the Add Account button performs.
@@ -29,6 +31,8 @@ struct TwoFactorEmptyState: View {
             } else {
                 AccentSpinner(size: DesignKit.Spacing.Primitive.s24)
             }
+        } else if let searchText {
+            ContentUnavailableView.search(text: searchText)
         }
     }
 }

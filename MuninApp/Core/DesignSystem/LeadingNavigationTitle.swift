@@ -28,12 +28,37 @@ extension View {
         showsLockButton: Bool = false,
         onCancel: (() -> Void)? = nil
     ) -> some View {
-        modifier(LeadingNavigationTitle(title: Text(titleKey), subtitle: subtitle, showsLockButton: showsLockButton, onCancel: onCancel))
+        modifier(LeadingNavigationTitle<EmptyView>(
+            title: Text(titleKey), subtitle: subtitle, image: nil, showsLockButton: showsLockButton, onCancel: onCancel
+        ))
+    }
+
+    /// Shows a screen's title with an image to its left, such as an item's
+    /// icon, and optional Cancel button.
+    ///
+    /// On iOS, the image sits to the left of the title and subtitle in the
+    /// custom title. The standard title, on a folded iPhone Duo, and macOS
+    /// show the text only. See
+    /// ``SwiftUI/View/leadingNavigationTitle(_:subtitle:showsLockButton:onCancel:)``.
+    ///
+    /// - Parameters:
+    ///   - title: The title, such as an item's name.
+    ///   - subtitle: Text below the title, if any.
+    ///   - onCancel: The action of a Cancel button (an xmark), for sheets, or
+    ///     `nil` for none.
+    ///   - image: The image to the left of the title.
+    func leadingNavigationTitle<Icon: View>(
+        _ title: Text,
+        subtitle: Text? = nil,
+        onCancel: (() -> Void)? = nil,
+        @ViewBuilder image: () -> Icon
+    ) -> some View {
+        modifier(LeadingNavigationTitle(title: title, subtitle: subtitle, image: image(), showsLockButton: false, onCancel: onCancel))
     }
 }
 
 /// The modifier behind ``SwiftUI/View/leadingNavigationTitle(_:subtitle:showsLockButton:onCancel:)``.
-private struct LeadingNavigationTitle: ViewModifier {
+private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
     /// A Boolean value that indicates whether the bar uses the standard title
     /// instead of the custom one, because a camera sits where the bar's
     /// buttons are, as on a folded iPhone Duo.
@@ -43,6 +68,8 @@ private struct LeadingNavigationTitle: ViewModifier {
     let title: Text
     /// Text below the title, if any.
     let subtitle: Text?
+    /// The image to the left of the title, if any.
+    let image: Icon?
     /// A Boolean value that indicates whether the toolbar shows a Lock button.
     let showsLockButton: Bool
     /// The action of a Cancel button, if any.
@@ -53,11 +80,13 @@ private struct LeadingNavigationTitle: ViewModifier {
     /// - Parameters:
     ///   - title: The title.
     ///   - subtitle: Text below the title, if any.
+    ///   - image: The image to the left of the title, if any.
     ///   - showsLockButton: Whether the toolbar shows a Lock button.
     ///   - onCancel: The action of a Cancel button, or `nil` for none.
-    init(title: Text, subtitle: Text?, showsLockButton: Bool, onCancel: (() -> Void)?) {
+    init(title: Text, subtitle: Text?, image: Icon?, showsLockButton: Bool, onCancel: (() -> Void)?) {
         self.title = title
         self.subtitle = subtitle
+        self.image = image
         self.showsLockButton = showsLockButton
         self.onCancel = onCancel
     }
@@ -75,6 +104,7 @@ private struct LeadingNavigationTitle: ViewModifier {
                 if let onCancel {
                     ToolbarItem(placement: .topBarLeading) {
                         Button(role: .cancel, action: onCancel)
+                            .tint(.primary)
                     }
                 }
                 if usesStandardTitle {
@@ -111,6 +141,7 @@ private struct LeadingNavigationTitle: ViewModifier {
             if let onCancel {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .cancel, action: onCancel)
+                        .tint(.primary)
                 }
             }
         }
@@ -118,12 +149,17 @@ private struct LeadingNavigationTitle: ViewModifier {
     }
 
     #if os(iOS)
-    /// The title, with the subtitle below it.
+    /// The image, if any, beside the title, with the subtitle below the title.
     private var titleStack: some View {
-        VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s0) {
-            title.font(.title3.weight(.semibold))
-            if let subtitle {
-                styled(subtitle)
+        HStack(spacing: DesignKit.Spacing.Primitive.s12) {
+            if let image {
+                image
+            }
+            VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s0) {
+                title.font(.title3.weight(.semibold))
+                if let subtitle {
+                    styled(subtitle)
+                }
             }
         }
         .lineLimit(1)
