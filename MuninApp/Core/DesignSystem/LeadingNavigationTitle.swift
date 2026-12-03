@@ -121,7 +121,7 @@ private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
             .background {
                 Color.clear
                     .ignoresSafeArea()
-                    .onGeometryChange(for: Bool.self, of: Self.hasCameraInBar) { usesStandardTitle = $0 }
+                    .onGeometryChange(for: Bool.self, of: hasCameraInBar) { usesStandardTitle = $0 }
             }
         #else
         Group {
@@ -176,20 +176,26 @@ private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
             .animation(DesignKit.Motion.quickBouncy, value: subtitle)
     }
 
-    /// Returns whether a camera sits in the top trailing corner, where the
-    /// bar's buttons are, as on a folded iPhone Duo.
-    ///
-    /// The proxy covers the whole screen, including the bar. A camera in the
-    /// middle of the top edge, like the Dynamic Island, doesn't count.
-    private nonisolated static func hasCameraInBar(_ proxy: GeometryProxy) -> Bool {
-        guard #available(iOS 27.1, *) else { return false }
-        let size = proxy.size
-        return proxy.reservedRegions(kind: .occlusion).contains { region in
-            region.frame.midX > size.width * 0.6 && region.frame.midY < size.height * 0.2
-        }
-    }
     #endif
 }
+
+#if os(iOS)
+/// Returns whether a camera sits in the top trailing corner, where the
+/// bar's buttons are, as on a folded iPhone Duo.
+///
+/// The proxy covers the whole screen, including the bar. A camera in the
+/// middle of the top edge, like the Dynamic Island, doesn't count.
+///
+/// A free function rather than a member of the generic modifier, so it can be
+/// passed to `onGeometryChange` as a `@Sendable` function.
+nonisolated private func hasCameraInBar(_ proxy: GeometryProxy) -> Bool {
+    guard #available(iOS 27.1, *) else { return false }
+    let size = proxy.size
+    return proxy.reservedRegions(kind: .occlusion).contains { region in
+        region.frame.midX > size.width * 0.6 && region.frame.midY < size.height * 0.2
+    }
+}
+#endif
 
 #if os(iOS)
 /// Sizes its content to its natural width, but no wider than `maximum`, where

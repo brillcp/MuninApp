@@ -1,5 +1,6 @@
 import Foundation
 import Networking
+import Synchronization
 
 /// An object that holds the Sign in with Apple session and supplies its
 /// access token as the bearer token for API requests.
@@ -7,16 +8,26 @@ import Networking
 /// Access tokens are short-lived. Call ``ensureFresh()`` before a request to
 /// exchange a missing, expired, or nearly expired token for a new pair using
 /// the stored refresh token. Tokens persist in the Keychain.
-final class AuthTokenProvider: TokenProvidable {
+///
+/// The network services read ``token`` from their own actors, so the tokens
+/// are kept behind a lock and the `TokenProvidable` methods aren't tied to the
+/// main actor.
+final class AuthTokenProvider: nonisolated TokenProvidable {
+    /// The session's tokens.
+    nonisolated fileprivate struct Tokens {
+        /// The current access token (JWT).
+        var access: String?
+        /// The refresh token, which gets a new access token when it expires.
+        var refresh: String?
+        /// The date the access token expires.
+        var expiresAt: Date?
+    }
+
     /// The shared instance.
     static let shared = AuthTokenProvider()
 
-    /// The current access token (JWT).
-    private var cachedToken: String?
-    /// The refresh token, which gets a new access token when it expires.
-    private var cachedRefreshToken: String?
-    /// The date the access token expires.
-    private var cachedExpiresAt: Date?
+    /// The tokens, behind a lock so any actor can read them.
+    private let tokens: Mutex<Tokens>
 
     /// The interval before expiration at which the token refreshes, so an
     /// in-flight request doesn't race the expiration.
@@ -33,9 +44,7 @@ final class AuthTokenProvider: TokenProvidable {
 
     /// Creates a provider with the session saved in the Keychain.
     init() {
-        cachedToken = KeychainService.loadAccessToken()
-        cachedRefreshToken = KeychainService.loadRefreshToken()
-        cachedExpiresAt = cachedToken.flatMap(Self.expiry(of:))
+        tokens = Mutex(Self.storedTokens())
 
         let server = ServerConfig(
             baseURL: APIConfig.authBaseURL,
@@ -48,24 +57,22 @@ final class AuthTokenProvider: TokenProvidable {
 
 extension AuthTokenProvider {
     /// The current access token, or `.missing` when signed out.
-    var token: Result<String, TokenProvidableError> {
-        guard let cachedToken else { return .failure(.missing) }
-        return .success(cachedToken)
+    nonisolated var token: Result<String, TokenProvidableError> {
+        guard let access = tokens.withLock({ $0.access }) else { return .failure(.missing) }
+        return .success(access)
     }
 
     /// A Boolean value that indicates whether a refresh token is stored.
-    var hasSession: Bool { cachedRefreshToken != nil }
+    var hasSession: Bool { tokens.withLock { $0.refresh != nil } }
 
     /// Replaces the cached access token (`TokenProvidable` requirement).
-    func setToken(_ token: String) {
-        cachedToken = token
+    nonisolated func setToken(_ token: String) {
+        tokens.withLock { $0.access = token }
     }
 
     /// Clears the session from memory and the Keychain.
-    func reset() {
-        cachedToken = nil
-        cachedRefreshToken = nil
-        cachedExpiresAt = nil
+    nonisolated func reset() {
+        tokens.withLock { $0 = Tokens() }
         KeychainService.deleteAccessToken()
         KeychainService.deleteRefreshToken()
     }
@@ -104,21 +111,27 @@ private extension AuthTokenProvider {
     /// A Boolean value that indicates whether the cached access token remains
     /// valid for longer than `refreshLeeway`.
     var isFresh: Bool {
-        guard cachedToken != nil, let cachedExpiresAt else { return false }
-        return cachedExpiresAt.timeIntervalSinceNow > refreshLeeway
+        let current = tokens.withLock { $0 }
+        guard current.access != nil, let expiresAt = current.expiresAt else { return false }
+        return expiresAt.timeIntervalSinceNow > refreshLeeway
     }
 
     /// Loads a session that the app or the AutoFill extension saved.
     func reloadFromKeychain() {
-        cachedToken = KeychainService.loadAccessToken()
-        cachedRefreshToken = KeychainService.loadRefreshToken()
-        cachedExpiresAt = cachedToken.flatMap(Self.expiry(of:))
+        let stored = Self.storedTokens()
+        tokens.withLock { $0 = stored }
+    }
+
+    /// Returns the tokens saved in the Keychain.
+    nonisolated static func storedTokens() -> Tokens {
+        let access = KeychainService.loadAccessToken()
+        return Tokens(access: access, refresh: KeychainService.loadRefreshToken(), expiresAt: access.flatMap(expiry(of:)))
     }
 
     /// Returns the expiration date from a token's `exp` claim.
     ///
     /// This method doesn't verify the token; the server does.
-    static func expiry(of token: String) -> Date? {
+    nonisolated static func expiry(of token: String) -> Date? {
         let parts = token.split(separator: ".")
         guard parts.count == 3 else { return nil }
         var base64 = parts[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
@@ -131,10 +144,11 @@ private extension AuthTokenProvider {
 
     /// Caches a new session and saves its tokens to the Keychain.
     func setSession(_ session: AuthSession) {
-        cachedToken = session.accessToken
-        cachedRefreshToken = session.refreshToken
-        cachedExpiresAt = Self.expiry(of: session.accessToken)
+        let expiresAt = Self.expiry(of: session.accessToken)
             ?? Date().addingTimeInterval(TimeInterval(session.expiresIn))
+        tokens.withLock {
+            $0 = Tokens(access: session.accessToken, refresh: session.refreshToken, expiresAt: expiresAt)
+        }
 
         KeychainService.saveAccessToken(session.accessToken)
         KeychainService.saveRefreshToken(session.refreshToken)
@@ -157,7 +171,7 @@ private extension AuthTokenProvider {
     /// If the auth server rejects the refresh token, the session is reset and
     /// `TokenProvidableError.missing` is thrown, which signs the user out.
     func refreshTokenIfPossible() async throws {
-        guard let refreshToken = cachedRefreshToken else {
+        guard let refreshToken = tokens.withLock({ $0.refresh }) else {
             throw TokenProvidableError.missing
         }
         do {
