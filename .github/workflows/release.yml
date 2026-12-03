@@ -21,6 +21,8 @@ concurrency:
 
 jobs:
   release:
+    # A version that's tagged already, such as after a failed upload, is built again from its
+    # tag: no new version bump, tag or GitHub release.
     name: Bump version, tag, and create the GitHub release
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -47,16 +49,19 @@ jobs:
             echo "::error::Push a release/vX.Y.Z branch or pass a version like 1.2.3."
             exit 1
           fi
+          TAG_EXISTS=false
           if git rev-parse "refs/tags/v$VERSION" >/dev/null 2>&1; then
-            echo "::error::Tag v$VERSION already exists."
-            exit 1
+            echo "::notice::Tag v$VERSION already exists: skipping the version bump and building that tag again."
+            TAG_EXISTS=true
           fi
+          echo "tag_exists=$TAG_EXISTS" >> "$GITHUB_OUTPUT"
           # Days since 2020-01-01, then the UTC time, so every build number is higher than the last.
           BUILD=$(( ( $(date -u +%s) - $(date -u -d 2020-01-01 +%s) ) / 86400 )).$(date -u +%H%M)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "build=$BUILD" >> "$GITHUB_OUTPUT"
 
       - name: Bump version on main
+        if: steps.version.outputs.tag_exists != 'true'
         env:
           VERSION: ${{ steps.version.outputs.version }}
           BUILD: ${{ steps.version.outputs.build }}
@@ -69,15 +74,21 @@ jobs:
           git commit -am "Release v$VERSION ($BUILD)"
           git push origin main
 
-      - name: Tag and create the GitHub release
+      - name: Tag and create the GitHub release, unless they exist
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
+          TAG_EXISTS: ${{ steps.version.outputs.tag_exists }}
         run: |
           set -euo pipefail
-          git tag -a "v$VERSION" -m "Munin $VERSION"
-          git push origin "v$VERSION"
-          gh release create "v$VERSION" --title "Munin $VERSION" --generate-notes --verify-tag
+          if [ "$TAG_EXISTS" != "true" ]; then
+            git tag -a "v$VERSION" -m "Munin $VERSION"
+            git push origin "v$VERSION"
+          fi
+          # A run that failed after pushing the tag may not have made the release.
+          if ! gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release create "v$VERSION" --title "Munin $VERSION" --generate-notes --verify-tag
+          fi
 
   testflight:
     name: TestFlight
