@@ -3,17 +3,16 @@ import SwiftUI
 /// A step that unlocks with the master password, with options to use
 /// biometrics or the recovery key.
 ///
-/// On macOS, iPhone, and iPad in a compact-width window, Forgot Password is
-/// an icon beside the field. In a regular-width iPad window, it's a text
-/// button at the trailing end of the button row.
+/// On macOS, iPhone, and iPad in a narrow window, Forgot Password is an icon
+/// beside the field. In a wide iPad window, it's a text button at the
+/// trailing end of the button row.
 ///
 /// While unlocking, a spinner replaces the Unlock button's title on iOS, and
 /// sits to the right of the buttons on macOS.
 struct LockMasterPasswordStep: View {
-    #if os(iOS)
-    /// The horizontal size class, which decides where Forgot Password sits.
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #endif
+    /// The app's layout, which decides where Forgot Password and the spinner
+    /// sit.
+    @Environment(\.appLayout) private var appLayout
     /// A Boolean value that indicates whether the step is enabled; the lock
     /// panel disables it while it works, such as while the vault is checked at
     /// launch.
@@ -39,9 +38,7 @@ struct LockMasterPasswordStep: View {
                     .focused($isFieldFocused)
                     .task(id: isEnabled, focusField)
                     .textFieldStyle(.roundedBorder)
-                    #if os(iOS)
-                    .textContentType(.password)
-                    #endif
+                    .textInput(.password)
                     .onSubmit(unlock)
                     .colorScheme(.light)
 
@@ -79,13 +76,9 @@ struct LockMasterPasswordStep: View {
 
 private extension LockMasterPasswordStep {
     /// A Boolean value that indicates whether Forgot Password is an icon
-    /// beside the field: on macOS, iPhone, and iPad in a compact-width window.
+    /// beside the field: on macOS, iPhone, and iPad in a narrow window.
     var usesForgotPasswordIcon: Bool {
-        #if os(iOS)
-        horizontalSizeClass == .compact
-        #else
-        true
-        #endif
+        appLayout != .regular
     }
 
     /// Focuses the field when the step appears, and again once it's enabled.
@@ -103,11 +96,7 @@ private extension LockMasterPasswordStep {
     /// spinner: on iOS while unlocking. On macOS, the spinner sits to the
     /// right of the buttons instead.
     var showsButtonSpinner: Bool {
-        #if os(iOS)
-        isUnlocking
-        #else
-        false
-        #endif
+        isUnlocking && appLayout != .mac
     }
 
     /// Clears the field and unlocks with the entered password.

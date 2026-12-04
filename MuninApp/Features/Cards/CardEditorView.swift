@@ -47,25 +47,16 @@ struct CardEditorView: View {
                 Section {
                     TextField("card.field.holder", text: $fields.holder)
                         .autocorrectionDisabled()
-                        #if os(iOS)
-                        .textContentType(.creditCardName)
-                        #endif
+                        .textInput(.cardholderName)
                     TextField("card.field.number", text: $fields.number)
                         .monospaced()
                         .autocorrectionDisabled()
-                        #if os(iOS)
-                        .keyboardType(.numberPad)
-                        .textContentType(.creditCardNumber)
-                        #endif
+                        .textInput(.cardNumber)
                     TextField("card.field.expiry", text: $fields.expiry, prompt: Text(verbatim: "MM/YY"))
                         .autocorrectionDisabled()
-                        #if os(iOS)
-                        .keyboardType(.numbersAndPunctuation)
-                        #endif
+                        .textInput(.cardExpiry)
                     SecureField("card.field.cvv", text: $fields.cvv)
-                        #if os(iOS)
-                        .keyboardType(.numberPad)
-                        #endif
+                        .textInput(.cardCode)
                 }
 
                 Section("password.field.note") {
@@ -96,9 +87,7 @@ struct CardEditorView: View {
             }
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
-        #if os(macOS)
-        .frame(minWidth: 440, minHeight: 420)
-        #endif
+        .frameOnMac(minWidth: 440, minHeight: 420)
     }
 }
 

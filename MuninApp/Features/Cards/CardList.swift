@@ -2,19 +2,18 @@ import SwiftUI
 
 /// A view that shows the cards with a context menu and empty states.
 ///
-/// On macOS, Escape deselects the card to close its detail. On iOS, rows push
-/// the detail column.
+/// On macOS, Escape deselects the card to close its detail. On iOS, rows open
+/// the detail in a sheet in the compact layout, and in the detail column
+/// otherwise.
 struct CardList: View {
     /// The subscription state. Edit and Delete are disabled while the vault
     /// is read-only.
     @Environment(SubscriptionManager.self) private var subscriptions
     /// The width the macOS sidebar covers, which the rows start after.
     @Environment(\.sidebarWidth) private var sidebarWidth
-    #if os(iOS)
-    /// The horizontal size class. In a compact width, rows open their detail
-    /// in a sheet instead of pushing it.
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #endif
+    /// The app's layout. In the compact layout, rows open their detail in a
+    /// sheet instead of selecting it.
+    @Environment(\.appLayout) private var appLayout
 
     /// The cards, selection, and search text.
     @Bindable var viewModel: CardsViewModel
@@ -22,7 +21,7 @@ struct CardList: View {
     @Binding var pendingDeletion: CardItem?
     /// The action that the context menu's Edit item performs.
     let onEdit: (CardItem) -> Void
-    /// The action that opens a tapped card in a sheet, in a compact width.
+    /// The action that opens a tapped card in a sheet, in the compact layout.
     var onOpen: (CardItem) -> Void = { _ in }
 
     var body: some View {
@@ -67,7 +66,7 @@ struct CardList: View {
 
 private extension CardList {
     /// A row that selects its card, which opens the detail in a sheet in a
-    /// compact width and pushes or shows it otherwise.
+    /// compact layout and shows it in its column otherwise.
     @ViewBuilder
     func row(_ item: CardItem) -> some View {
         if opensInSheet {
@@ -81,7 +80,7 @@ private extension CardList {
         }
     }
 
-    /// Opens the tapped card: in a sheet in a compact width, otherwise by
+    /// Opens the tapped card: in a sheet in the compact layout, otherwise by
     /// selecting it.
     func open(_ ids: Set<CardItem.ID>) {
         guard let id = ids.first else { return }
@@ -93,12 +92,8 @@ private extension CardList {
     }
 
     /// A Boolean value that indicates whether rows open their detail in a
-    /// sheet: on iOS in a compact width.
+    /// sheet, in the compact layout.
     var opensInSheet: Bool {
-        #if os(iOS)
-        horizontalSizeClass == .compact
-        #else
-        false
-        #endif
+        appLayout == .compact
     }
 }

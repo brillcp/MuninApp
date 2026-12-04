@@ -9,6 +9,8 @@ import SwiftUI
 struct LockRecoveryKeyStep: View {
     /// The vault session to unlock.
     @Environment(VaultSession.self) private var session
+    /// The app's layout. On iOS, the Cancel button spans the panel's width.
+    @Environment(\.appLayout) private var appLayout
     /// The recovery key the user entered.
     @State private var recoveryKey = ""
     /// A Boolean value that indicates whether the recovery key field has focus.
@@ -28,17 +30,13 @@ struct LockRecoveryKeyStep: View {
                 .textFieldStyle(.roundedBorder)
                 .font(.body.monospaced())
                 .autocorrectionDisabled()
-                #if os(iOS)
-                .textInputAutocapitalization(.never)
-                #endif
+                .textInput(.verbatim)
                 .colorScheme(.light)
 
             LockButton("lock.recovery.continue") { session.unlock(recoveryKey: recoveryKey) }
                 .disabled(recoveryKey.isEmpty)
             LockButton("global.cancel", style: .tertiary, action: onCancel)
-                #if os(iOS)
-                .frame(maxWidth: .infinity)
-                #endif
+                .frame(maxWidth: appLayout == .mac ? nil : .infinity)
         }
     }
 }

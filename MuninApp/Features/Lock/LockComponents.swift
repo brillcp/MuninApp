@@ -62,6 +62,9 @@ struct LockPanel: View {
     @Environment(VaultSession.self) private var session
     /// The view model that receives the password list during unlock.
     @Environment(VaultViewModel.self) private var vaultModel
+    /// The app's layout. On iOS, the account button and the error span the
+    /// panel's width.
+    @Environment(\.appLayout) private var appLayout
     /// The step the user chose, or `nil` to show the default step.
     @State private var chosenStep: LockStep?
     /// A Boolean value that indicates whether to start biometric unlock once the
@@ -94,10 +97,8 @@ struct LockPanel: View {
                     LockButton(LocalizedKey("lock.switchAccount", email), style: .tertiary, action: switchAccount)
                         .lineLimit(1)
                         .truncationMode(.middle)
-                        #if os(iOS)
-                        .buttonSizing(.fitted)
-                        .frame(maxWidth: .infinity)
-                        #endif
+                        .buttonSizing(appLayout == .mac ? .automatic : .fitted)
+                        .frame(maxWidth: appLayout == .mac ? nil : .infinity)
                 }
             }
 
@@ -105,9 +106,7 @@ struct LockPanel: View {
                 Text(errorMessage)
                     .font(.footnote)
                     .foregroundStyle(.red)
-                    #if os(iOS)
-                    .frame(maxWidth: .infinity)
-                    #endif
+                    .frame(maxWidth: appLayout == .mac ? nil : .infinity)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

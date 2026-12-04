@@ -10,11 +10,9 @@ struct VaultPasswordList: View {
     @Environment(SubscriptionManager.self) private var subscriptions
     /// The width the macOS sidebar covers, which the rows start after.
     @Environment(\.sidebarWidth) private var sidebarWidth
-    #if os(iOS)
-    /// The horizontal size class. In a compact width, rows open their detail
-    /// in a sheet instead of pushing it.
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #endif
+    /// The app's layout. In the compact layout, rows open their detail in a
+    /// sheet instead of selecting it.
+    @Environment(\.appLayout) private var appLayout
 
     /// The passwords, selection and sort order.
     @Bindable var viewModel: VaultViewModel
@@ -22,7 +20,7 @@ struct VaultPasswordList: View {
     @Binding var pendingDeletion: PasswordItem?
     /// The action that the context menu's Edit item performs.
     let onEdit: (PasswordItem) -> Void
-    /// The action that opens a tapped password in a sheet, in a compact width.
+    /// The action that opens a tapped password in a sheet, in the compact layout.
     var onOpen: (PasswordItem) -> Void = { _ in }
 
     var body: some View {
@@ -90,7 +88,7 @@ private extension VaultPasswordList {
         .listStyle(.plain)
         .animation(DesignKit.Motion.listChange, value: viewModel.visibleItems.map(\.id))
         #if os(iOS)
-        .listSectionIndexVisibility(UIDevice.current.userInterfaceIdiom == .phone ? .visible : .hidden)
+        .listSectionIndexVisibility(appLayout == .compact ? .visible : .hidden)
         #else
         .alternatingRowBackgrounds(viewModel.visibleItems.isEmpty ? .disabled : .enabled)
         .onExitCommand { viewModel.selection = nil }
@@ -98,7 +96,7 @@ private extension VaultPasswordList {
     }
 
     /// A row that selects its item, which opens the detail in a sheet in a
-    /// compact width and pushes or shows it otherwise.
+    /// compact layout and shows it in its column otherwise.
     @ViewBuilder
     func row(_ item: PasswordItem) -> some View {
         if opensInSheet {
@@ -112,7 +110,7 @@ private extension VaultPasswordList {
         }
     }
 
-    /// Opens the tapped password: in a sheet in a compact width, otherwise by
+    /// Opens the tapped password: in a sheet in the compact layout, otherwise by
     /// selecting it.
     func open(_ ids: Set<PasswordItem.ID>) {
         guard let id = ids.first else { return }
@@ -124,12 +122,8 @@ private extension VaultPasswordList {
     }
 
     /// A Boolean value that indicates whether rows open their detail in a
-    /// sheet: on iOS in a compact width.
+    /// sheet, in the compact layout.
     var opensInSheet: Bool {
-        #if os(iOS)
-        horizontalSizeClass == .compact
-        #else
-        false
-        #endif
+        appLayout == .compact
     }
 }

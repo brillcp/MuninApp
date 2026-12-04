@@ -1,9 +1,8 @@
-#if os(iOS)
 import SwiftUI
 
 /// A lock screen layout with full-screen artwork and the unlock actions on a glass card at the bottom.
 ///
-/// Used on iPhone, and on iPad in a compact-width window.
+/// Used in the compact layout: on iPhone, and on iPad in a narrow window.
 struct LockFullScreenLayout: View {
     var body: some View {
         Color.clear
@@ -26,5 +25,3 @@ struct LockFullScreenLayout: View {
             .colorScheme(.dark)
     }
 }
-
-#endif

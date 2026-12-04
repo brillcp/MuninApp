@@ -25,6 +25,26 @@ nonisolated enum DesignKit {
         }
     }
 
+    /// Tokens for list and detail rows, which are roomier on iOS and denser
+    /// on macOS.
+    enum Row {
+        #if os(iOS)
+        /// The spacing between a row's icon and its text.
+        static let spacing = Spacing.Primitive.s16
+        /// The padding above and below a row's content.
+        static let verticalPadding = Spacing.Primitive.s6
+        /// The font of a row's text: subheadline on iOS.
+        static let font: Font? = .subheadline
+        #else
+        /// The spacing between a row's icon and its text.
+        static let spacing = Spacing.Primitive.s12
+        /// The padding above and below a row's content.
+        static let verticalPadding = Spacing.Primitive.s8
+        /// The font of a row's text: on macOS, `nil`, so it keeps the list's font.
+        static let font: Font? = nil
+        #endif
+    }
+
     /// Animation tokens, for implicit and explicit animations.
     enum Motion {
         /// The system default, for small state changes like copy feedback.

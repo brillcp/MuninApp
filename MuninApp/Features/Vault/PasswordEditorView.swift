@@ -47,15 +47,10 @@ struct PasswordEditorView: View {
                 Section {
                     TextField("password.field.url", text: $fields.url)
                         .autocorrectionDisabled()
-                        #if os(iOS)
-                        .keyboardType(.URL)
-                        .textInputAutocapitalization(.never)
-                        #endif
+                        .textInput(.url)
                     TextField("password.field.username", text: $fields.username)
                         .autocorrectionDisabled()
-                        #if os(iOS)
-                        .textInputAutocapitalization(.never)
-                        #endif
+                        .textInput(.verbatim)
                 }
 
                 Section("password.field.password") {
@@ -102,9 +97,7 @@ struct PasswordEditorView: View {
             }
         }
         .scrollEdgeEffectStyle(.soft, for: .top)
-        #if os(macOS)
-        .frame(minWidth: 440, minHeight: 420)
-        #endif
+        .frameOnMac(minWidth: 440, minHeight: 420)
     }
 }
 

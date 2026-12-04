@@ -19,13 +19,9 @@ struct MasterPasswordSetupView: View {
 
             VStack(spacing: DesignKit.Spacing.Primitive.s12) {
                 SecureField("masterPassword.field", text: $password)
-                    #if os(iOS)
-                    .textContentType(.newPassword)
-                    #endif
+                    .textInput(.newPassword)
                 SecureField("masterPassword.confirm", text: $confirmation)
-                    #if os(iOS)
-                    .textContentType(.newPassword)
-                    #endif
+                    .textInput(.newPassword)
                     .onSubmit(save)
             }
             .textFieldStyle(.roundedBorder)

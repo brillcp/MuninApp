@@ -20,15 +20,11 @@ struct ManualEntrySection: View {
             TextField("addAccount.manual.issuer", text: $issuer)
             TextField("addAccount.manual.account", text: $name)
                 .autocorrectionDisabled()
-                #if os(iOS)
-                .textInputAutocapitalization(.never)
-                #endif
+                .textInput(.verbatim)
             TextField("addAccount.manual.setupKey", text: $secret)
                 .font(.body.monospaced())
                 .autocorrectionDisabled()
-                #if os(iOS)
-                .textInputAutocapitalization(.characters)
-                #endif
+                .textInput(.uppercase)
             Picker("addAccount.manual.digits", selection: $digits) {
                 Text(6, format: .number).tag(6)
                 Text(8, format: .number).tag(8)

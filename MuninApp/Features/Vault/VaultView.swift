@@ -4,11 +4,9 @@ import UniformTypeIdentifiers
 /// A view that shows the password list and the selected password's detail,
 /// and handles creating, editing, deleting, and importing passwords.
 struct VaultView: View {
-    #if os(iOS)
-    /// The horizontal size class. In a compact width, the detail opens in a
-    /// sheet instead of a column.
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #endif
+    /// The app's layout. In the compact layout, the detail opens in a sheet
+    /// instead of a column.
+    @Environment(\.appLayout) private var appLayout
     /// The subscription status; without a subscription, the vault is read-only.
     @Environment(SubscriptionManager.self) private var subscriptions
     /// The AutoFill status, which shows a banner while AutoFill is off.
@@ -153,7 +151,7 @@ private extension VaultView {
                 .animation(DesignKit.Motion.quickBouncy, value: isDetailVisible)
         }
         #else
-        if horizontalSizeClass == .compact {
+        if opensInSheet {
             NavigationStack {
                 listColumn
             }
@@ -170,9 +168,15 @@ private extension VaultView {
         #endif
     }
 
-    /// Opens a password in the sheet, on iOS in a compact width.
+    /// Opens a password in the sheet, in the compact layout.
     func openSheet(_ item: PasswordItem) {
         sheetItem = item
+    }
+
+    /// A Boolean value that indicates whether the detail opens in a sheet, in
+    /// the compact layout. Otherwise it shows in its own column.
+    var opensInSheet: Bool {
+        appLayout == .compact
     }
 
     /// The list's navigation chrome: the title, the toolbar, and on macOS, the
@@ -304,14 +308,7 @@ struct PasswordItemRow: View {
     let item: PasswordItem
 
     var body: some View {
-        #if os(iOS)
-        let spacing: CGFloat = DesignKit.Spacing.Primitive.s16
-        let vertical: CGFloat = DesignKit.Spacing.Primitive.s6
-        #else
-        let spacing: CGFloat = DesignKit.Spacing.Primitive.s12
-        let vertical: CGFloat = DesignKit.Spacing.Primitive.s8
-        #endif
-        HStack(spacing: spacing) {
+        HStack(spacing: DesignKit.Row.spacing) {
             WebsiteIcon(url: item.url)
             VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s2) {
                 Text(item.name)
@@ -321,10 +318,8 @@ struct PasswordItemRow: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            #if os(iOS)
-            .font(.subheadline)
-            #endif
+            .font(DesignKit.Row.font)
         }
-        .padding(.vertical, vertical)
+        .padding(.vertical, DesignKit.Row.verticalPadding)
     }
 }

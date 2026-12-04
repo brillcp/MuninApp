@@ -14,9 +14,7 @@ struct LinkSection: View {
                 .lineLimit(1...4)
                 .font(.body.monospaced())
                 .autocorrectionDisabled()
-                #if os(iOS)
-                .textInputAutocapitalization(.never)
-                #endif
+                .textInput(.verbatim)
             Button("addAccount.link.add") { onSubmit(link) }
                 .disabled(link.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         } header: {

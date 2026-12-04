@@ -8,14 +8,7 @@ struct CardRow: View {
     let lastDigits: String
 
     var body: some View {
-        #if os(iOS)
-        let spacing: CGFloat = DesignKit.Spacing.Primitive.s16
-        let vertical: CGFloat = DesignKit.Spacing.Primitive.s6
-        #else
-        let spacing: CGFloat = DesignKit.Spacing.Primitive.s12
-        let vertical: CGFloat = DesignKit.Spacing.Primitive.s8
-        #endif
-        HStack(spacing: spacing) {
+        HStack(spacing: DesignKit.Row.spacing) {
             Image(systemName: DesignKit.Icon.cards)
                 .font(.title2)
                 .foregroundStyle(.tint)
@@ -29,10 +22,8 @@ struct CardRow: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            #if os(iOS)
-            .font(.subheadline)
-            #endif
+            .font(DesignKit.Row.font)
         }
-        .padding(.vertical, vertical)
+        .padding(.vertical, DesignKit.Row.verticalPadding)
     }
 }

@@ -8,6 +8,8 @@ import SwiftUI
 struct LockBiometricsStep: View {
     /// The vault session to unlock.
     @Environment(VaultSession.self) private var session
+    /// The app's layout. On macOS, the spinner sits beside the buttons.
+    @Environment(\.appLayout) private var appLayout
     /// The view model that receives the password list during unlock.
     @Environment(VaultViewModel.self) private var vaultModel
 
@@ -40,11 +42,7 @@ private extension LockBiometricsStep {
     /// spinner: on iOS while unlocking. On macOS, the spinner sits to the
     /// right of the buttons instead.
     var showsButtonSpinner: Bool {
-        #if os(iOS)
-        isUnlocking
-        #else
-        false
-        #endif
+        isUnlocking && appLayout != .mac
     }
 
     /// Unlocks with Face ID or Touch ID and downloads the password list.

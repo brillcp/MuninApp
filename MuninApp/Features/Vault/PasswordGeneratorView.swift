@@ -73,9 +73,7 @@ struct PasswordGeneratorView: View {
         .onChange(of: generator.useCapitals) { regenerate() }
         .onChange(of: generator.useDigits) { regenerate() }
         .onChange(of: generator.useSymbols) { regenerate() }
-        #if os(iOS)
         .presentationDetents([.medium, .large])
-        #endif
     }
 }
 

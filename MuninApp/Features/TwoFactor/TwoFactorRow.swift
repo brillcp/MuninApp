@@ -88,9 +88,7 @@ struct AccountLabel: View, Equatable {
                     .foregroundStyle(.secondary)
             }
         }
-        #if os(iOS)
-        .font(.subheadline)
-        #endif
+        .font(DesignKit.Row.font)
         .lineLimit(1)
     }
 }

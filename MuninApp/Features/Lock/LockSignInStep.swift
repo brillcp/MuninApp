@@ -5,6 +5,8 @@ import SwiftUI
 struct LockSignInStep: View {
     /// The sign-in state that handles the Sign in with Apple request.
     @Environment(AuthManager.self) private var auth
+    /// The app's layout. On iOS, the Cancel button spans the panel's width.
+    @Environment(\.appLayout) private var appLayout
     /// The color scheme, which picks the button's style.
     @Environment(\.colorScheme) private var colorScheme
 
@@ -31,9 +33,7 @@ struct LockSignInStep: View {
 
             if let onCancel {
                 LockButton("global.cancel", style: .tertiary, action: onCancel)
-                    #if os(iOS)
-                    .frame(maxWidth: .infinity)
-                    #endif
+                    .frame(maxWidth: appLayout == .mac ? nil : .infinity)
             }
         }
     }

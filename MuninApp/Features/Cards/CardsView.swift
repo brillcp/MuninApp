@@ -3,11 +3,9 @@ import SwiftUI
 /// A view that shows the card list and the selected card's detail, and
 /// handles creating, editing, and deleting cards.
 struct CardsView: View {
-    #if os(iOS)
-    /// The horizontal size class. In a compact width, the detail opens in a
-    /// sheet instead of a column.
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    #endif
+    /// The app's layout. In the compact layout, the detail opens in a sheet
+    /// instead of a column.
+    @Environment(\.appLayout) private var appLayout
     /// The subscription status; without a subscription, the vault is read-only.
     @Environment(SubscriptionManager.self) private var subscriptions
     /// A Boolean value that indicates whether the New Card sheet is presented.
@@ -82,7 +80,7 @@ private extension CardsView {
                 .animation(DesignKit.Motion.quickBouncy, value: isDetailVisible)
         }
         #else
-        if horizontalSizeClass == .compact {
+        if opensInSheet {
             NavigationStack {
                 listColumn
             }
@@ -99,9 +97,15 @@ private extension CardsView {
         #endif
     }
 
-    /// Opens a card in the sheet, on iOS in a compact width.
+    /// Opens a card in the sheet, in the compact layout.
     func openSheet(_ item: CardItem) {
         sheetItem = item
+    }
+
+    /// A Boolean value that indicates whether the detail opens in a sheet, in
+    /// the compact layout. Otherwise it shows in its own column.
+    var opensInSheet: Bool {
+        appLayout == .compact
     }
 
     /// The list's navigation chrome: the title, the toolbar, the subscription

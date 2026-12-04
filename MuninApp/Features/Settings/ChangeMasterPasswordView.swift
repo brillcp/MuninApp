@@ -22,19 +22,13 @@ struct ChangeMasterPasswordView: View {
             Form {
                 Section {
                     SecureField("settings.currentMasterPassword", text: $current)
-                        #if os(iOS)
-                        .textContentType(.password)
-                        #endif
+                        .textInput(.password)
                 }
                 Section {
                     SecureField("masterPassword.field", text: $password)
-                        #if os(iOS)
-                        .textContentType(.newPassword)
-                        #endif
+                        .textInput(.newPassword)
                     SecureField("masterPassword.confirm", text: $confirmation)
-                        #if os(iOS)
-                        .textContentType(.newPassword)
-                        #endif
+                        .textInput(.newPassword)
                         .onSubmit(save)
                 } footer: {
                     if let problem {
@@ -63,9 +57,7 @@ struct ChangeMasterPasswordView: View {
         .onAppear(perform: session.clearError)
         .onDisappear(perform: session.clearError)
         .scrollEdgeEffectStyle(.soft, for: .top)
-        #if os(macOS)
-        .frame(minWidth: 420, minHeight: 320)
-        #endif
+        .frameOnMac(minWidth: 420, minHeight: 320)
     }
 }
 

@@ -50,6 +50,7 @@ struct ContentView: View {
             .transition(.opacity.combined(with: .scale(1.1)))
         }
         .animation(DesignKit.Motion.slowSmooth, value: showsLockScreen)
+        .resolvesAppLayout()
         .task(id: auth.userID, prepare)
         .onOpenURL(perform: handleURL)
         .task(updateChecker.check)

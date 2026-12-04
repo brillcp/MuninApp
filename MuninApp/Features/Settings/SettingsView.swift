@@ -187,9 +187,7 @@ struct SettingsView: View {
         }
         .manageSubscriptions(isPresented: $isManagingSubscription)
         .buttonStyle(.plain)
-        #if os(macOS)
-        .frame(width: 460, height: 620)
-        #endif
+        .frameOnMac(width: 460, height: 620)
     }
 }
 
