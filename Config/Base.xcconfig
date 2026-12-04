@@ -2,8 +2,8 @@
 
 // The version shown on the App Store, and the build number. The release
 // workflow updates both.
-MARKETING_VERSION = 1.4
-CURRENT_PROJECT_VERSION = 2528.1400
+MARKETING_VERSION = 1.5
+CURRENT_PROJECT_VERSION = 2529.1325
 
 // The Apple developer team that signs the app.
 DEVELOPMENT_TEAM = V39999UVRP
