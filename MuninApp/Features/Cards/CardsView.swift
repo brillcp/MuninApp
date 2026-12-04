@@ -26,7 +26,7 @@ struct CardsView: View {
     /// The card shown in the detail panel on macOS. It persists after
     /// deselection so the panel animates out with its content.
     @State private var panelItem: CardItem?
-    /// The card open in a sheet on iOS in a compact width, such as on iPhone.
+    /// The card open in a sheet in the compact layout, such as on iPhone.
     @State private var sheetItem: CardItem?
 
     /// The cards and their selection.
@@ -61,8 +61,8 @@ private extension CardsView {
     ///
     /// On macOS, the detail floats over the list's trailing edge as a glass
     /// panel, the same way as the password panel; see ``VaultView``. On iOS,
-    /// the detail opens in a sheet in a compact width and in a
-    /// `NavigationSplitView` column in a regular width, as in ``VaultView``.
+    /// the detail opens in a sheet in the compact layout and in a
+    /// `NavigationSplitView` column in the regular layout, as in ``VaultView``.
     @ViewBuilder
     var columns: some View {
         #if os(macOS)

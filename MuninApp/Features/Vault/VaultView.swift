@@ -33,7 +33,7 @@ struct VaultView: View {
     /// The item shown in the detail panel on macOS. It persists after
     /// deselection so the panel animates out with its content.
     @State private var panelItem: PasswordItem?
-    /// The password open in a sheet on iOS in a compact width, such as on iPhone.
+    /// The password open in a sheet in the compact layout, such as on iPhone.
     @State private var sheetItem: PasswordItem?
 
     /// The passwords and their selection.
@@ -131,9 +131,10 @@ private extension VaultView {
     /// panel closes, `panelItem` keeps the last item so its content animates
     /// out with it.
     ///
-    /// On iOS in a compact width, such as on iPhone, tapping a row opens the
+    /// In the compact layout, such as on iPhone, tapping a row opens the
     /// detail in a sheet at half height, which can be pulled up to full height.
-    /// In a regular width, the detail is a `NavigationSplitView` column.
+    /// In the regular layout, such as on iPad, the detail is a
+    /// `NavigationSplitView` column. See ``AppLayout``.
     @ViewBuilder
     var columns: some View {
         #if os(macOS)

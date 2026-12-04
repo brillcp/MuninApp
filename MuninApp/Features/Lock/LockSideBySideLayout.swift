@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The lock screen layout for macOS and regular-width iPad windows, with the
+/// The lock screen layout for macOS and wide iPad windows, with the
 /// logo, unlock actions, and version on the left and artwork on the right.
 ///
 /// The unlock actions sit between two spacers, halfway between the logo at
