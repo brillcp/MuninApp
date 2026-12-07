@@ -117,7 +117,7 @@ nonisolated enum DesignKit {
 
         // MARK: Sorting
         /// The sort menu.
-        static let sort = "arrow.up.arrow.down"
+        static let sort = "arrow.up.and.down.text.horizontal"
         /// Sort by title.
         static let sortByTitle = "textformat"
         /// Sort by date edited.
