@@ -175,11 +175,7 @@ written only to the location the user picks in the save panel.
 
 Every target is built with Enhanced Security: typed allocators and
 zero-initialized stack variables. Pointer authentication is off until the
-Networking package builds for arm64e. The app also runs as a
-hardened process with a hardened heap, read-only dyld state, platform
-restrictions, and hardware memory tagging in soft mode on devices that
-support it. Each setting and the reason for it is recorded in
-[xcode-security-settings.md](xcode-security-settings.md).
+Networking package builds for arm64e.
 
 ### Locking
 
