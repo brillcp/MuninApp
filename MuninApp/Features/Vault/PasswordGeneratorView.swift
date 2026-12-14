@@ -5,6 +5,8 @@ import SwiftUI
 /// The view generates a new password when it appears and whenever a setting
 /// changes.
 struct PasswordGeneratorView: View {
+    /// The clipboard that copy actions use.
+    @Environment(\.clipboard) private var clipboard
     /// The generator's settings.
     @State private var generator = PasswordGenerator()
     @State private var password = ""
@@ -33,7 +35,7 @@ struct PasswordGeneratorView: View {
                     .labelStyle(.iconOnly)
                     Button("global.copy", systemImage: DesignKit.Icon.copy) {
                         hapticTaps += 1
-                        Pasteboard.copySensitive(password)
+                        clipboard.copySensitive(password)
                     }
                     .labelStyle(.iconOnly)
                 }

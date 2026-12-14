@@ -10,8 +10,8 @@ struct LockBiometricsStep: View {
     @Environment(VaultSession.self) private var session
     /// The app's layout. On macOS, the spinner sits beside the buttons.
     @Environment(\.appLayout) private var appLayout
-    /// The view model that receives the password list during unlock.
-    @Environment(VaultViewModel.self) private var vaultModel
+    /// The object that downloads the password list while unlocking.
+    @Environment(\.unlockPrefetcher) private var prefetcher
 
     /// The action that switches to the master password step.
     let onUseMasterPassword: () -> Void
@@ -47,6 +47,6 @@ private extension LockBiometricsStep {
 
     /// Unlocks with Face ID or Touch ID and downloads the password list.
     func unlockWithBiometrics() {
-        Task { await session.unlockWithBiometrics(prefetchingInto: vaultModel) }
+        Task { await session.unlockWithBiometrics(prefetchingInto: prefetcher) }
     }
 }

@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 @testable import MuninApp
+import Synchronization
 
 /// Key derivation parameters with few rounds, so tests stay fast.
 let fastKDF = KDFParameters(algorithm: KDFParameters.pbkdf2SHA256, iterations: 1_000, salt: Data("0123456789abcdef".utf8).base64EncodedString())
@@ -147,4 +148,43 @@ func makeUnlockedSession(password: String = "correct horse") async throws -> (Va
     await session.prepare()
     await session.unlock(masterPassword: password)
     return (session, api, user)
+}
+
+/// A session store in memory, which any actor can use.
+nonisolated final class FakeSessionStore: SessionStore {
+    /// The stored values.
+    private struct Values {
+        var access: String?
+        var refresh: String?
+        var userID: String?
+        var email: String?
+    }
+
+    /// The stored values, behind a lock.
+    private let values: Mutex<Values>
+
+    /// Creates a store with a signed-in session, or an empty one.
+    init(userID: String? = nil, email: String? = nil, refresh: String? = nil) {
+        values = Mutex(Values(access: nil, refresh: refresh, userID: userID, email: email))
+    }
+
+    func loadAccessToken() -> String? { values.withLock { $0.access } }
+    func loadRefreshToken() -> String? { values.withLock { $0.refresh } }
+    func saveTokens(access: String, refresh: String) { values.withLock { $0.access = access; $0.refresh = refresh } }
+    func deleteTokens() { values.withLock { $0.access = nil; $0.refresh = nil } }
+    func loadUserID() -> String? { values.withLock { $0.userID } }
+    func loadEmail() -> String? { values.withLock { $0.email } }
+    func saveUser(id: String?, email: String?) { values.withLock { $0.userID = id; $0.email = email } }
+}
+
+/// AutoFill suggestions that count removals instead of touching the system store.
+final class FakeAutoFillSuggestions: AutoFillSuggestions {
+    /// The number of times every suggestion was removed.
+    private(set) var removeAllCount = 0
+
+    func replaceAll(with items: [PasswordItem]) {}
+    func save(_ items: [PasswordItem]) {}
+    func replace(_ original: PasswordItem, with updated: PasswordItem) {}
+    func remove(_ items: [PasswordItem]) {}
+    func removeAll() { removeAllCount += 1 }
 }

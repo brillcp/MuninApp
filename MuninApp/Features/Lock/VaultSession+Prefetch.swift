@@ -9,21 +9,21 @@ import Foundation
 extension VaultSession {
     /// Unlocks with Face ID or Touch ID while downloading the password list.
     ///
-    /// - Parameter vaultModel: The view model that receives the password list.
-    func unlockWithBiometrics(prefetchingInto vaultModel: VaultViewModel) async {
-        vaultModel.prefetch()
+    /// - Parameter prefetcher: The object that downloads its data meanwhile, if any.
+    func unlockWithBiometrics(prefetchingInto prefetcher: (any UnlockPrefetching)?) async {
+        prefetcher?.prefetch()
         await unlockWithBiometrics()
-        if state != .unlocked { vaultModel.discardPrefetch() }
+        if state != .unlocked { prefetcher?.discardPrefetch() }
     }
 
     /// Unlocks with the master password while downloading the password list.
     ///
     /// - Parameters:
     ///   - masterPassword: The master password.
-    ///   - vaultModel: The view model that receives the password list.
-    func unlock(masterPassword: String, prefetchingInto vaultModel: VaultViewModel) async {
-        vaultModel.prefetch()
+    ///   - prefetcher: The object that downloads its data meanwhile, if any.
+    func unlock(masterPassword: String, prefetchingInto prefetcher: (any UnlockPrefetching)?) async {
+        prefetcher?.prefetch()
         await unlock(masterPassword: masterPassword)
-        if state != .unlocked { vaultModel.discardPrefetch() }
+        if state != .unlocked { prefetcher?.discardPrefetch() }
     }
 }

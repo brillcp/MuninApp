@@ -14,6 +14,8 @@ struct MenuBarContent: View {
     @Environment(VaultViewModel.self) private var vaultModel
     /// The action that opens the main window.
     @Environment(\.openWindow) private var openWindow
+    /// The clipboard that copy actions use.
+    @Environment(\.clipboard) private var clipboard
 
     /// The search text.
     @State private var query = ""
@@ -121,7 +123,7 @@ private extension MenuBarContent {
 
     /// Copies the item's username and shows Copied on its row.
     func copyUsername(_ item: PasswordItem) {
-        Pasteboard.copy(item.username)
+        clipboard.copy(item.username)
         showCopied(CopiedField(id: item.id, field: .username))
     }
 

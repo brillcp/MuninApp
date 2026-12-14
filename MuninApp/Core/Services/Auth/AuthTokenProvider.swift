@@ -7,7 +7,8 @@ import Synchronization
 ///
 /// Access tokens are short-lived. Call ``ensureFresh()`` before a request to
 /// exchange a missing, expired, or nearly expired token for a new pair using
-/// the stored refresh token. Tokens persist in the Keychain.
+/// the stored refresh token. Tokens persist in a ``SessionStore``, the
+/// Keychain by default.
 ///
 /// The network services read ``token`` from their own actors, so the tokens
 /// are kept behind a lock and the `TokenProvidable` methods aren't tied to the
@@ -28,6 +29,8 @@ final class AuthTokenProvider: nonisolated TokenProvidable {
 
     /// The tokens, behind a lock so any actor can read them.
     private let tokens: Mutex<Tokens>
+    /// The store that keeps the tokens between launches.
+    private let store: any SessionStore
 
     /// The interval before expiration at which the token refreshes, so an
     /// in-flight request doesn't race the expiration.
@@ -42,9 +45,12 @@ final class AuthTokenProvider: nonisolated TokenProvidable {
     /// The service that sends requests to the auth server.
     private let authService: Network.Service
 
-    /// Creates a provider with the session saved in the Keychain.
-    init() {
-        tokens = Mutex(Self.storedTokens())
+    /// Creates a provider with the session saved in a store.
+    ///
+    /// - Parameter store: The store that keeps the tokens between launches.
+    init(store: any SessionStore = KeychainSessionStore()) {
+        self.store = store
+        tokens = Mutex(Self.storedTokens(in: store))
 
         let server = ServerConfig(
             baseURL: APIConfig.authBaseURL,
@@ -70,11 +76,10 @@ extension AuthTokenProvider {
         tokens.withLock { $0.access = token }
     }
 
-    /// Clears the session from memory and the Keychain.
+    /// Clears the session from memory and the store.
     nonisolated func reset() {
         tokens.withLock { $0 = Tokens() }
-        KeychainService.deleteAccessToken()
-        KeychainService.deleteRefreshToken()
+        store.deleteTokens()
     }
 
     // MARK: - Session
@@ -96,12 +101,12 @@ extension AuthTokenProvider {
     /// Refreshes the access token if it's missing, expired, or about to expire.
     ///
     /// The app and the AutoFill extension share the session through the
-    /// Keychain. Because the auth server rotates the refresh token, this
-    /// method rereads the Keychain first, in case the other process already
+    /// store. Because the auth server rotates the refresh token, this
+    /// method rereads the store first, in case the other process already
     /// refreshed; using a stale refresh token would end the session.
     func ensureFresh() async throws {
         if isFresh { return }
-        reloadFromKeychain()
+        reloadFromStore()
         if isFresh { return }
         try await refreshShared()
     }
@@ -117,15 +122,15 @@ private extension AuthTokenProvider {
     }
 
     /// Loads a session that the app or the AutoFill extension saved.
-    func reloadFromKeychain() {
-        let stored = Self.storedTokens()
+    func reloadFromStore() {
+        let stored = Self.storedTokens(in: store)
         tokens.withLock { $0 = stored }
     }
 
-    /// Returns the tokens saved in the Keychain.
-    nonisolated static func storedTokens() -> Tokens {
-        let access = KeychainService.loadAccessToken()
-        return Tokens(access: access, refresh: KeychainService.loadRefreshToken(), expiresAt: access.flatMap(expiry(of:)))
+    /// Returns the tokens saved in a store.
+    nonisolated static func storedTokens(in store: any SessionStore) -> Tokens {
+        let access = store.loadAccessToken()
+        return Tokens(access: access, refresh: store.loadRefreshToken(), expiresAt: access.flatMap(expiry(of:)))
     }
 
     /// Returns the expiration date from a token's `exp` claim.
@@ -142,16 +147,14 @@ private extension AuthTokenProvider {
         return Date(timeIntervalSince1970: claims.exp)
     }
 
-    /// Caches a new session and saves its tokens to the Keychain.
+    /// Caches a new session and saves its tokens to the store.
     func setSession(_ session: AuthSession) {
         let expiresAt = Self.expiry(of: session.accessToken)
             ?? Date().addingTimeInterval(TimeInterval(session.expiresIn))
         tokens.withLock {
             $0 = Tokens(access: session.accessToken, refresh: session.refreshToken, expiresAt: expiresAt)
         }
-
-        KeychainService.saveAccessToken(session.accessToken)
-        KeychainService.saveRefreshToken(session.refreshToken)
+        store.saveTokens(access: session.accessToken, refresh: session.refreshToken)
     }
 
     /// Coalesces concurrent refresh attempts into a single task.

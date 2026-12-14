@@ -50,7 +50,7 @@ MuninApp/              The app target
 ├── Core/
 │   ├── DesignSystem/  Design tokens, shared components, layout and platform helpers, and AppKit color overrides
 │   ├── Domain/        Password items, the password generator, and vault errors
-│   ├── Security/      The vault session's lock states, saving the vault key, master password rules, settings, and auto-lock
+│   ├── Security/      The vault session's lock states, unlocking (shared with AutoFill), saving the vault key, master password rules, settings, and auto-lock
 │   ├── Services/      The API protocol and client, sign-in, subscription, AutoFill, icons, updates
 │   ├── Utilities/     Keychain, clipboard, localization helpers
 │   └── Vault/         Encryption, key wrapping, decoding, TOTP, and import/export
@@ -59,13 +59,12 @@ MuninApp/              The app target
     ├── AutoFill/      AutoFill setup guide and banner
     ├── Cards/         The card list, detail, and editor
     ├── Lock/          Sign-in and lock screen
-    ├── Main/          The main window: sidebar and tabs
-    ├── MenuBar/       The Mac menu bar extra
+    ├── Main/          The main window: sidebar, tabs, and the sheet for actions that need a subscription
     ├── Onboarding/    The welcome screen and vault setup before sign-in
     ├── Settings/      Settings and changing the master password
-    ├── Subscription/  Paywall, the gate for actions that need a subscription, and banners
+    ├── Subscription/  Paywall and subscription banners
     ├── TwoFactor/     The list of 2FA codes
-    ├── Vault/         The password list, detail, editor, and generator
+    ├── Vault/         The password list, detail, editor, generator, and the Mac menu bar extra
     └── VaultKey/      Master password setup and the recovery key
 MuninAutoFill/         The AutoFill credential provider extension
 MuninTests/            Unit tests

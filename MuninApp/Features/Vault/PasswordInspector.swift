@@ -10,6 +10,10 @@ import SwiftUI
 struct PasswordInspector: View {
     /// The action that opens the item's website.
     @Environment(\.openURL) private var openURL
+    /// The clipboard that copy actions use.
+    @Environment(\.clipboard) private var clipboard
+    /// The store that provides the website icon's color.
+    @Environment(\.websiteIcons) private var websiteIcons
 
     /// The decrypted password while it's revealed.
     @State private var revealedPassword: String?
@@ -52,9 +56,9 @@ struct PasswordInspector: View {
                 DetailRow(label: "password.field.username", isCopied: copiedField == .username) {
                     Text(item.username)
                 } actions: {
-                    copyButton(.username) { Pasteboard.copy(item.username) }
+                    copyButton(.username) { clipboard.copy(item.username) }
                 }
-                .onTapGesture { copy(.username) { Pasteboard.copy(item.username) } }
+                .onTapGesture { copy(.username) { clipboard.copy(item.username) } }
 
                 DetailRow(label: "password.field.password", isCopied: copiedField == .password) {
                     if let revealedPassword {
@@ -89,7 +93,7 @@ struct PasswordInspector: View {
                         }
                     }
                 }
-                .onTapGesture { copy(.url) { Pasteboard.copy(item.url) } }
+                .onTapGesture { copy(.url) { clipboard.copy(item.url) } }
             }
 
             if let note, !note.isEmpty {
@@ -98,7 +102,7 @@ struct PasswordInspector: View {
                         Text(note)
                             .textSelection(.enabled)
                     } actions: {
-                        copyButton(.note) { Pasteboard.copy(note) }
+                        copyButton(.note) { clipboard.copy(note) }
                     }
                 }
             }
@@ -130,11 +134,11 @@ struct PasswordInspector: View {
                     .opacity(0.12)
                     .ignoresSafeArea()
             } else {
-                Color(.systemGroupedBackground).ignoresSafeArea()
+                Color(uiColor: .systemGroupedBackground).ignoresSafeArea()
             }
         }
         .task(id: item.url) {
-            tint = await WebsiteIconStore.shared.dominantColor(for: item.url)
+            tint = await websiteIcons.dominantColor(for: item.url)
         }
         #endif
         .task(id: item.encryptedNote, loadNote)

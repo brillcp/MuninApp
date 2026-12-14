@@ -10,6 +10,8 @@ import SwiftUI
 /// ``CardInspectorHeader`` heads the form; on iOS, the card's name is in the
 /// navigation title.
 struct CardInspector: View {
+    /// The clipboard that copy actions use.
+    @Environment(\.clipboard) private var clipboard
 
     /// The decrypted expiry date while the card is displayed.
     @State private var expiry: String?
@@ -83,7 +85,7 @@ struct CardInspector: View {
                         Text(note)
                             .textSelection(.enabled)
                     } actions: {
-                        copyButton(.note) { Pasteboard.copy(note) }
+                        copyButton(.note) { clipboard.copy(note) }
                     }
                 }
             }
@@ -108,7 +110,7 @@ struct CardInspector: View {
         .scrollContentBackground(.hidden)
         .sensoryFeedback(.impact(weight: .light), trigger: hapticTaps)
         #if os(iOS)
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
         .tint(.accent)
         #endif
         .task(id: item.encryptedExpiry, loadExpiry)
@@ -138,7 +140,7 @@ private extension CardInspector {
 
     /// Copies the cardholder name.
     func copyHolder() {
-        Pasteboard.copy(item.holder)
+        clipboard.copy(item.holder)
     }
 
     /// Copies the card number, cleared from the clipboard after a minute.
@@ -148,7 +150,7 @@ private extension CardInspector {
 
     /// Copies the expiry date.
     func copyExpiry() {
-        if let expiry { Pasteboard.copy(expiry) }
+        if let expiry { clipboard.copy(expiry) }
     }
 
     /// Copies the security code, cleared from the clipboard after a minute.

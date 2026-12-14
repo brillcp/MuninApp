@@ -235,3 +235,8 @@ private extension WebsiteIconStore {
         return nil
     }
 }
+
+extension EnvironmentValues {
+    /// The store that views load website icons from.
+    @Entry var websiteIcons: WebsiteIconStore = .shared
+}

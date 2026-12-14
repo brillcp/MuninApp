@@ -64,9 +64,9 @@ private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
     /// instead of the custom one, because a camera sits where the bar's
     /// buttons are, as on a folded iPhone Duo.
     @State private var usesStandardTitle = false
-    /// The action that locks the vault, provided while it's unlocked. Lock
-    /// shows only when there's one, so not before sign-in.
-    @Environment(\.lockAction) private var lockAction
+    /// The object that locks the vault. Lock shows only while the vault is
+    /// unlocked, so not before sign-in.
+    @Environment(\.vaultLock) private var vaultLock
 
     /// The title, which is also the navigation title for the back button.
     let title: Text
@@ -102,8 +102,8 @@ private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
             .toolbarTitleDisplayMode(usesStandardTitle ? .inlineLarge : .inline)
             .toolbar(removing: usesStandardTitle ? nil : .title)
             .toolbar {
-                if showsLockButton, let lockAction {
-                    ToolbarItem(placement: usesStandardTitle ? .topBarTrailing : .topBarLeading) { LockToolbarButton(lockAction: lockAction) }
+                if showsLockButton, let vaultLock, vaultLock.isUnlocked {
+                    ToolbarItem(placement: usesStandardTitle ? .topBarTrailing : .topBarLeading) { LockToolbarButton(vaultLock: vaultLock) }
                 }
                 if let onCancel {
                     ToolbarItem(placement: .topBarLeading) {
@@ -139,8 +139,8 @@ private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
             }
         }
         .toolbar {
-            if showsLockButton, let lockAction {
-                ToolbarItem(placement: .navigation) { LockToolbarButton(lockAction: lockAction) }
+            if showsLockButton, let vaultLock, vaultLock.isUnlocked {
+                ToolbarItem(placement: .navigation) { LockToolbarButton(vaultLock: vaultLock) }
             }
             if let onCancel {
                 ToolbarItem(placement: .cancellationAction) {

@@ -78,3 +78,48 @@ private extension AutoFillIdentities {
         await ASCredentialIdentityStore.shared.state().isEnabled
     }
 }
+
+/// The AutoFill keyboard suggestions for passwords.
+///
+/// Models receive it in their initializer, so tests can pass their own.
+/// ``SystemAutoFillSuggestions`` uses the system's credential identity store.
+protocol AutoFillSuggestions {
+    /// Replaces all suggestions with the given items.
+    func replaceAll(with items: [PasswordItem])
+    /// Adds suggestions for new items.
+    func save(_ items: [PasswordItem])
+    /// Replaces an item's suggestion after it's edited.
+    func replace(_ original: PasswordItem, with updated: PasswordItem)
+    /// Removes the suggestions for deleted items.
+    func remove(_ items: [PasswordItem])
+    /// Removes every suggestion, for example on sign-out.
+    func removeAll()
+}
+
+/// The suggestions in the system's credential identity store; see ``AutoFillIdentities``.
+struct SystemAutoFillSuggestions: AutoFillSuggestions {
+    /// Replaces all suggestions with the given items.
+    func replaceAll(with items: [PasswordItem]) {
+        AutoFillIdentities.replaceAll(with: items)
+    }
+
+    /// Adds suggestions for new items.
+    func save(_ items: [PasswordItem]) {
+        AutoFillIdentities.save(items)
+    }
+
+    /// Replaces an item's suggestion after it's edited.
+    func replace(_ original: PasswordItem, with updated: PasswordItem) {
+        AutoFillIdentities.replace(original, with: updated)
+    }
+
+    /// Removes the suggestions for deleted items.
+    func remove(_ items: [PasswordItem]) {
+        AutoFillIdentities.remove(items)
+    }
+
+    /// Removes every suggestion.
+    func removeAll() {
+        AutoFillIdentities.removeAll()
+    }
+}

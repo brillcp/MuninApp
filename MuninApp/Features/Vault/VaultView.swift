@@ -25,7 +25,7 @@ struct VaultView: View {
     /// The trigger that lets ⌘F focus the search field on macOS.
     @State private var searchFocusRequest = SearchFocusRequest()
     /// The CSV import in progress.
-    @State private var importer: PasswordImporter
+    @State private var importer = PasswordImporter()
     /// A counter that toolbar buttons increment to play a light haptic.
     @State private var hapticTaps = 0
     /// A Boolean value that indicates whether the detail panel is visible on
@@ -40,17 +40,16 @@ struct VaultView: View {
     /// The passwords and their selection.
     @Bindable var viewModel: VaultViewModel
     /// The 2FA accounts, which receive 2FA secrets from an imported CSV.
-    let twoFactorModel: TwoFactorViewModel
+    let twoFactorModel: any TwoFactorAccountImporting
 
     /// Creates the vault view.
     ///
     /// - Parameters:
     ///   - viewModel: The passwords and their selection.
     ///   - twoFactorModel: The 2FA accounts, which receive 2FA secrets from an imported CSV.
-    init(viewModel: VaultViewModel, twoFactorModel: TwoFactorViewModel) {
+    init(viewModel: VaultViewModel, twoFactorModel: any TwoFactorAccountImporting) {
         _viewModel = Bindable(viewModel)
         self.twoFactorModel = twoFactorModel
-        _importer = State(initialValue: PasswordImporter(vaultModel: viewModel, twoFactorModel: twoFactorModel))
     }
 
     var body: some View {
@@ -289,17 +288,17 @@ private extension VaultView {
 
     /// Reads a CSV file and asks the user to confirm the import.
     func prepareImport(from url: URL) {
-        Task { await importer.prepare(from: url) }
+        Task { await importer.prepare(from: url, vaultModel: viewModel, twoFactorModel: twoFactorModel) }
     }
 
     /// Imports the confirmed plan.
     func runImport(_ plan: VaultViewModel.ImportPlan) {
-        Task { await importer.run(plan) }
+        Task { await importer.run(plan, vaultModel: viewModel, twoFactorModel: twoFactorModel) }
     }
 
     /// Offers the vault's passwords to AutoFill once AutoFill is turned on.
     func autoFillChanged() {
-        if autoFill.isEnabled == true { AutoFillIdentities.replaceAll(with: viewModel.items) }
+        if autoFill.isEnabled == true { viewModel.offerAllToAutoFill() }
     }
 
     /// Decrypts the item's password and note and opens the editor with them.

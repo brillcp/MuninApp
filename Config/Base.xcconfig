@@ -21,3 +21,13 @@ SUPABASE_HOST = sdmkixehvwtqxmcudrxv.supabase.co
 // The Supabase project's publishable key. It is public by design and ships in
 // the app binary; it identifies the project and grants no access by itself.
 SUPABASE_PUBLISHABLE_KEY = sb_publishable_8ooB5sdO_KYMjg5vBndxcA__jILZOW9
+
+// Enhanced Security: typed allocators, stack zero
+// initialization, and security compiler warnings for every target. The
+// app's runtime protections are in its entitlements; see
+// xcode-security-settings.md.
+ENABLE_ENHANCED_SECURITY = YES
+
+// The Networking package isn't built with an arm64e slice, so targets that
+// link it can't build arm64e. Pointer authentication stays off until it is.
+ENABLE_POINTER_AUTHENTICATION = NO

@@ -22,8 +22,8 @@ struct AutoFillSetupView: View {
                     Text("autofill.setup.message")
                         .foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s16) {
-                        ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
-                            AutoFillStepRow(number: index + 1, text: step)
+                        ForEach(steps) { step in
+                            AutoFillStepRow(number: step.number, text: step.text)
                         }
                     }
                     if autoFill.isEnabled == true {
@@ -54,13 +54,14 @@ struct AutoFillSetupView: View {
 }
 
 private extension AutoFillSetupView {
-    /// The Settings steps for the current platform.
-    var steps: [LocalizedStringKey] {
+    /// The Settings steps for the current platform, numbered from one.
+    var steps: [AutoFillStep] {
         #if os(macOS)
-        ["autofill.setup.step1.mac", "autofill.setup.step2", "autofill.setup.step3.mac", "autofill.setup.step4"]
+        let texts: [LocalizedStringKey] = ["autofill.setup.step1.mac", "autofill.setup.step2", "autofill.setup.step3.mac", "autofill.setup.step4"]
         #else
-        ["autofill.setup.step1.ios", "autofill.setup.step2", "autofill.setup.step3.ios", "autofill.setup.step4"]
+        let texts: [LocalizedStringKey] = ["autofill.setup.step1.ios", "autofill.setup.step2", "autofill.setup.step3.ios", "autofill.setup.step4"]
         #endif
+        return texts.enumerated().map { AutoFillStep(number: $0.offset + 1, text: $0.element) }
     }
 
     /// Shows the system prompt to enable the app as an AutoFill provider.
@@ -72,4 +73,15 @@ private extension AutoFillSetupView {
     func openSettings() {
         Task { await autoFill.openSettings() }
     }
+}
+
+/// A step in the guide to enabling AutoFill, identified by its number.
+private struct AutoFillStep: Identifiable {
+    /// The step's one-based number.
+    let number: Int
+    /// The step's instruction.
+    let text: LocalizedStringKey
+
+    /// The step's number, which is unique within the guide.
+    var id: Int { number }
 }

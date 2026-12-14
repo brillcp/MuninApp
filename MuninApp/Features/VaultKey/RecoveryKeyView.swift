@@ -7,6 +7,8 @@ import SwiftUI
 struct RecoveryKeyView: View {
     /// The action that closes the view.
     @Environment(\.dismiss) private var dismiss
+    /// The clipboard that copy actions use.
+    @Environment(\.clipboard) private var clipboard
     /// A Boolean value that indicates whether the key was copied, which
     /// changes the button to “Copied”.
     @State private var didCopy = false
@@ -30,7 +32,7 @@ struct RecoveryKeyView: View {
                         .background(.quaternary, in: RoundedRectangle(cornerRadius: DesignKit.Spacing.Primitive.s12))
 
                     Button(didCopy ? "global.copied" : "vaultKey.recovery.copy", systemImage: didCopy ? DesignKit.Icon.copied : DesignKit.Icon.copy) {
-                        Pasteboard.copy(recoveryKey)
+                        clipboard.copy(recoveryKey)
                         didCopy = true
                     }
                     .buttonStyle(.bordered)

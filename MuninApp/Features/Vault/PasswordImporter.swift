@@ -7,21 +7,10 @@ import Observation
 /// confirms, uploads the new passwords and then the new 2FA accounts.
 @Observable
 final class PasswordImporter {
-    /// The vault model that compares and uploads the passwords.
-    private let vaultModel: VaultViewModel
-    /// The 2FA model that compares and uploads the accounts.
-    private let twoFactorModel: TwoFactorViewModel
-
     /// A parsed file waiting for confirmation.
     var plan: VaultViewModel.ImportPlan?
     /// The result: how many items were added, or why the file couldn't be read.
     var message: String?
-
-    /// Creates an importer that adds to the given models.
-    init(vaultModel: VaultViewModel, twoFactorModel: TwoFactorViewModel) {
-        self.vaultModel = vaultModel
-        self.twoFactorModel = twoFactorModel
-    }
 }
 
 // MARK: - Public functions
@@ -30,7 +19,12 @@ extension PasswordImporter {
     ///
     /// The file's 2FA accounts are checked against the existing 2FA list,
     /// which loads first if needed.
-    func prepare(from url: URL) async {
+    ///
+    /// - Parameters:
+    ///   - url: The CSV file.
+    ///   - vaultModel: The vault model that compares the passwords.
+    ///   - twoFactorModel: The 2FA model that compares the accounts.
+    func prepare(from url: URL, vaultModel: VaultViewModel, twoFactorModel: any TwoFactorAccountImporting) async {
         let parsed: PasswordCSVParser.Import
         do {
             parsed = try Self.parse(url)
@@ -47,7 +41,12 @@ extension PasswordImporter {
 
     /// Imports the plan's passwords, then its 2FA accounts, and reports how
     /// many of each were added.
-    func run(_ plan: VaultViewModel.ImportPlan) async {
+    ///
+    /// - Parameters:
+    ///   - plan: The confirmed plan.
+    ///   - vaultModel: The vault model that uploads the passwords.
+    ///   - twoFactorModel: The 2FA model that uploads the accounts.
+    func run(_ plan: VaultViewModel.ImportPlan, vaultModel: VaultViewModel, twoFactorModel: any TwoFactorAccountImporting) async {
         let saved = await vaultModel.runImport(plan)
         guard !plan.twoFactorAccounts.isEmpty else {
             message = Localized("import.done.message", saved)

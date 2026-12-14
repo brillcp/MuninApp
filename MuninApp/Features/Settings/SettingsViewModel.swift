@@ -1,5 +1,7 @@
+import AuthenticationServices
 import Foundation
 import Observation
+import SwiftUI
 import UniformTypeIdentifiers
 
 /// The model behind Settings: restoring purchases, exporting the vault, and
@@ -10,12 +12,12 @@ import UniformTypeIdentifiers
 final class SettingsViewModel {
     /// The API that loads the passwords and 2FA accounts to export.
     private let api: any PasswordsAPI & CodesAPI
-    /// The sign-in state, signed out after the account is deleted.
-    private let auth: AuthManager
-    /// The vault session that provides the vault key for exports.
-    private let session: VaultSession
-    /// The subscription state that restores purchases.
-    private let subscriptions: SubscriptionManager
+    /// The object that deletes the account and signs out, such as ``AuthManager``.
+    private let auth: any AccountDeleting
+    /// The vault session that provides the vault key for exports, such as ``VaultSession``.
+    private let session: any VaultKeyProvider
+    /// The object that restores purchases, such as ``SubscriptionManager``.
+    private let subscriptions: any PurchaseRestoring
 
     /// A Boolean value that indicates whether purchases are being restored.
     private(set) var isRestoring = false
@@ -46,7 +48,7 @@ final class SettingsViewModel {
     ///   - auth: The authentication manager that deletes the account.
     ///   - session: The session that provides the vault key and proof.
     ///   - subscriptions: The subscription manager that restores purchases.
-    init(api: any PasswordsAPI & CodesAPI, auth: AuthManager, session: VaultSession, subscriptions: SubscriptionManager) {
+    init(api: any PasswordsAPI & CodesAPI, auth: any AccountDeleting, session: any VaultKeyProvider, subscriptions: any PurchaseRestoring) {
         self.api = api
         self.auth = auth
         self.session = session
@@ -112,12 +114,16 @@ extension SettingsViewModel {
     ///
     /// The user confirms with Sign in with Apple, and the request includes the
     /// unlocked vault's proof. Dismissing the Apple sheet cancels the deletion.
-    func deleteAccount() async {
+    ///
+    /// - Parameter authorizationController: The controller that presents the
+    ///   Sign in with Apple sheet in the Settings window.
+    func deleteAccount(using authorizationController: AuthorizationController) async {
         guard !isDeletingAccount else { return }
         isDeletingAccount = true
         defer { isDeletingAccount = false }
         do {
-            _ = try await auth.deleteAccount(proof: session.vault?.proof)
+            guard let code = try await authorizationController.appleAuthorizationCode() else { return }
+            try await auth.deleteAccount(appleAuthorizationCode: code, proof: session.vault?.proof)
         } catch {
             deletionError = error.muninDescription
         }

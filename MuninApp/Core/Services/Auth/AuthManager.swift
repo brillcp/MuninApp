@@ -4,14 +4,18 @@ import Observation
 
 /// An object that manages Sign in with Apple and the resulting session.
 ///
-/// The user's ID and email are stored in the Keychain; the session tokens are
-/// managed by ``AuthTokenProvider``. Views observe ``isSignedIn``.
+/// The user's ID and email are kept in a ``SessionStore``; the session tokens
+/// are managed by ``AuthTokenProvider``. Views observe ``isSignedIn``.
 @Observable
 final class AuthManager: UserSession {
     /// The raw nonce of the sign-in in progress, sent with the identity token.
     private var currentNonce: String?
     /// The API used to delete the account.
     private let api: any AccountAPI
+    /// The AutoFill keyboard suggestions, removed on sign-out.
+    private let autoFill: any AutoFillSuggestions
+    /// The store that keeps the user's ID and email between launches.
+    private let store: any SessionStore
 
     /// A Boolean value that indicates whether a session exists.
     private(set) var isSignedIn: Bool
@@ -32,12 +36,21 @@ final class AuthManager: UserSession {
     /// - Parameters:
     ///   - tokenProvider: The provider that stores and refreshes session tokens.
     ///   - api: The API used to delete the account.
-    init(tokenProvider: AuthTokenProvider = .shared, api: any AccountAPI) {
+    ///   - autoFill: The AutoFill keyboard suggestions, removed on sign-out.
+    ///   - store: The store that keeps the user's ID and email.
+    init(
+        tokenProvider: AuthTokenProvider = .shared,
+        api: any AccountAPI,
+        autoFill: any AutoFillSuggestions = SystemAutoFillSuggestions(),
+        store: any SessionStore = KeychainSessionStore()
+    ) {
         self.tokenProvider = tokenProvider
         self.api = api
+        self.autoFill = autoFill
+        self.store = store
         isSignedIn = tokenProvider.hasSession
-        email = KeychainService.loadEmail()
-        userID = KeychainService.loadUserID()
+        email = store.loadEmail()
+        userID = store.loadUserID()
     }
 }
 
@@ -96,7 +109,7 @@ extension AuthManager {
 
     /// Signs out, deleting the session tokens, the stored user, and the AutoFill suggestions.
     func signOut() {
-        AutoFillIdentities.removeAll()
+        autoFill.removeAll()
         tokenProvider.reset()
         setUser(id: nil, email: nil)
         isSignedIn = false
@@ -104,30 +117,22 @@ extension AuthManager {
 
     /// Deletes the account and all its data, then signs out.
     ///
-    /// The user confirms with Sign in with Apple first. Deleting the account
-    /// also revokes the Apple tokens.
+    /// Deleting the account also revokes the Apple tokens.
     ///
-    /// - Parameter proof: The master password proof from the unlocked vault.
-    /// - Returns: `false` if the user dismissed the Apple sheet and nothing was deleted.
-    func deleteAccount(proof: String?) async throws -> Bool {
-        let code: String
-        do {
-            code = try await AppleReauthorization().authorizationCode()
-        } catch let error as ASAuthorizationError where error.code == .canceled {
-            return false
-        }
-        try await api.deleteAccount(appleAuthorizationCode: code, proof: proof)
+    /// - Parameters:
+    ///   - appleAuthorizationCode: A fresh Sign in with Apple authorization code.
+    ///   - proof: The master password proof from the unlocked vault.
+    func deleteAccount(appleAuthorizationCode: String, proof: String?) async throws {
+        try await api.deleteAccount(appleAuthorizationCode: appleAuthorizationCode, proof: proof)
         signOut()
-        return true
     }
 }
 
 private extension AuthManager {
-    /// Stores the user's ID and email in memory and in the Keychain; `nil` deletes them.
+    /// Stores the user's ID and email in memory and in the store; `nil` deletes them.
     func setUser(id: String?, email: String?) {
         userID = id
         self.email = email
-        if let id { KeychainService.saveUserID(id) } else { KeychainService.deleteUserID() }
-        if let email { KeychainService.saveEmail(email) } else { KeychainService.deleteEmail() }
+        store.saveUser(id: id, email: email)
     }
 }

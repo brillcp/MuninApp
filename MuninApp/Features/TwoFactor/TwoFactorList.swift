@@ -10,6 +10,8 @@ struct TwoFactorList: View {
     @Environment(ProAccessGate.self) private var gate
     /// The width the macOS sidebar covers, which the rows start after.
     @Environment(\.sidebarWidth) private var sidebarWidth
+    /// The clipboard that copy actions use.
+    @Environment(\.clipboard) private var clipboard
 
     /// The view model that provides the accounts.
     let viewModel: TwoFactorViewModel
@@ -24,7 +26,7 @@ struct TwoFactorList: View {
                 TwoFactorRow(account: item.account, clock: clock)
                     .padding(.leading, sidebarWidth)
                     .contextMenu {
-                        Button("codes.copyCode", systemImage: DesignKit.Icon.copy) { TwoFactorRow.copyCode(of: item.account) }
+                        Button("codes.copyCode", systemImage: DesignKit.Icon.copy) { clipboard.copy(item.account.code(at: .now)) }
                             .tint(.primary)
                         Button("global.delete", systemImage: DesignKit.Icon.delete, role: .destructive) {
                             gate.perform { pendingDeletion = item }

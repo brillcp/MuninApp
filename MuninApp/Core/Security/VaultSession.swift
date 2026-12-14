@@ -24,29 +24,26 @@ final class VaultSession {
     private let keys: VaultKeyRepository
     /// The signed-in user, whose identifier scopes the stored keys.
     private let user: any UserSession
-    /// An override for biometric availability, used by previews and simulators.
-    private let biometricsOverride: Bool?
+    /// Face ID or Touch ID unlock: the device's capability, the preference,
+    /// and this device's copy of the key.
+    private let biometrics: BiometricUnlock
+    /// The object that unlocks the vault, shared with the AutoFill extension.
+    private let unlocker: VaultUnlocker
+    /// The clipboard, whose copied password is cleared on lock.
+    private let clipboard: any Clipboard
+    /// The website icon cache, cleared on lock and sign-out.
+    private let icons: WebsiteIconStore
     /// The identifier of the user the vault was last prepared for.
     private var userID: String?
-    /// The wrapped vault key fetched from the server.
+    /// The wrapped vault key fetched from the server. It can arrive after
+    /// the vault is unlocked with Face ID or Touch ID.
     private var record: VaultKeyRecord?
-    /// A vault key awaiting a master password: new or recovered.
-    private var pendingKey: SymmetricKey?
-    /// A Boolean value that indicates whether ``pendingKey`` is newly
-    /// generated, so its recovery key is shown once saved.
-    private var isNewVault = false
-    /// The recovery key proof that authorizes replacing the vault key during a reset.
-    private var resetProof: String?
     /// The in-flight request for the wrapped vault key, started by
     /// ``prepare()``. A master password unlock awaits it if needed.
     private var recordFetch: Task<VaultKeyRecord?, any Error>?
-    /// The device's Face ID or Touch ID capability, refreshed by ``refreshBiometry()``.
-    private var biometry = Biometry.current()
-
-    /// The current lifecycle state.
-    private(set) var state: State = .checking
-    /// The vault key and password proof, available while unlocked.
-    private(set) var vault: UnlockedVault?
+    /// The current stage, with the data that only exists in it: the key
+    /// awaiting a master password, or the unlocked vault.
+    private var stage: Stage = .checking
     /// A Boolean value that indicates whether a long-running operation, such
     /// as key derivation or a network request, is in progress.
     private(set) var isWorking = false
@@ -74,17 +71,35 @@ final class VaultSession {
     ///   - settings: The user's vault preferences.
     ///   - biometricsAvailable: Overrides whether Face ID or Touch ID is
     ///     available, for previews. Pass `nil` to ask the device.
-    init(api: any VaultKeyAPI & CodesAPI & PasswordsAPI, user: any UserSession, settings: VaultSettings = VaultSettings(), biometricsAvailable: Bool? = nil) {
+    ///   - clipboard: The clipboard, whose copied password is cleared on lock.
+    ///   - icons: The website icon cache, cleared on lock and sign-out.
+    ///   - unlocker: The object that unlocks the vault.
+    init(
+        api: any VaultKeyAPI & CodesAPI & PasswordsAPI,
+        user: any UserSession,
+        settings: VaultSettings = VaultSettings(),
+        biometricsAvailable: Bool? = nil,
+        clipboard: any Clipboard = SystemClipboard(),
+        icons: WebsiteIconStore = .shared,
+        unlocker: VaultUnlocker = VaultUnlocker()
+    ) {
         keys = VaultKeyRepository(api: api)
         self.user = user
         self.settings = settings
-        biometricsOverride = biometricsAvailable
+        biometrics = BiometricUnlock(settings: settings, isAvailable: biometricsAvailable)
+        self.unlocker = unlocker
+        self.clipboard = clipboard
+        self.icons = icons
         hasPendingVault = keys.pendingVault != nil
     }
 }
 
+extension VaultSession: VaultKeyProvider, VaultLocking {}
+
 extension VaultSession {
-    /// The stages of the vault's lifecycle.
+    /// The stages of the vault's lifecycle, as views compare them.
+    ///
+    /// The data each stage holds stays private to the session; see ``state``.
     enum State: Equatable {
         /// The session is asking the server whether a vault key exists.
         case checking
@@ -97,6 +112,22 @@ extension VaultSession {
         case unlocked
         /// The server couldn't be reached or returned an error.
         case failed(String)
+    }
+
+    /// The current lifecycle state.
+    var state: State {
+        switch stage {
+        case .checking: .checking
+        case .needsMasterPassword: .needsMasterPassword
+        case .locked: .locked
+        case .unlocked: .unlocked
+        case .failed(let message): .failed(message)
+        }
+    }
+
+    /// The vault key and password proof, available while unlocked.
+    var vault: UnlockedVault? {
+        if case .unlocked(let vault) = stage { vault } else { nil }
     }
 
     /// A newly created recovery key, presented as a sheet item.
@@ -114,42 +145,36 @@ extension VaultSession {
     /// out, which leave the failed state.
     var failureMessage: String? {
         get {
-            if case .failed(let message) = state { message } else { nil }
+            if case .failed(let message) = stage { message } else { nil }
         }
         set { } // swiftlint:disable:this unused_setter_value
     }
 
     /// A Boolean value that indicates whether the user is choosing a new
     /// master password after unlocking with the recovery key.
-    var isResettingMasterPassword: Bool { resetProof != nil }
+    var isResettingMasterPassword: Bool {
+        guard case .needsMasterPassword(let setup) = stage, case .reset = setup.purpose else { return false }
+        return true
+    }
 
     /// A Boolean value that indicates whether Face ID or Touch ID is set up on this device.
-    var canUseBiometrics: Bool { biometricsOverride ?? biometry.isAvailable }
+    var canUseBiometrics: Bool { biometrics.isAvailable }
 
     /// A Boolean value that indicates whether this device uses Face ID rather
     /// than Touch ID, used to choose labels and icons.
-    var usesFaceID: Bool { biometry.usesFaceID }
+    var usesFaceID: Bool { biometrics.usesFaceID }
 
     /// A Boolean value that indicates whether the lock screen offers biometric unlock.
-    var offersBiometricUnlock: Bool { canUseBiometrics && settings.isBiometricUnlockEnabled }
+    var offersBiometricUnlock: Bool { biometrics.isOffered }
 
     /// A Boolean value that indicates whether the user allows biometric unlock.
     ///
     /// The preference lives in ``settings``; the key itself lives in the
     /// Keychain. Turning it off deletes this device's copy of the key, and
-    /// turning it on while unlocked saves one.
+    /// turning it on while unlocked saves one; see ``BiometricUnlock``.
     var isBiometricUnlockEnabled: Bool {
         get { settings.isBiometricUnlockEnabled }
-        set {
-            guard newValue != settings.isBiometricUnlockEnabled else { return }
-            settings.isBiometricUnlockEnabled = newValue
-            guard let vault else { return }
-            if newValue {
-                VaultKeyStore.saveForBiometrics(vault)
-            } else {
-                VaultKeyStore.deleteBiometric(userID: vault.userID)
-            }
-        }
+        set { biometrics.setEnabled(newValue, vault: vault) }
     }
 
     /// How long the app can stay inactive before the vault locks.
@@ -163,8 +188,7 @@ extension VaultSession {
     /// Reads the device's Face ID or Touch ID capability again, for example
     /// when the app becomes active.
     func refreshBiometry() {
-        let current = Biometry.current()
-        if current != biometry { biometry = current }
+        biometrics.refresh()
     }
 
     // MARK: - Startup
@@ -190,12 +214,12 @@ extension VaultSession {
         let previousUserID = userID
         clear()
         guard user.isSignedIn, let userID = user.userID else {
-            if let previousUserID { VaultKeyStore.deleteBiometric(userID: previousUserID) }
+            if let previousUserID { biometrics.deleteCopy(userID: previousUserID) }
             return
         }
         self.userID = userID
-        let unlocksWithoutMunin = offersBiometricUnlock && VaultKeyStore.hasBiometric(userID: userID)
-        state = unlocksWithoutMunin ? .locked : .checking
+        let unlocksWithoutMunin = offersBiometricUnlock && unlocker.hasBiometricCopy(userID: userID)
+        stage = unlocksWithoutMunin ? .locked : .checking
         do {
             let keys = keys
             let fetch = Task { try await keys.fetch() }
@@ -206,21 +230,19 @@ extension VaultSession {
                     discardPendingVault()
                     errorMessage = Localized("onboarding.vaultExists")
                 }
-                if state == .checking { state = .locked }
+                if case .checking = stage { stage = .locked }
                 return
             }
             // Without a server key, a vault unlocked from the local copy is stale.
-            vault = nil
+            if isUnlocked { stage = .checking }
             if try await keys.accountIsEmpty() {
                 if let pending = keys.pendingVault {
                     try await savePendingVault(pending, userID: userID)
                     return
                 }
-                pendingKey = SymmetricKey(size: .bits256)
-                isNewVault = true
-                state = .needsMasterPassword
+                stage = .needsMasterPassword(PasswordSetup(key: SymmetricKey(size: .bits256), purpose: .newVault))
             } else {
-                state = .failed(Localized("errors.keyMissing"))
+                stage = .failed(Localized("errors.keyMissing"))
             }
         } catch is CancellationError {
             return
@@ -230,7 +252,7 @@ extension VaultSession {
             user.signOut()
         } catch {
             // An already unlocked vault stays open; its lists report their own errors.
-            if state != .unlocked { state = .failed(error.muninDescription) }
+            if !isUnlocked { stage = .failed(error.muninDescription) }
         }
     }
 
@@ -252,36 +274,32 @@ extension VaultSession {
             await createPendingVault(password: password)
             return
         }
-        guard let userID, let key = pendingKey, !isWorking else { return }
+        guard let userID, case .needsMasterPassword(let setup) = stage, !isWorking else { return }
         isWorking = true
         defer { isWorking = false }
         errorMessage = nil
         do {
             let proof: String
-            if let resetProof {
-                let replaced = try await keys.replace(key: key, password: password, userID: userID, currentProof: resetProof)
+            switch setup.purpose {
+            case .reset(let resetProof):
+                let replaced = try await keys.replace(key: setup.key, password: password, userID: userID, currentProof: resetProof)
                 record = replaced.record
                 proof = replaced.proof
-            } else {
-                switch try await keys.create(key: key, password: password, userID: userID) {
+            case .newVault:
+                switch try await keys.create(key: setup.key, password: password, userID: userID) {
                 case .created(let created, let createdProof):
                     record = created
                     proof = createdProof
+                    newRecoveryKey = NewRecoveryKey(key: VaultKeyStore.recoveryString(for: setup.key))
                 case .exists(let existing):
                     // Another device created the key first; unlock with its password.
                     errorMessage = Localized("masterPassword.exists")
                     record = existing
-                    pendingKey = nil
-                    state = .locked
+                    stage = .locked
                     return
                 }
             }
-
-            if isNewVault { newRecoveryKey = NewRecoveryKey(key: VaultKeyStore.recoveryString(for: key)) }
-            pendingKey = nil
-            resetProof = nil
-            isNewVault = false
-            finishUnlock(UnlockedVault(userID: userID, key: key, proof: proof))
+            finishUnlock(UnlockedVault(userID: userID, key: setup.key, proof: proof))
         } catch let error where error.isMuninAuthRejection {
             user.signOut()
         } catch {
@@ -299,7 +317,7 @@ extension VaultSession {
     ///   - new: The new master password.
     /// - Returns: `true` if the change was saved.
     func changeMasterPassword(current: String, new: String) async -> Bool {
-        guard state == .unlocked, let vault, let record, !isWorking else { return false }
+        guard let vault, let record, !isWorking else { return false }
         isWorking = true
         defer { isWorking = false }
         errorMessage = nil
@@ -310,9 +328,11 @@ extension VaultSession {
             }
             let replaced = try await keys.replace(key: vault.key, password: new, userID: vault.userID, currentProof: currentKeys.proof)
             self.record = replaced.record
+            // The vault may have locked while the change was saved.
+            guard isUnlocked else { return true }
             let updated = UnlockedVault(userID: vault.userID, key: vault.key, proof: replaced.proof)
-            self.vault = updated
-            if offersBiometricUnlock { VaultKeyStore.saveForBiometrics(updated) }
+            stage = .unlocked(updated)
+            if offersBiometricUnlock { biometrics.saveCopy(of: updated) }
             return true
         } catch let error where error.isMuninAuthRejection {
             user.signOut()
@@ -353,24 +373,18 @@ extension VaultSession {
 
     /// Cancels a master password reset and returns to the locked state.
     func cancelReset() {
-        pendingKey = nil
-        resetProof = nil
         errorMessage = nil
-        state = .locked
+        stage = .locked
     }
 
     // MARK: - Unlock
 
     /// Unlocks with this device's Keychain copy of the key, protected by Face ID or Touch ID.
     func unlockWithBiometrics() async {
-        guard state == .locked, let userID, !isWorking else { return }
+        guard case .locked = stage, let userID, !isWorking else { return }
         isWorking = true
         defer { isWorking = false }
-        let reason = Localized("lock.reason")
-        let result = await Task.detached(priority: .userInitiated) {
-            VaultKeyStore.loadWithBiometrics(userID: userID, reason: reason)
-        }.value
-        switch result {
+        switch await unlocker.unlockWithBiometrics(userID: userID) {
         case .unlocked(let vault):
             finishUnlock(vault, saveForBiometrics: false)
         case .notAvailable:
@@ -390,16 +404,16 @@ extension VaultSession {
     ///
     /// - Parameter masterPassword: The master password the user entered.
     func unlock(masterPassword: String) async {
-        guard state == .locked, let userID, !isWorking else { return }
+        guard case .locked = stage, let userID, !isWorking else { return }
         isWorking = true
         defer { isWorking = false }
         errorMessage = nil
         if self.record == nil, let recordFetch {
             self.record = try? await recordFetch.value
         }
-        guard let record, state == .locked else { return }
+        guard let record, case .locked = stage else { return }
         do {
-            guard let vault = try await VaultKeyCrypto.unlock(record, password: masterPassword, userID: userID) else {
+            guard let vault = try await unlocker.unlock(record, masterPassword: masterPassword, userID: userID) else {
                 errorMessage = Localized("lock.wrongMasterPassword")
                 return
             }
@@ -413,15 +427,13 @@ extension VaultSession {
     ///
     /// - Parameter recoveryString: The recovery key the user entered.
     func unlock(recoveryKey recoveryString: String) {
-        guard state == .locked, let userID, let record else { return }
+        guard case .locked = stage, let userID, let record else { return }
         guard let recovered = VaultKeyCrypto.recover(record, recoveryString: recoveryString, userID: userID) else {
             errorMessage = Localized("lock.recovery.invalid")
             return
         }
         errorMessage = nil
-        pendingKey = recovered.key
-        resetProof = recovered.proof
-        state = .needsMasterPassword
+        stage = .needsMasterPassword(PasswordSetup(key: recovered.key, purpose: .reset(proof: recovered.proof)))
     }
 
     // MARK: - Lock
@@ -429,12 +441,12 @@ extension VaultSession {
     /// Locks the vault, removing the key from memory and clearing the icon
     /// cache and any copied password.
     func lock() {
-        guard state == .unlocked else { return }
-        vault = nil
-        Task { await WebsiteIconStore.shared.clear() }
-        Pasteboard.clearSensitive()
+        guard isUnlocked else { return }
+        let icons = icons
+        Task { await icons.clear() }
+        clipboard.clearSensitive()
         errorMessage = nil
-        state = .locked
+        stage = .locked
     }
 }
 
@@ -442,11 +454,10 @@ private extension VaultSession {
     /// Stores the unlocked vault and optionally saves a biometric copy of its key.
     func finishUnlock(_ vault: UnlockedVault, saveForBiometrics: Bool = true) {
         if saveForBiometrics, offersBiometricUnlock {
-            VaultKeyStore.saveForBiometrics(vault)
+            biometrics.saveCopy(of: vault)
         }
-        self.vault = vault
         errorMessage = nil
-        state = .unlocked
+        stage = .unlocked(vault)
     }
 
     /// Saves a vault created before sign-in to the server, then unlocks it.
@@ -463,7 +474,7 @@ private extension VaultSession {
             discardPendingVault()
             errorMessage = Localized("masterPassword.exists")
             record = existing
-            state = .locked
+            stage = .locked
         }
     }
 
@@ -475,16 +486,50 @@ private extension VaultSession {
 
     /// Resets the session to the checking state.
     func clear() {
-        Task { await WebsiteIconStore.shared.clear() }
-        state = .checking
-        vault = nil
+        let icons = icons
+        Task { await icons.clear() }
+        stage = .checking
         userID = nil
         record = nil
         recordFetch = nil
-        pendingKey = nil
-        resetProof = nil
-        isNewVault = false
         errorMessage = nil
         newRecoveryKey = nil
+    }
+}
+
+private extension VaultSession {
+    /// The stages of the vault's lifecycle, with the data that only exists
+    /// in each.
+    ///
+    /// Keeping the data in the stage makes combinations that can't happen,
+    /// such as an unlocked vault without its key, impossible to represent.
+    enum Stage {
+        /// The session is asking the server whether a vault key exists.
+        case checking
+        /// A vault key awaits a master password.
+        case needsMasterPassword(PasswordSetup)
+        /// A vault key exists and the vault is locked.
+        case locked
+        /// The vault key is in memory.
+        case unlocked(UnlockedVault)
+        /// The server couldn't be reached or returned an error.
+        case failed(String)
+    }
+
+    /// A vault key awaiting a master password, and why.
+    struct PasswordSetup {
+        /// Why a master password is needed.
+        enum Purpose {
+            /// The key is new, so its recovery key is shown once saved.
+            case newVault
+            /// The key was recovered with the recovery key, and the proof
+            /// authorizes replacing it on the server.
+            case reset(proof: String)
+        }
+
+        /// The vault key to wrap with the master password.
+        let key: SymmetricKey
+        /// Why a master password is needed.
+        let purpose: Purpose
     }
 }

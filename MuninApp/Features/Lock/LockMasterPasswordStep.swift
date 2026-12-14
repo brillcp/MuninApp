@@ -19,8 +19,8 @@ struct LockMasterPasswordStep: View {
     @Environment(\.isEnabled) private var isEnabled
     /// The vault session to unlock.
     @Environment(VaultSession.self) private var session
-    /// The view model that receives the password list during unlock.
-    @Environment(VaultViewModel.self) private var vaultModel
+    /// The object that downloads the password list while unlocking.
+    @Environment(\.unlockPrefetcher) private var prefetcher
     /// The entered master password, cleared on submit.
     @State private var password = ""
     /// A Boolean value that indicates whether the password field has focus.
@@ -40,7 +40,7 @@ struct LockMasterPasswordStep: View {
                     .textFieldStyle(.roundedBorder)
                     .textInput(.password)
                     .onSubmit(unlock)
-                    .colorScheme(.light)
+                    .environment(\.colorScheme, .light)
 
                 if usesForgotPasswordIcon {
                     PrimaryButton(systemImage: DesignKit.Icon.forgotPassword, style: .clear, action: onForgotPassword)
@@ -104,6 +104,6 @@ private extension LockMasterPasswordStep {
         guard !password.isEmpty else { return }
         let entered = password
         password = ""
-        Task { await session.unlock(masterPassword: entered, prefetchingInto: vaultModel) }
+        Task { await session.unlock(masterPassword: entered, prefetchingInto: prefetcher) }
     }
 }

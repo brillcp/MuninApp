@@ -11,16 +11,18 @@ import Observation
 /// the background. ``clear()`` cancels saves still in flight.
 @Observable
 final class CardsViewModel {
-    /// The session that provides the vault key.
+    /// The session that provides the vault key, such as ``VaultSession``.
     ///
     /// Read on each use, so a lock or a changed master password takes effect immediately.
-    private let session: VaultSession
+    private let session: any VaultKeyProvider
     /// The API that loads, saves, and deletes the cards.
     private let api: any CardsAPI
     /// The signed-in user, whose identifier scopes the cards.
     private let user: any UserSession
-    /// Saves running in the background, keyed by an identifier for each save.
-    private var saveTasks: [UUID: Task<Void, Never>] = [:]
+    /// Saves running in the background, cancelled by ``clear()``.
+    private let saves = BackgroundSaves()
+    /// The clipboard numbers and codes are copied to.
+    private let clipboard: any Clipboard
 
     /// All cards, with the fields the list needs decrypted.
     private(set) var items: [CardItem] = [] {
@@ -57,10 +59,12 @@ final class CardsViewModel {
     ///   - session: The session that provides the vault key.
     ///   - api: The API that stores the encrypted cards.
     ///   - user: The signed-in user.
-    init(session: VaultSession, api: any CardsAPI, user: any UserSession) {
+    ///   - clipboard: The clipboard numbers and codes are copied to.
+    init(session: any VaultKeyProvider, api: any CardsAPI, user: any UserSession, clipboard: any Clipboard = SystemClipboard()) {
         self.session = session
         self.api = api
         self.user = user
+        self.clipboard = clipboard
     }
 }
 
@@ -87,7 +91,7 @@ extension CardsViewModel {
             return
         }
         do {
-            let vault = try unlockedVault()
+            let vault = try session.unlockedVault()
             let encrypted = try await api.cards()
             let decoded = await CardDecoder.items(from: encrypted, vault: vault)
             // The vault may have locked while the cards were decrypting.
@@ -113,7 +117,7 @@ extension CardsViewModel {
     ///
     /// - Throws: An error if the fields can't be encrypted.
     func create(_ fields: CardFields) throws {
-        let vault = try unlockedVault()
+        let vault = try session.unlockedVault()
         let body = try CardDecoder.seal(fields, vault: vault)
         let placeholder = CardItem(
             id: UUID(), name: fields.name, holder: fields.holder, lastDigits: fields.lastDigits,
@@ -122,7 +126,7 @@ extension CardsViewModel {
         )
         items.append(placeholder)
         let api = api
-        runInBackground { [weak self] in
+        saves.run { [weak self] in
             do {
                 let saved = CardDecoder.item(from: try await api.createCard(body), fields: fields)
                 guard let self, !Task.isCancelled else { return }
@@ -144,7 +148,7 @@ extension CardsViewModel {
     ///
     /// - Throws: An error if the fields can't be encrypted.
     func update(_ item: CardItem, with fields: CardFields) throws {
-        let vault = try unlockedVault()
+        let vault = try session.unlockedVault()
         let body = try CardDecoder.seal(fields, vault: vault)
         guard let index = items.firstIndex(where: { $0.id == item.id }) else { return }
         let original = items[index]
@@ -154,7 +158,7 @@ extension CardsViewModel {
             encryptedNote: body.note, lastUpdated: .now
         )
         let api = api
-        runInBackground { [weak self] in
+        saves.run { [weak self] in
             do {
                 let saved = CardDecoder.item(from: try await api.updateCard(id: item.id, body, proof: vault.proof), fields: fields)
                 guard let self, !Task.isCancelled else { return }
@@ -172,12 +176,12 @@ extension CardsViewModel {
     /// The request includes the master password proof. If deletion fails, the
     /// card is restored and ``failureMessage`` describes the error.
     func delete(_ item: CardItem) {
-        guard let vault = try? unlockedVault(),
+        guard let vault = try? session.unlockedVault(),
               let index = items.firstIndex(where: { $0.id == item.id }) else { return }
         if selection == item.id { selection = nil }
         items.remove(at: index)
         let api = api
-        runInBackground { [weak self] in
+        saves.run { [weak self] in
             do {
                 try await api.deleteCard(id: item.id, proof: vault.proof)
             } catch {
@@ -204,14 +208,14 @@ extension CardsViewModel {
 
     /// Decrypts a single encrypted field, such as the number or security code.
     func decrypt(_ ciphertext: String, field: CardField) throws -> String {
-        try CardDecoder.open(ciphertext, field, vault: try unlockedVault())
+        try CardDecoder.open(ciphertext, field, vault: try session.unlockedVault())
     }
 
     /// Decrypts and copies the card number or security code, which is cleared
     /// from the clipboard after a minute.
     func copySensitive(_ ciphertext: String, field: CardField) {
         do {
-            Pasteboard.copySensitive(try decrypt(ciphertext, field: field).filter { !$0.isWhitespace })
+            clipboard.copySensitive(try decrypt(ciphertext, field: field).filter { !$0.isWhitespace })
         } catch {
             errorMessage = error.muninDescription
         }
@@ -220,8 +224,7 @@ extension CardsViewModel {
     /// Removes all decrypted data and cancels saves in flight, for example
     /// when the vault locks or the user signs out.
     func clear() {
-        saveTasks.values.forEach { $0.cancel() }
-        saveTasks.removeAll()
+        saves.cancelAll()
         items = []
         selection = nil
         searchText = ""
@@ -232,24 +235,6 @@ extension CardsViewModel {
 
 // MARK: - Private functions
 private extension CardsViewModel {
-    /// Runs a save in the background and keeps it until it ends, so
-    /// ``clear()`` can cancel it.
-    func runInBackground(_ operation: @escaping @MainActor () async -> Void) {
-        let id = UUID()
-        saveTasks[id] = Task { [weak self] in
-            await operation()
-            self?.saveTasks[id] = nil
-        }
-    }
-
-    /// Returns the unlocked vault.
-    ///
-    /// - Throws: ``VaultError/keyMissing`` while the vault is locked.
-    func unlockedVault() throws -> UnlockedVault {
-        guard let vault = session.vault else { throw VaultError.keyMissing }
-        return vault
-    }
-
     /// Recomputes ``visibleItems``.
     ///
     /// It's stored rather than computed, so observers update only when the inputs change.

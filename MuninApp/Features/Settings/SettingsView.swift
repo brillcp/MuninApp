@@ -1,6 +1,7 @@
 import StoreKit
 import SwiftUI
 import UniformTypeIdentifiers
+import AuthenticationServices
 
 /// A view that shows account, subscription, security, data, and app information.
 ///
@@ -16,6 +17,9 @@ struct SettingsView: View {
     @Environment(AutoFillSetup.self) private var autoFill
     /// The model that restores purchases, exports, and deletes the account.
     @Environment(SettingsViewModel.self) private var model
+    /// The controller that asks the user to confirm account deletion with
+    /// Sign in with Apple.
+    @Environment(\.authorizationController) private var authorizationController
 
     /// A Boolean value that indicates whether the Change Master Password sheet is presented.
     @State private var isChangingPassword = false
@@ -237,7 +241,7 @@ private extension SettingsView {
     /// The user confirms with Sign in with Apple, and the request includes the
     /// unlocked vault's proof. Dismissing the Apple sheet cancels the deletion.
     func deleteAccount() {
-        Task { await model.deleteAccount() }
+        Task { await model.deleteAccount(using: authorizationController) }
     }
 }
 

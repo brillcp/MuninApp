@@ -30,13 +30,15 @@ protocol AutoFillHandler: AnyObject {
 final class AutoFillModel {
     /// The API that loads the vault key and items.
     private let api: any VaultKeyAPI & PasswordsAPI & CodesAPI
+    /// The object that unlocks the vault, shared with the app.
+    private let unlocker: VaultUnlocker
     /// The unlocked vault key, held while AutoFill is open.
     private var vault: UnlockedVault?
     /// The object that completes or cancels the request.
     private weak var handler: AutoFillHandler?
 
-    /// The signed-in user's ID, read from the shared Keychain.
-    private let userID = KeychainService.loadUserID()
+    /// The signed-in user's ID, read from the store shared with the app.
+    private let userID: String?
 
     /// The current stage.
     private(set) var state: State = .locked
@@ -68,14 +70,26 @@ final class AutoFillModel {
     ///   - serviceIdentifiers: The services requesting credentials.
     ///   - requestedItemID: The item to fill after unlocking, if any.
     ///   - api: The API that loads the encrypted vault.
+    ///   - unlocker: The object that unlocks the vault.
+    ///   - sessionStore: The store that holds the signed-in user's ID.
     ///   - handler: The object that completes or cancels the request.
-    init(mode: Mode, serviceIdentifiers: [ASCredentialServiceIdentifier], requestedItemID: UUID? = nil, api: any VaultKeyAPI & PasswordsAPI & CodesAPI, handler: AutoFillHandler) {
+    init(
+        mode: Mode,
+        serviceIdentifiers: [ASCredentialServiceIdentifier],
+        requestedItemID: UUID? = nil,
+        api: any VaultKeyAPI & PasswordsAPI & CodesAPI,
+        unlocker: VaultUnlocker = VaultUnlocker(),
+        sessionStore: any SessionStore = KeychainSessionStore(),
+        handler: AutoFillHandler
+    ) {
         self.api = api
+        self.unlocker = unlocker
+        userID = sessionStore.loadUserID()
         self.mode = mode
         self.requestedItemID = requestedItemID
         self.handler = handler
         domains = serviceIdentifiers.compactMap(Self.domain(of:))
-        offersBiometrics = userID.map(VaultKeyStore.hasBiometric(userID:)) ?? false
+        offersBiometrics = userID.map(unlocker.hasBiometricCopy(userID:)) ?? false
     }
 }
 
@@ -148,11 +162,7 @@ extension AutoFillModel {
         guard offersBiometrics else { return }
         state = .working
         errorMessage = nil
-        let reason = Localized("lock.reason")
-        let result = await Task.detached(priority: .userInitiated) {
-            VaultKeyStore.loadWithBiometrics(userID: userID, reason: reason)
-        }.value
-        switch result {
+        switch await unlocker.unlockWithBiometrics(userID: userID) {
         case .unlocked(let unlocked):
             vault = unlocked
             await load()
@@ -186,7 +196,7 @@ extension AutoFillModel {
                 state = .unavailable(Localized("errors.keyMissing"))
                 return
             }
-            guard let unlocked = try await VaultKeyCrypto.unlock(record, password: masterPassword, userID: userID) else {
+            guard let unlocked = try await unlocker.unlock(record, masterPassword: masterPassword, userID: userID) else {
                 errorMessage = Localized("lock.wrongMasterPassword")
                 state = .locked
                 return

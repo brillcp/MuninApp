@@ -8,6 +8,8 @@ struct TwoFactorRow: View {
     ///
     /// While true, the row shows Copied instead of the code.
     @State private var didCopy = false
+    /// The clipboard the code is copied to.
+    @Environment(\.clipboard) private var clipboard
 
     /// The account whose code is shown.
     let account: OTPAccount
@@ -37,11 +39,6 @@ struct TwoFactorRow: View {
 }
 
 extension TwoFactorRow {
-    /// Copies the account's current code to the clipboard.
-    static func copyCode(of account: OTPAccount) {
-        Pasteboard.copy(account.code(at: .now))
-    }
-
     /// Splits a code into two halves for readability.
     ///
     /// For example, `"123456"` becomes `"123 456"`, and `"12345678"` becomes
@@ -63,7 +60,7 @@ private extension TwoFactorRow {
 
     /// Copies the current code and briefly shows Copied.
     func copy() {
-        Self.copyCode(of: account)
+        clipboard.copy(account.code(at: .now))
         didCopy = true
         Task {
             try? await Task.sleep(for: DesignKit.Motion.copiedFeedback)

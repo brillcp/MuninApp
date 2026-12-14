@@ -8,10 +8,10 @@ import Observation
 /// imports share a single instance.
 @Observable
 final class TwoFactorViewModel {
-    /// The session that provides the vault key.
+    /// The session that provides the vault key, such as ``VaultSession``.
     ///
     /// Read on each use, so a lock or a changed master password takes effect immediately.
-    private let session: VaultSession
+    private let session: any VaultKeyProvider
     /// The API that loads, saves, and deletes the accounts.
     private let api: any CodesAPI
     /// The signed-in user, whose identifier scopes the accounts.
@@ -36,12 +36,14 @@ final class TwoFactorViewModel {
     ///   - session: The session that provides the vault key.
     ///   - api: The API that stores the encrypted accounts.
     ///   - user: The signed-in user.
-    init(session: VaultSession, api: any CodesAPI, user: any UserSession) {
+    init(session: any VaultKeyProvider, api: any CodesAPI, user: any UserSession) {
         self.session = session
         self.api = api
         self.user = user
     }
 }
+
+extension TwoFactorViewModel: TwoFactorAccountImporting {}
 
 // MARK: - Public functions
 extension TwoFactorViewModel {
@@ -70,7 +72,7 @@ extension TwoFactorViewModel {
         defer { isLoading = false }
         do {
             let entries = try await api.entries()
-            let vault = try unlockedVault()
+            let vault = try session.unlockedVault()
             let decoded = await VaultDecoder.twoFactorItems(from: entries, vault: vault)
             // The vault may have locked while the entries were decrypting.
             guard session.vault?.userID == vault.userID else { return }
@@ -100,7 +102,7 @@ extension TwoFactorViewModel {
     /// - Throws: An error if the vault is locked, or if encryption or an upload fails.
     @discardableResult
     func add(_ accounts: [OTPAccount]) async throws -> Int {
-        let vault = try unlockedVault()
+        let vault = try session.unlockedVault()
         var added: [VaultItem] = []
         defer { items.append(contentsOf: added) }
         for account in newAccounts(in: accounts) {
@@ -120,7 +122,7 @@ extension TwoFactorViewModel {
     /// Deletes an entry on the server, using the master password proof, and removes it from the list.
     func delete(_ item: VaultItem) async {
         do {
-            let vault = try unlockedVault()
+            let vault = try session.unlockedVault()
             try await api.deleteEntry(id: item.id, proof: vault.proof)
             items.removeAll { $0.id == item.id }
         } catch {
@@ -135,16 +137,5 @@ extension TwoFactorViewModel {
         errorMessage = nil
         undecryptableCount = 0
         hasLoaded = false
-    }
-}
-
-// MARK: - Private functions
-private extension TwoFactorViewModel {
-    /// Returns the unlocked vault.
-    ///
-    /// - Throws: ``VaultError/keyMissing`` while the vault is locked.
-    func unlockedVault() throws -> UnlockedVault {
-        guard let vault = session.vault else { throw VaultError.keyMissing }
-        return vault
     }
 }

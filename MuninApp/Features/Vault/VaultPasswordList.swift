@@ -10,6 +10,8 @@ struct VaultPasswordList: View {
     @Environment(ProAccessGate.self) private var gate
     /// The width the macOS sidebar covers, which the rows start after.
     @Environment(\.sidebarWidth) private var sidebarWidth
+    /// The clipboard that copy actions use.
+    @Environment(\.clipboard) private var clipboard
     /// The app's layout. In the compact layout, rows open their detail in a
     /// sheet instead of selecting it.
     @Environment(\.appLayout) private var appLayout
@@ -28,7 +30,7 @@ struct VaultPasswordList: View {
             .contextMenu(forSelectionType: PasswordItem.ID.self) { ids in
                 if ids.count == 1, let id = ids.first, let item = viewModel.items.first(where: { $0.id == id }) {
                     Button("vault.copyUsername", systemImage: DesignKit.Icon.username) {
-                        Pasteboard.copy(item.username)
+                        clipboard.copy(item.username)
                     }
                     .disabled(item.username.isEmpty)
                     .tint(.primary)

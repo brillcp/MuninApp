@@ -106,6 +106,8 @@ import SwiftUI
             .environment(auth)
             .environment(session)
             .environment(vaultModel)
+            .environment(\.unlockPrefetcher, vaultModel)
+            .environment(\.vaultLock, session)
             .environment(twoFactorModel)
             .environment(cardsModel)
             .environment(subscriptions)

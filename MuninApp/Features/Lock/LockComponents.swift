@@ -60,8 +60,8 @@ struct LockPanel: View {
     @Environment(AuthManager.self) private var auth
     /// The vault session that the steps unlock.
     @Environment(VaultSession.self) private var session
-    /// The view model that receives the password list during unlock.
-    @Environment(VaultViewModel.self) private var vaultModel
+    /// The object that downloads the password list while unlocking.
+    @Environment(\.unlockPrefetcher) private var prefetcher
     /// The app's layout. On iOS, the account button and the error span the
     /// panel's width.
     @Environment(\.appLayout) private var appLayout
@@ -201,7 +201,7 @@ private extension LockPanel {
         guard unlocksAfterSignIn, session.state == .locked else { return }
         unlocksAfterSignIn = false
         if session.offersBiometricUnlock {
-            Task { await session.unlockWithBiometrics(prefetchingInto: vaultModel) }
+            Task { await session.unlockWithBiometrics(prefetchingInto: prefetcher) }
         }
     }
 
@@ -229,25 +229,27 @@ extension View {
 
 /// The bounds of the view that ``LockPanel`` shows its spinner beside, if any.
 nonisolated private struct LockSpinnerAnchorKey: PreferenceKey {
+    /// No anchor, until a view reports one.
     static var defaultValue: Anchor<CGRect>? { nil }
 
+    /// Keeps the first anchor reported.
     static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) {
         value = value ?? nextValue()
     }
 }
 
+/// A modifier that draws the lock panel on a glass card, or leaves it bare.
+///
+/// The content keeps one identity either way: the padding and the glass
+/// change, not the view's structure.
 private struct LockPanelGlass: ViewModifier {
     /// A Boolean value that indicates whether to draw the card.
     let isEnabled: Bool
 
     func body(content: Content) -> some View {
-        if isEnabled {
-            content
-                .padding()
-                .glassEffect(in: .rect(cornerRadius: DesignKit.Spacing.Primitive.s24))
-        } else {
-            content
-        }
+        content
+            .padding(.all, isEnabled ? nil : 0)
+            .glassEffect(isEnabled ? .regular : .identity, in: .rect(cornerRadius: DesignKit.Spacing.Primitive.s24))
     }
 }
 

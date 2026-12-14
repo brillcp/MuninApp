@@ -12,10 +12,10 @@ import Observation
 final class ProAccessGate {
     /// The signed-in user, if any.
     private let user: any UserSession
-    /// The vault session, which must be unlocked.
-    private let session: VaultSession
+    /// The vault session, which must be unlocked, such as ``VaultSession``.
+    private let session: any VaultKeyProvider
     /// The subscription state, which must allow changes.
-    private let subscriptions: SubscriptionManager
+    private let subscriptions: any SubscriptionState
     /// The action waiting for access.
     private var pendingAction: (() -> Void)?
 
@@ -34,7 +34,7 @@ final class ProAccessGate {
     ///   - user: The signed-in user, if any.
     ///   - session: The vault session, which must be unlocked.
     ///   - subscriptions: The subscription state, which must allow changes.
-    init(user: any UserSession, session: VaultSession, subscriptions: SubscriptionManager) {
+    init(user: any UserSession, session: any VaultKeyProvider, subscriptions: any SubscriptionState) {
         self.user = user
         self.session = session
         self.subscriptions = subscriptions
@@ -47,7 +47,7 @@ extension ProAccessGate {
     /// are signed in, the vault is unlocked, and the subscription is loaded and
     /// allows changes.
     var hasAccess: Bool {
-        user.isSignedIn && session.state == .unlocked && subscriptions.status != nil && !subscriptions.isReadOnly
+        user.isSignedIn && session.isUnlocked && subscriptions.status != nil && !subscriptions.isReadOnly
     }
 
     /// Runs the action if the user has access; otherwise presents the gate
