@@ -14,7 +14,7 @@ final class SubscriptionManager {
     static let productID = "munin.monthly.sub"
 
     /// The API that links purchases and loads the subscription status.
-    private let api: any MuninAPI
+    private let api: any SubscriptionAPI
     /// The signed-in user, whose identifier tags purchases.
     private let user: any UserSession
     /// The task that listens to `Transaction.updates` while the vault is unlocked.
@@ -33,7 +33,7 @@ final class SubscriptionManager {
     /// - Parameters:
     ///   - api: The API that verifies purchases and reports the status.
     ///   - user: The signed-in user, whose ID tags purchases.
-    init(api: any MuninAPI, user: any UserSession) {
+    init(api: any SubscriptionAPI, user: any UserSession) {
         self.api = api
         self.user = user
     }

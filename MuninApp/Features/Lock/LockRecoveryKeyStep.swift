@@ -33,9 +33,9 @@ struct LockRecoveryKeyStep: View {
                 .textInput(.verbatim)
                 .colorScheme(.light)
 
-            LockButton("lock.recovery.continue") { session.unlock(recoveryKey: recoveryKey) }
+            PrimaryButton("lock.recovery.continue") { session.unlock(recoveryKey: recoveryKey) }
                 .disabled(recoveryKey.isEmpty)
-            LockButton("global.cancel", style: .tertiary, action: onCancel)
+            PrimaryButton("global.cancel", style: .tertiary, action: onCancel)
                 .frame(maxWidth: appLayout == .mac ? nil : .infinity)
         }
     }

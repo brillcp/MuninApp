@@ -43,18 +43,18 @@ struct LockMasterPasswordStep: View {
                     .colorScheme(.light)
 
                 if usesForgotPasswordIcon {
-                    LockButton(systemImage: DesignKit.Icon.forgotPassword, style: .clear, action: onForgotPassword)
+                    PrimaryButton(systemImage: DesignKit.Icon.forgotPassword, style: .clear, action: onForgotPassword)
                         .accessibilityLabel(Text("lock.forgotMasterPassword"))
                 }
             }
 
             HStack {
                 HStack {
-                    LockButton("lock.unlock", isLoading: showsButtonSpinner, action: unlock)
+                    PrimaryButton("lock.unlock", isLoading: showsButtonSpinner, action: unlock)
                         .disabled(password.isEmpty)
 
                     if let onUseBiometrics {
-                        LockButton(
+                        PrimaryButton(
                             systemImage: session.usesFaceID ? DesignKit.Icon.faceID : DesignKit.Icon.touchID,
                             style: .secondary,
                             action: onUseBiometrics
@@ -66,7 +66,7 @@ struct LockMasterPasswordStep: View {
 
                 if !usesForgotPasswordIcon {
                     Spacer()
-                    LockButton("lock.forgotMasterPassword", style: .tertiary, action: onForgotPassword)
+                    PrimaryButton("lock.forgotMasterPassword", style: .tertiary, action: onForgotPassword)
                 }
             }
             .animation(DesignKit.Motion.linear, value: isUnlocking)

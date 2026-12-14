@@ -62,10 +62,10 @@ struct MasterPasswordSetupView: View {
         .onAppear(perform: focusPassword)
         .safeAreaBar(edge: .bottom) {
             VStack(spacing: DesignKit.Spacing.Primitive.s12) {
-                LockButton("global.save", isLoading: session.isWorking, action: save)
+                PrimaryButton("global.save", isLoading: session.isWorking, action: save)
                     .disabled(!isValid || session.isWorking)
                 if session.isResettingMasterPassword {
-                    LockButton("global.cancel", style: .tertiary, action: session.cancelReset)
+                    PrimaryButton("global.cancel", style: .tertiary, action: session.cancelReset)
                 }
             }
             .buttonSizing(.flexible)

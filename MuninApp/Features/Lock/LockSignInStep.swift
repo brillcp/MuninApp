@@ -20,7 +20,7 @@ struct LockSignInStep: View {
             signInWithApple
 
             if let onCancel {
-                LockButton("global.cancel", style: .tertiary, action: onCancel)
+                PrimaryButton("global.cancel", style: .tertiary, action: onCancel)
                     .frame(maxWidth: appLayout == .mac ? nil : .infinity)
             }
         }

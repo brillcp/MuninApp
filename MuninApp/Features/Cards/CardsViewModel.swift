@@ -16,7 +16,7 @@ final class CardsViewModel {
     /// Read on each use, so a lock or a changed master password takes effect immediately.
     private let session: VaultSession
     /// The API that loads, saves, and deletes the cards.
-    private let api: any MuninAPI
+    private let api: any CardsAPI
     /// The signed-in user, whose identifier scopes the cards.
     private let user: any UserSession
     /// Saves running in the background, keyed by an identifier for each save.
@@ -57,7 +57,7 @@ final class CardsViewModel {
     ///   - session: The session that provides the vault key.
     ///   - api: The API that stores the encrypted cards.
     ///   - user: The signed-in user.
-    init(session: VaultSession, api: any MuninAPI, user: any UserSession) {
+    init(session: VaultSession, api: any CardsAPI, user: any UserSession) {
         self.session = session
         self.api = api
         self.user = user

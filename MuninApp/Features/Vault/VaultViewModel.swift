@@ -8,22 +8,17 @@ import Observation
 /// The main window and the macOS menu bar share a single instance.
 ///
 /// Creates, edits, and deletes show in the list immediately and are saved in
-/// the background. ``clear()`` cancels saves still in flight.
+/// the background. ``clear()`` cancels saves still in flight. Sorting and
+/// letter sections come from ``PasswordListOrder``, and imports upload through
+/// ``PasswordUploader``.
 @Observable
 final class VaultViewModel {
-    /// The user defaults key for the sort order.
-    private static let sortDefaultsKey = "munin.vault.sort"
-    /// The section letters in ascending order: #, A–Z, then Å, Ä, and Ö.
-    private static let sectionLetters = ["#"] + "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ".map(String.init)
-    /// The number of items an import uploads at the same time.
-    private static let importConcurrency = 4
-
     /// The session that provides the vault key.
     ///
     /// Read on each use, so a lock or a changed master password takes effect immediately.
     private let session: VaultSession
     /// The API that loads, saves, and deletes the passwords.
-    private let api: any MuninAPI
+    private let api: any PasswordsAPI
     /// The signed-in user, whose identifier scopes the passwords.
     private let user: any UserSession
     /// The user defaults the sort order is stored in.
@@ -85,24 +80,19 @@ final class VaultViewModel {
     ///   - api: The API that stores the encrypted items.
     ///   - user: The signed-in user.
     ///   - defaults: The user defaults that store the sort order.
-    init(session: VaultSession, api: any MuninAPI, user: any UserSession, defaults: UserDefaults = .standard) {
+    init(session: VaultSession, api: any PasswordsAPI, user: any UserSession, defaults: UserDefaults = .standard) {
         self.session = session
         self.api = api
         self.user = user
         self.defaults = defaults
-        sortOrder = Self.savedSortOrder(in: defaults)
+        sortOrder = PasswordListOrder.saved(in: defaults)
     }
 }
 
 // MARK: - Public functions
 extension VaultViewModel {
     /// A column the list can be sorted by.
-    enum SortColumn: Hashable {
-        /// The item's name.
-        case title
-        /// When the item was last edited.
-        case dateEdited
-    }
+    typealias SortColumn = PasswordListOrder.Column
 
     /// The result of comparing imported CSV rows against the vault.
     struct ImportPlan: Identifiable {
@@ -127,21 +117,14 @@ extension VaultViewModel {
     }
 
     /// A section of the list, grouped by first letter when sorted by title.
-    struct LetterSection: Identifiable {
-        /// The section's letter: A–Z, Å, Ä, Ö, or # for digits and symbols.
-        let letter: String
-        /// The section's items, in the list's sort order.
-        let items: [PasswordItem]
-        /// The section's letter, which is unique within the list.
-        var id: String { letter }
-    }
+    typealias LetterSection = PasswordListOrder.Section
 
     /// The column the list is sorted by.
     ///
     /// Setting this value keeps the current ``sortDirection``.
     var sortColumn: SortColumn {
-        get { sortOrder.first?.keyPath == \PasswordItem.name as PartialKeyPath<PasswordItem> ? .title : .dateEdited }
-        set { sortOrder = [Self.comparator(for: newValue, order: sortDirection)] }
+        get { PasswordListOrder.column(of: sortOrder) }
+        set { sortOrder = [PasswordListOrder.comparator(for: newValue, order: sortDirection)] }
     }
 
     /// The direction the list is sorted in.
@@ -149,7 +132,7 @@ extension VaultViewModel {
     /// Setting this value keeps the current ``sortColumn``.
     var sortDirection: SortOrder {
         get { sortOrder.first?.order ?? .forward }
-        set { sortOrder = [Self.comparator(for: sortColumn, order: newValue)] }
+        set { sortOrder = [PasswordListOrder.comparator(for: sortColumn, order: newValue)] }
     }
 
     /// Removes all decrypted data and cancels saves in flight, for example
@@ -289,8 +272,11 @@ extension VaultViewModel {
         defer { importProgress = nil }
         let saved: [PasswordItem]
         do {
-            saved = try await upload(plan.newItems)
-        } catch let failure as ImportFailure {
+            let uploader = PasswordUploader(api: api)
+            saved = try await uploader.upload(plan.newItems, vault: try unlockedVault()) { done in
+                importProgress = (done, total)
+            }
+        } catch let failure as PasswordUploader.Failure {
             saved = failure.saved
             errorMessage = failure.error.muninDescription
         } catch {
@@ -390,14 +376,6 @@ extension VaultViewModel {
 
 // MARK: - Private functions
 private extension VaultViewModel {
-    /// The items an import saved before one failed, and the failure.
-    nonisolated struct ImportFailure: Error {
-        /// The items saved before the failure.
-        let saved: [PasswordItem]
-        /// The error that stopped the import.
-        let error: any Error
-    }
-
     /// Runs a save in the background and keeps it until it ends, so
     /// ``clear()`` can cancel it.
     func runInBackground(_ operation: @escaping @MainActor () async -> Void) {
@@ -406,50 +384,6 @@ private extension VaultViewModel {
             await operation()
             self?.saveTasks[id] = nil
         }
-    }
-
-    /// Encrypts and uploads rows, ``importConcurrency`` at a time, updating
-    /// ``importProgress`` as each finishes.
-    ///
-    /// - Returns: The saved items, in the order they finished.
-    /// - Throws: An ``ImportFailure`` with the items saved before the first error.
-    func upload(_ rows: [PasswordFields]) async throws -> [PasswordItem] {
-        let vault = try unlockedVault()
-        let bodies = try rows.map { try VaultDecoder.seal($0, vault: vault) }
-        let api = api
-        var saved: [PasswordItem] = []
-        var firstError: (any Error)?
-        await withTaskGroup(of: Result<PasswordItem, any Error>.self) { group in
-            var next = 0
-            func addNext() {
-                guard next < rows.count else { return }
-                let (fields, body) = (rows[next], bodies[next])
-                next += 1
-                group.addTask {
-                    do {
-                        return .success(VaultDecoder.passwordItem(from: try await api.createPassword(body), fields: fields))
-                    } catch {
-                        return .failure(error)
-                    }
-                }
-            }
-            for _ in 0..<Self.importConcurrency { addNext() }
-            for await result in group {
-                switch result {
-                case .success(let item):
-                    saved.append(item)
-                    importProgress = (saved.count, rows.count)
-                    if firstError == nil { addNext() }
-                case .failure(let error):
-                    if firstError == nil {
-                        firstError = error
-                        group.cancelAll()
-                    }
-                }
-            }
-        }
-        if let firstError { throw ImportFailure(saved: saved, error: firstError) }
-        return saved
     }
 
     /// Returns the unlocked vault.
@@ -469,7 +403,7 @@ private extension VaultViewModel {
                 || $0.username.localizedCaseInsensitiveContains(searchText)
         }
         visibleItems = filtered.sorted(using: sortOrder)
-        sections = sortColumn == .title ? Self.sections(for: visibleItems, order: sortDirection) : []
+        sections = sortColumn == .title ? PasswordListOrder.sections(for: visibleItems, order: sortDirection) : []
     }
 
     /// Updates ``selectedItem`` to match the selection.
@@ -479,57 +413,6 @@ private extension VaultViewModel {
 
     /// Stores the sort order so it's restored at the next launch.
     func saveSortOrder() {
-        guard let primary = sortOrder.first else { return }
-        let column = primary.keyPath == \PasswordItem.name as PartialKeyPath<PasswordItem> ? "name" : "lastUpdated"
-        let key = primary.order == .reverse ? "\(column).reverse" : column
-        defaults.set(key, forKey: Self.sortDefaultsKey)
-    }
-
-    /// Groups items into sections by the first letter of their name.
-    ///
-    /// Items keep their order within each section. Sections run #, A–Z, Å, Ä,
-    /// Ö, and are reversed when the order is descending.
-    static func sections(for items: [PasswordItem], order: SortOrder) -> [LetterSection] {
-        let grouped = Dictionary(grouping: items, by: sectionLetter(for:))
-        let letters = order == .reverse ? Array(sectionLetters.reversed()) : sectionLetters
-        return letters.compactMap { letter in
-            grouped[letter].map { LetterSection(letter: letter, items: $0) }
-        }
-    }
-
-    /// Returns the section letter for an item.
-    ///
-    /// The letter is the name's uppercased first character, with diacritics
-    /// removed except on Å, Ä, and Ö. Digits, symbols, other scripts, and
-    /// empty names use #.
-    static func sectionLetter(for item: PasswordItem) -> String {
-        guard let first = item.name.trimmingCharacters(in: .whitespacesAndNewlines).first else { return "#" }
-        let letter = String(first).uppercased()
-        if ["Å", "Ä", "Ö"].contains(letter) { return letter }
-        let folded = letter.folding(options: .diacriticInsensitive, locale: nil)
-        return sectionLetters.contains(folded) ? folded : "#"
-    }
-
-    /// Returns the comparator that sorts items by a column.
-    ///
-    /// - Parameters:
-    ///   - column: The column to sort by.
-    ///   - order: The sort direction.
-    /// - Returns: The comparator.
-    static func comparator(for column: SortColumn, order: SortOrder) -> KeyPathComparator<PasswordItem> {
-        switch column {
-        case .title: KeyPathComparator(\PasswordItem.name, order: order)
-        case .dateEdited: KeyPathComparator(\PasswordItem.lastUpdated, order: order)
-        }
-    }
-
-    /// Returns the persisted sort order, or ascending by name if none is saved.
-    static func savedSortOrder(in defaults: UserDefaults) -> [KeyPathComparator<PasswordItem>] {
-        switch defaults.string(forKey: sortDefaultsKey) {
-        case "name.reverse": [KeyPathComparator(\PasswordItem.name, order: .reverse)]
-        case "lastUpdated": [KeyPathComparator(\PasswordItem.lastUpdated)]
-        case "lastUpdated.reverse": [KeyPathComparator(\PasswordItem.lastUpdated, order: .reverse)]
-        default: [KeyPathComparator(\PasswordItem.name)]
-        }
+        PasswordListOrder.save(sortOrder, in: defaults)
     }
 }

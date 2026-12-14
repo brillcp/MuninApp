@@ -11,7 +11,7 @@ final class AuthManager: UserSession {
     /// The raw nonce of the sign-in in progress, sent with the identity token.
     private var currentNonce: String?
     /// The API used to delete the account.
-    private let api: any MuninAPI
+    private let api: any AccountAPI
 
     /// A Boolean value that indicates whether a session exists.
     private(set) var isSignedIn: Bool
@@ -32,7 +32,7 @@ final class AuthManager: UserSession {
     /// - Parameters:
     ///   - tokenProvider: The provider that stores and refreshes session tokens.
     ///   - api: The API used to delete the account.
-    init(tokenProvider: AuthTokenProvider = .shared, api: any MuninAPI) {
+    init(tokenProvider: AuthTokenProvider = .shared, api: any AccountAPI) {
         self.tokenProvider = tokenProvider
         self.api = api
         isSignedIn = tokenProvider.hasSession

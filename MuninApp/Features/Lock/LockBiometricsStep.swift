@@ -18,13 +18,13 @@ struct LockBiometricsStep: View {
 
     var body: some View {
         HStack(spacing: DesignKit.Spacing.Primitive.s16) {
-            LockButton(
+            PrimaryButton(
                 session.usesFaceID ? "settings.biometrics.face" : "settings.biometrics.touch",
                 systemImage: session.usesFaceID ? DesignKit.Icon.faceID : DesignKit.Icon.touchID,
                 isLoading: showsButtonSpinner,
                 action: unlockWithBiometrics
             )
-            LockButton(systemImage: DesignKit.Icon.useMasterPassword, style: .secondary, action: onUseMasterPassword)
+            PrimaryButton(systemImage: DesignKit.Icon.useMasterPassword, style: .secondary, action: onUseMasterPassword)
                 .buttonSizing(.fitted)
         }
         .lockSpinner(isShown: isUnlocking && !showsButtonSpinner)

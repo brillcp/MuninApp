@@ -28,6 +28,8 @@ final class FakeMuninAPI: MuninAPI {
     private(set) var receivedProofs: [String] = []
     /// The error every write throws, if set.
     var writeError: (any Error)?
+    /// The subscription status the server reports.
+    var subscriptionStatus = SubscriptionStatus(required: false, active: true, billingIssue: nil)
 
     func entries() async throws -> [EncryptedEntry] { storedEntries }
 
@@ -121,7 +123,7 @@ final class FakeMuninAPI: MuninAPI {
     }
 
     func subscription() async throws -> SubscriptionStatus {
-        SubscriptionStatus(required: false, active: true, billingIssue: nil)
+        subscriptionStatus
     }
 
     func linkSubscription(transactionID: String) async throws -> SubscriptionStatus {

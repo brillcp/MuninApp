@@ -8,8 +8,8 @@ import UniformTypeIdentifiers
 /// The Settings window on macOS and the Settings tab on iOS share one instance.
 @Observable
 final class SettingsViewModel {
-    /// The API that deletes the account.
-    private let api: any MuninAPI
+    /// The API that loads the passwords and 2FA accounts to export.
+    private let api: any PasswordsAPI & CodesAPI
     /// The sign-in state, signed out after the account is deleted.
     private let auth: AuthManager
     /// The vault session that provides the vault key for exports.
@@ -46,7 +46,7 @@ final class SettingsViewModel {
     ///   - auth: The authentication manager that deletes the account.
     ///   - session: The session that provides the vault key and proof.
     ///   - subscriptions: The subscription manager that restores purchases.
-    init(api: any MuninAPI, auth: AuthManager, session: VaultSession, subscriptions: SubscriptionManager) {
+    init(api: any PasswordsAPI & CodesAPI, auth: AuthManager, session: VaultSession, subscriptions: SubscriptionManager) {
         self.api = api
         self.auth = auth
         self.session = session

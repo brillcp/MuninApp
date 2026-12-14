@@ -13,7 +13,7 @@ final class TwoFactorViewModel {
     /// Read on each use, so a lock or a changed master password takes effect immediately.
     private let session: VaultSession
     /// The API that loads, saves, and deletes the accounts.
-    private let api: any MuninAPI
+    private let api: any CodesAPI
     /// The signed-in user, whose identifier scopes the accounts.
     private let user: any UserSession
 
@@ -36,7 +36,7 @@ final class TwoFactorViewModel {
     ///   - session: The session that provides the vault key.
     ///   - api: The API that stores the encrypted accounts.
     ///   - user: The signed-in user.
-    init(session: VaultSession, api: any MuninAPI, user: any UserSession) {
+    init(session: VaultSession, api: any CodesAPI, user: any UserSession) {
         self.session = session
         self.api = api
         self.user = user

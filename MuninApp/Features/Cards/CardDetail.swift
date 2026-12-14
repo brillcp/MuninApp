@@ -67,9 +67,9 @@ private extension CardDetail {
         #else
         .safeAreaInset(edge: .top, spacing: DesignKit.Spacing.Primitive.s0) {
             HStack {
-                LockButton(systemImage: DesignKit.Icon.close, style: .clear, action: close)
+                PrimaryButton(systemImage: DesignKit.Icon.close, style: .clear, action: close)
                 Spacer()
-                LockButton(systemImage: DesignKit.Icon.edit, style: .clear, action: startEditing)
+                PrimaryButton(systemImage: DesignKit.Icon.edit, style: .clear, action: startEditing)
                     .keyboardShortcut("e")
             }
             .padding([.horizontal, .top], DesignKit.Spacing.Primitive.s12)

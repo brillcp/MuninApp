@@ -15,12 +15,13 @@ import Observation
 /// ``PendingVault`` until Sign in with Apple, when it's saved to the server.
 ///
 /// The session is the lock state machine. Key wrapping lives in
-/// ``VaultKeyCrypto``, preferences in ``VaultSettings``, and server calls go
-/// through ``MuninAPI``.
+/// ``VaultKeyCrypto``, saving and replacing the key on the server and on the
+/// device in ``VaultKeyRepository``, and preferences in ``VaultSettings``.
 @Observable
 final class VaultSession {
-    /// The API that loads and saves the wrapped vault key.
-    private let api: any MuninAPI
+    /// The object that saves and replaces the wrapped vault key, on the
+    /// server and, before sign-in, on the device.
+    private let keys: VaultKeyRepository
     /// The signed-in user, whose identifier scopes the stored keys.
     private let user: any UserSession
     /// An override for biometric availability, used by previews and simulators.
@@ -57,7 +58,7 @@ final class VaultSession {
 
     /// A Boolean value that indicates whether a vault created before sign-in
     /// is waiting on this device to be saved to the server.
-    private(set) var hasPendingVault = PendingVaultStore.load() != nil
+    private(set) var hasPendingVault = false
 
     /// The recovery key for a newly created vault, set once so it can be shown to the user.
     var newRecoveryKey: NewRecoveryKey?
@@ -68,16 +69,17 @@ final class VaultSession {
     /// Creates a session in the checking state.
     ///
     /// - Parameters:
-    ///   - api: The API that stores the wrapped vault key.
+    ///   - api: The API that stores the wrapped vault key and lists the items.
     ///   - user: The signed-in user.
     ///   - settings: The user's vault preferences.
     ///   - biometricsAvailable: Overrides whether Face ID or Touch ID is
     ///     available, for previews. Pass `nil` to ask the device.
-    init(api: any MuninAPI, user: any UserSession, settings: VaultSettings = VaultSettings(), biometricsAvailable: Bool? = nil) {
-        self.api = api
+    init(api: any VaultKeyAPI & CodesAPI & PasswordsAPI, user: any UserSession, settings: VaultSettings = VaultSettings(), biometricsAvailable: Bool? = nil) {
+        keys = VaultKeyRepository(api: api)
         self.user = user
         self.settings = settings
         biometricsOverride = biometricsAvailable
+        hasPendingVault = keys.pendingVault != nil
     }
 }
 
@@ -195,8 +197,8 @@ extension VaultSession {
         let unlocksWithoutMunin = offersBiometricUnlock && VaultKeyStore.hasBiometric(userID: userID)
         state = unlocksWithoutMunin ? .locked : .checking
         do {
-            let api = api
-            let fetch = Task { try await api.vaultKey() }
+            let keys = keys
+            let fetch = Task { try await keys.fetch() }
             recordFetch = fetch
             if let record = try await fetch.value {
                 self.record = record
@@ -209,8 +211,8 @@ extension VaultSession {
             }
             // Without a server key, a vault unlocked from the local copy is stale.
             vault = nil
-            if try await api.entries().isEmpty, try await api.passwords().isEmpty {
-                if let pending = PendingVaultStore.load() {
+            if try await keys.accountIsEmpty() {
+                if let pending = keys.pendingVault {
                     try await savePendingVault(pending, userID: userID)
                     return
                 }
@@ -255,19 +257,26 @@ extension VaultSession {
         defer { isWorking = false }
         errorMessage = nil
         do {
-            let (body, proof) = try await VaultKeyCrypto.makeVaultKeyBody(key: key, password: password, userID: userID, currentProof: resetProof)
-            if resetProof != nil {
-                try await api.replaceVaultKey(body)
-            } else if !(try await api.createVaultKey(body)) {
-                // Another device created the key first; unlock with its password.
-                errorMessage = Localized("masterPassword.exists")
-                record = try await api.vaultKey()
-                pendingKey = nil
-                state = .locked
-                return
+            let proof: String
+            if let resetProof {
+                let replaced = try await keys.replace(key: key, password: password, userID: userID, currentProof: resetProof)
+                record = replaced.record
+                proof = replaced.proof
+            } else {
+                switch try await keys.create(key: key, password: password, userID: userID) {
+                case .created(let created, let createdProof):
+                    record = created
+                    proof = createdProof
+                case .exists(let existing):
+                    // Another device created the key first; unlock with its password.
+                    errorMessage = Localized("masterPassword.exists")
+                    record = existing
+                    pendingKey = nil
+                    state = .locked
+                    return
+                }
             }
 
-            record = VaultKeyCrypto.record(for: body)
             if isNewVault { newRecoveryKey = NewRecoveryKey(key: VaultKeyStore.recoveryString(for: key)) }
             pendingKey = nil
             resetProof = nil
@@ -299,11 +308,9 @@ extension VaultSession {
                 errorMessage = Localized("lock.wrongMasterPassword")
                 return false
             }
-            let (body, proof) = try await VaultKeyCrypto.makeVaultKeyBody(key: vault.key, password: new, userID: vault.userID, currentProof: currentKeys.proof)
-            try await api.replaceVaultKey(body)
-
-            self.record = VaultKeyCrypto.record(for: body)
-            let updated = UnlockedVault(userID: vault.userID, key: vault.key, proof: proof)
+            let replaced = try await keys.replace(key: vault.key, password: new, userID: vault.userID, currentProof: currentKeys.proof)
+            self.record = replaced.record
+            let updated = UnlockedVault(userID: vault.userID, key: vault.key, proof: replaced.proof)
             self.vault = updated
             if offersBiometricUnlock { VaultKeyStore.saveForBiometrics(updated) }
             return true
@@ -329,13 +336,11 @@ extension VaultSession {
         defer { isWorking = false }
         errorMessage = nil
         do {
-            let pending = try await VaultKeyCrypto.makePendingVault(password: password)
-            guard PendingVaultStore.save(pending) else {
-                errorMessage = Localized("onboarding.saveFailed")
-                return
-            }
+            let pending = try await keys.createPendingVault(password: password)
             hasPendingVault = true
             pendingRecoveryKey = NewRecoveryKey(key: VaultKeyStore.recoveryString(for: pending.key))
+        } catch is VaultKeyRepository.PendingVaultError {
+            errorMessage = Localized("onboarding.saveFailed")
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -449,28 +454,22 @@ private extension VaultSession {
     /// If another device saved a vault key first, the one on this device is
     /// discarded and the session moves to the locked state.
     func savePendingVault(_ pending: PendingVault, userID: String) async throws {
-        let body = try VaultKeyCrypto.makeVaultKeyBody(
-            key: pending.key,
-            passwordKeys: pending.passwordKeys,
-            parameters: pending.parameters,
-            userID: userID,
-            currentProof: nil
-        )
-        guard try await api.createVaultKey(body) else {
+        switch try await keys.create(pending, userID: userID) {
+        case .created(let created, let proof):
+            record = created
+            discardPendingVault()
+            finishUnlock(UnlockedVault(userID: userID, key: pending.key, proof: proof))
+        case .exists(let existing):
             discardPendingVault()
             errorMessage = Localized("masterPassword.exists")
-            record = try await api.vaultKey()
+            record = existing
             state = .locked
-            return
         }
-        record = VaultKeyCrypto.record(for: body)
-        discardPendingVault()
-        finishUnlock(UnlockedVault(userID: userID, key: pending.key, proof: pending.passwordKeys.proof))
     }
 
     /// Deletes the vault created before sign-in from this device.
     func discardPendingVault() {
-        PendingVaultStore.delete()
+        keys.discardPendingVault()
         hasPendingVault = false
     }
 

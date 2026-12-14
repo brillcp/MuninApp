@@ -29,7 +29,7 @@ protocol AutoFillHandler: AnyObject {
 @Observable
 final class AutoFillModel {
     /// The API that loads the vault key and items.
-    private let api: any MuninAPI
+    private let api: any VaultKeyAPI & PasswordsAPI & CodesAPI
     /// The unlocked vault key, held while AutoFill is open.
     private var vault: UnlockedVault?
     /// The object that completes or cancels the request.
@@ -69,7 +69,7 @@ final class AutoFillModel {
     ///   - requestedItemID: The item to fill after unlocking, if any.
     ///   - api: The API that loads the encrypted vault.
     ///   - handler: The object that completes or cancels the request.
-    init(mode: Mode, serviceIdentifiers: [ASCredentialServiceIdentifier], requestedItemID: UUID? = nil, api: any MuninAPI, handler: AutoFillHandler) {
+    init(mode: Mode, serviceIdentifiers: [ASCredentialServiceIdentifier], requestedItemID: UUID? = nil, api: any VaultKeyAPI & PasswordsAPI & CodesAPI, handler: AutoFillHandler) {
         self.api = api
         self.mode = mode
         self.requestedItemID = requestedItemID

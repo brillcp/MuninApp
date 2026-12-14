@@ -50,6 +50,7 @@ struct MainView: View {
                 ProGateView()
             }
             .onChange(of: gate.hasAccess, gate.accessChanged)
+            .environment(\.lockAction, lockAction)
             .sheet(isPresented: $autoFill.isGuidePresented) {
                 AutoFillSetupView()
             }
@@ -157,6 +158,12 @@ private extension MainView {
         }
     }
     #endif
+
+    /// The action that locks the vault, for the Lock buttons in the
+    /// navigation bars, or `nil` while it isn't unlocked, such as before sign-in.
+    var lockAction: LockAction? {
+        session.state == .unlocked ? LockAction(lock: session.lock) : nil
+    }
 
     /// Starts loading the subscription once the vault is unlocked, including
     /// after a vault created before sign-in is saved.

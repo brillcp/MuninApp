@@ -3,8 +3,8 @@ import Foundation
 
 /// Wraps and unwraps the vault key with the master password and the recovery key.
 ///
-/// Pure functions with no state: ``VaultSession`` decides when to call them
-/// and talks to the server. Password derivation runs off the main actor,
+/// Pure functions with no state: ``VaultSession`` and ``VaultKeyRepository``
+/// decide when to call them, and the repository talks to the server. Password derivation runs off the main actor,
 /// because PBKDF2 is deliberately slow.
 nonisolated enum VaultKeyCrypto {
     /// Unwraps the vault key with a master password.
