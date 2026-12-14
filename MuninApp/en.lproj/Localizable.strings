@@ -187,7 +187,7 @@
 
 /** Master password **/
 "masterPassword.confirm" = "Confirm master password";
-"masterPassword.create.message" = "It unlocks Munin on all your devices. Munin never sees it and can't reset it; if you loose it, your recovery key is the only way back.";
+"masterPassword.create.message" = "It unlocks Munin on all your devices. Munin never sees it and can't reset it; if you lose it, your recovery key is the only way back.";
 "masterPassword.create.title" = "Create a master password";
 "masterPassword.exists" = "A master password was just set up on another device. Unlock with that one.";
 "masterPassword.field" = "Master password";

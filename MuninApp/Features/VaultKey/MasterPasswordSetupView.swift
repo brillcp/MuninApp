@@ -21,9 +21,9 @@ struct MasterPasswordSetupView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s24) {
+            VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s16) {
                 Text(session.isResettingMasterPassword ? "masterPassword.reset.title" : "masterPassword.create.title")
-                    .font(.title.weight(.semibold))
+                    .font(.title2.weight(.semibold))
                 Text("masterPassword.create.message")
                     .foregroundStyle(.secondary)
 
@@ -118,5 +118,6 @@ private struct RequirementRow: View {
         .font(.footnote)
         .foregroundStyle(isMet ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
         .animation(DesignKit.Motion.quickBouncy, value: isMet)
+        .labelIconToTitleSpacing(DesignKit.Spacing.Primitive.s4)
     }
 }
