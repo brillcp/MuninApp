@@ -171,12 +171,6 @@ extension share one access group.
 Decrypted vault data isn't written to disk. Exports are built in memory and
 written only to the location the user picks in the save panel.
 
-### Runtime hardening
-
-Every target is built with Enhanced Security: typed allocators and
-zero-initialized stack variables. Pointer authentication is off until the
-Networking package builds for arm64e.
-
 ### Locking
 
 Locking removes the vault key and decrypted data from memory, clears the
