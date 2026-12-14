@@ -30,11 +30,8 @@ import SwiftUI
 
     /// Creates the shared models and, on macOS, applies the AppKit color
     /// overrides for table selection and accent.
-    ///
-    /// In Debug builds, the `-testUser` launch argument starts the app as a
-    /// first launch with ``TestUser`` and an in-memory server; see ``TestUser``.
     init() {
-        let api = Self.makeAPI()
+        let api = MuninService(tokenProvider: .shared)
         let auth = AuthManager(tokenProvider: .shared, api: api)
         let session = VaultSession(api: api, user: auth)
         let subscriptions = SubscriptionManager(api: api, user: auth)
@@ -118,19 +115,5 @@ import SwiftUI
             .environment(updateChecker)
             .tint(.accent)
             .scrollEdgeEffectStyle(.soft, for: .top)
-    }
-}
-
-private extension MyApp {
-    /// Returns the live Munin API, or in Debug builds with `-testUser`, the
-    /// in-memory one, after clearing what earlier runs left on the device.
-    static func makeAPI() -> any MuninAPI {
-        #if DEBUG
-        if TestUser.isEnabled {
-            TestUser.resetDevice()
-            return TestMuninAPI()
-        }
-        #endif
-        return MuninService(tokenProvider: .shared)
     }
 }

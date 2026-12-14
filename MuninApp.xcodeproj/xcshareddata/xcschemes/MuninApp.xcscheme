@@ -62,12 +62,6 @@
             ReferencedContainer = "container:MuninApp.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-      <CommandLineArguments>
-         <CommandLineArgument
-            argument = "-testUser"
-            isEnabled = "YES">
-         </CommandLineArgument>
-      </CommandLineArguments>
       <StoreKitConfigurationFileReference
          identifier = "../../StoreFile.storekit">
       </StoreKitConfigurationFileReference>
