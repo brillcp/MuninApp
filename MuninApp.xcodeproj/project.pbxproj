@@ -12,6 +12,7 @@
 		D542113E3097CF4900FD91D4 /* AuthenticationServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D542113D3097CF4900FD91D4 /* AuthenticationServices.framework */; };
 		D54211493097CF4900FD91D4 /* MuninAutoFill.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D542113B3097CF4900FD91D4 /* MuninAutoFill.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D54211603097CF4900FD91D4 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = D54211613097CF4900FD91D4 /* Networking */; };
+		D5D6CE0A30CFFCF4000EF41C /* StoreFile.storekit in Resources */ = {isa = PBXBuildFile; fileRef = D5D6CE0930CFFCF4000EF41C /* StoreFile.storekit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -50,6 +51,7 @@
 		D50F658B308502BF002F5A73 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		D542113B3097CF4900FD91D4 /* MuninAutoFill.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MuninAutoFill.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D542113D3097CF4900FD91D4 /* AuthenticationServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AuthenticationServices.framework; path = System/Library/Frameworks/AuthenticationServices.framework; sourceTree = SDKROOT; };
+		D5D6CE0930CFFCF4000EF41C /* StoreFile.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = StoreFile.storekit; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -92,6 +94,7 @@
 				Core/Vault/Base32.swift,
 				Core/Vault/MasterKey.swift,
 				Core/Vault/OTPAccount.swift,
+				Core/Vault/PendingVaultStore.swift,
 				Core/Vault/TOTP.swift,
 				Core/Vault/VaultCrypto.swift,
 				Core/Vault/VaultDecoder.swift,
@@ -153,6 +156,7 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				D5D6CE0930CFFCF4000EF41C /* StoreFile.storekit */,
 				D50F658B308502BF002F5A73 /* AppIcon.icon */,
 				000000000000000000000010 /* MuninApp */,
 				D542113F3097CF4900FD91D4 /* MuninAutoFill */,
@@ -321,6 +325,7 @@
 			isa = PBXResourcesBuildPhase;
 			files = (
 				D50F658C308502BF002F5A73 /* AppIcon.icon in Resources */,
+				D5D6CE0A30CFFCF4000EF41C /* StoreFile.storekit in Resources */,
 			);
 		};
 		000000000000000240000000 /* Resources */ = {

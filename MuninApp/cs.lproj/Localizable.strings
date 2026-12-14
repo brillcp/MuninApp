@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Na jiném zařízení bylo právě nastaveno hlavní heslo. Odemkněte jím.";
 "masterPassword.field" = "Hlavní heslo";
 "masterPassword.mismatch" = "Hesla se neshodují.";
+"masterPassword.needsDigits" = "Použijte alespoň %lld číslice.";
+"masterPassword.needsSymbol" = "Použijte alespoň jeden speciální znak.";
 "masterPassword.reset.title" = "Zvolte nové hlavní heslo";
+"masterPassword.rule.digits" = "Alespoň %lld číslice";
+"masterPassword.rule.length" = "Alespoň %lld znaků";
+"masterPassword.rule.match" = "Hesla se shodují";
+"masterPassword.rule.symbol" = "Alespoň jeden speciální znak";
 "masterPassword.tooShort" = "Minimální délka: %lld znaků.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Bezpečnostní kód";
 "cardEditor.newTitle" = "Nová karta";
 "cardEditor.editTitle" = "Upravit kartu";
+
+/** Onboarding **/
+"welcome.title" = "Vítejte v Muninu";
+"welcome.passwords.title" = "Hesla";
+"welcome.passwords.subtitle" = "Ukládejte si přihlašovací údaje a vyplňujte je v Safari a aplikacích pomocí automatického vyplňování.";
+"welcome.codes.title" = "Dvoufázové kódy";
+"welcome.codes.subtitle" = "Přidávejte kódy naskenováním QR kódu nebo importem z Google Authenticatoru.";
+"welcome.cards.title" = "Karty";
+"welcome.cards.subtitle" = "Mějte platební karty po ruce, připravené ke zkopírování.";
+"welcome.encrypted.title" = "Koncové šifrování";
+"welcome.encrypted.subtitle" = "Vše se šifruje ve vašem zařízení. Číst to můžete jen vy.";
+"welcome.getStarted" = "Začít";
+"welcome.haveVault" = "Už mám trezor";
+"gate.signIn.title" = "Uložte svůj trezor";
+"gate.signIn.message" = "Přihlaste se přes Apple, abyste trezor uložili a mohli ho používat na všech svých zařízeních.";
+"onboarding.vaultExists" = "Tento účet Apple už trezor má. Odemkněte ho jeho hlavním heslem.";
+"onboarding.saveFailed" = "Trezor se v tomto zařízení nepodařilo uložit. Zkuste to znovu.";

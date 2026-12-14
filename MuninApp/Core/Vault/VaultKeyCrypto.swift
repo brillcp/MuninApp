@@ -60,8 +60,32 @@ nonisolated enum VaultKeyCrypto {
         parameters: KDFParameters = .new()
     ) async throws -> (VaultKeyRequestBody, String) {
         let passwordKeys = try await derive(password: password, parameters: parameters)
+        let body = try makeVaultKeyBody(key: key, passwordKeys: passwordKeys, parameters: parameters, userID: userID, currentProof: currentProof)
+        return (body, passwordKeys.proof)
+    }
+
+    /// Wraps a vault key with keys already derived from the master password,
+    /// and with the recovery key.
+    ///
+    /// Used for a vault created before sign-in, whose password keys were
+    /// derived then. The user ID is bound to the wrapped copies here.
+    ///
+    /// - Parameters:
+    ///   - key: The vault key.
+    ///   - passwordKeys: The wrapping key and proof derived from the master password.
+    ///   - parameters: The key derivation parameters the password keys were derived with.
+    ///   - userID: The vault owner's user ID.
+    ///   - currentProof: The proof that authorizes replacing an existing key, if any.
+    /// - Returns: The request body.
+    static func makeVaultKeyBody(
+        key: SymmetricKey,
+        passwordKeys: DerivedKeys,
+        parameters: KDFParameters,
+        userID: String,
+        currentProof: String?
+    ) throws -> VaultKeyRequestBody {
         let recoveryKeys = MasterKey.derive(recoveryKey: key)
-        let body = VaultKeyRequestBody(
+        return VaultKeyRequestBody(
             passwordWrappedKey: try MasterKey.wrap(key, with: passwordKeys.wrappingKey, userID: userID, purpose: .password),
             recoveryWrappedKey: try MasterKey.wrap(key, with: recoveryKeys.wrappingKey, userID: userID, purpose: .recovery),
             kdf: String(decoding: try JSONEncoder().encode(parameters), as: UTF8.self),
@@ -69,7 +93,17 @@ nonisolated enum VaultKeyCrypto {
             recoveryProof: recoveryKeys.proof,
             currentProof: currentProof
         )
-        return (body, passwordKeys.proof)
+    }
+
+    /// Creates a vault before sign-in: a new vault key, and the keys derived
+    /// from the master password with fresh parameters.
+    ///
+    /// - Parameter password: The new master password.
+    /// - Returns: The vault, ready to be saved once the user signs in.
+    static func makePendingVault(password: String) async throws -> PendingVault {
+        let parameters = KDFParameters.new()
+        let passwordKeys = try await derive(password: password, parameters: parameters)
+        return PendingVault(key: SymmetricKey(size: .bits256), parameters: parameters, passwordKeys: passwordKeys)
     }
 
     /// Returns the record a successful save stores on the server.

@@ -40,7 +40,7 @@ private extension AutoFillView {
         case .locked:
             unlockPrompt
         case .working:
-            AccentSpinner(size: DesignKit.Spacing.Primitive.s32, color: Self.accent)
+            AccentSpinner(size: DesignKit.Spacing.Primitive.s24, color: Self.accent)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .ready:
             switch model.mode {

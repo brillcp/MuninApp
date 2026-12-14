@@ -192,7 +192,13 @@
 "masterPassword.exists" = "방금 다른 기기에서 마스터 암호가 설정되었습니다. 해당 암호로 잠금 해제하십시오.";
 "masterPassword.field" = "마스터 암호";
 "masterPassword.mismatch" = "암호가 일치하지 않습니다.";
+"masterPassword.needsDigits" = "숫자를 %lld개 이상 포함하세요.";
+"masterPassword.needsSymbol" = "기호를 하나 이상 포함하세요.";
 "masterPassword.reset.title" = "새로운 마스터 암호 설정";
+"masterPassword.rule.digits" = "숫자 %lld개 이상";
+"masterPassword.rule.length" = "%lld자 이상";
+"masterPassword.rule.match" = "암호 일치";
+"masterPassword.rule.symbol" = "기호 1개 이상";
 "masterPassword.tooShort" = "%lld자 이상 사용하십시오.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "보안 코드";
 "cardEditor.newTitle" = "새 카드";
 "cardEditor.editTitle" = "카드 편집";
+
+/** Onboarding **/
+"welcome.title" = "Munin에 오신 것을 환영합니다";
+"welcome.passwords.title" = "암호";
+"welcome.passwords.subtitle" = "로그인 정보를 저장하고 자동 완성으로 Safari와 앱에서 입력하세요.";
+"welcome.codes.title" = "이중 인증 코드";
+"welcome.codes.subtitle" = "QR 코드를 스캔하거나 Google Authenticator에서 가져와 코드를 추가하세요.";
+"welcome.cards.title" = "카드";
+"welcome.cards.subtitle" = "결제 카드를 바로 복사할 수 있도록 가까이 두세요.";
+"welcome.encrypted.title" = "종단 간 암호화";
+"welcome.encrypted.subtitle" = "모든 데이터는 기기에서 암호화됩니다. 오직 사용자만 읽을 수 있습니다.";
+"welcome.getStarted" = "시작하기";
+"welcome.haveVault" = "이미 보관함이 있습니다";
+"gate.signIn.title" = "보관함 저장";
+"gate.signIn.message" = "Apple로 로그인하여 보관함을 저장하고 모든 기기에서 사용하세요.";
+"onboarding.vaultExists" = "이 Apple 계정에는 이미 보관함이 있습니다. 해당 보관함의 마스터 암호로 잠금 해제하세요.";
+"onboarding.saveFailed" = "이 기기에 보관함을 저장할 수 없습니다. 다시 시도하세요.";

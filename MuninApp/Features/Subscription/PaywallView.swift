@@ -3,8 +3,9 @@ import SwiftUI
 
 /// A view that offers the monthly subscription using the system subscription store.
 ///
-/// The paywall appears after setup and on unlock while the vault is read-only.
-/// Dismissing it leaves the vault read-only. Purchases are tagged with the
+/// ``ProAccessGate`` shows the paywall when the user tries to make a change
+/// without an active subscription, and the read-only banner and Settings open
+/// it too. Dismissing it leaves the vault read-only. Purchases are tagged with the
 /// user's identifier as their app account token and sent to the server for
 /// verification. The view dismisses itself once the server confirms the subscription.
 struct PaywallView: View {

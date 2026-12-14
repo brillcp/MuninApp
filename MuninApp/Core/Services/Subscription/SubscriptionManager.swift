@@ -24,7 +24,8 @@ final class SubscriptionManager {
     private(set) var status: SubscriptionStatus?
     /// A description of the last error from linking or restoring a purchase.
     private(set) var errorMessage: String?
-    /// A Boolean value that indicates whether the paywall is presented.
+    /// A Boolean value that indicates whether the paywall is presented, for
+    /// example from the read-only banner.
     var isPaywallPresented = false
 
     /// Creates a subscription manager with no status loaded.
@@ -67,12 +68,12 @@ extension SubscriptionManager {
     /// Call this after the vault unlocks. If the server reports no active
     /// subscription, current App Store entitlements are linked first, which
     /// covers renewals the server missed and purchases made on other devices.
-    /// The paywall is presented if the vault remains read-only.
+    /// The paywall isn't presented here: ``ProAccessGate`` presents it when
+    /// the user tries to make a change.
     func start() async {
         listenForTransactions()
         await refreshStatus()
         if isReadOnly { await linkCurrentEntitlements() }
-        if isReadOnly { isPaywallPresented = true }
     }
 
     /// Stops listening for transactions and clears the status, for example on lock or sign-out.

@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Auf einem anderen Gerät wurde gerade ein Master-Passwort eingerichtet. Entsperre mit diesem.";
 "masterPassword.field" = "Master-Passwort";
 "masterPassword.mismatch" = "Die Passwörter stimmen nicht überein.";
+"masterPassword.needsDigits" = "Verwende mindestens %lld Ziffern.";
+"masterPassword.needsSymbol" = "Verwende mindestens ein Sonderzeichen.";
 "masterPassword.reset.title" = "Neues Master-Passwort wählen";
+"masterPassword.rule.digits" = "Mindestens %lld Ziffern";
+"masterPassword.rule.length" = "Mindestens %lld Zeichen";
+"masterPassword.rule.match" = "Passwörter stimmen überein";
+"masterPassword.rule.symbol" = "Mindestens ein Sonderzeichen";
 "masterPassword.tooShort" = "Verwende mindestens %lld Zeichen.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Sicherheitscode";
 "cardEditor.newTitle" = "Neue Karte";
 "cardEditor.editTitle" = "Karte bearbeiten";
+
+/** Onboarding **/
+"welcome.title" = "Willkommen bei Munin";
+"welcome.passwords.title" = "Passwörter";
+"welcome.passwords.subtitle" = "Speichere deine Logins und fülle sie mit Automatisch ausfüllen in Safari und Apps aus.";
+"welcome.codes.title" = "Zwei-Faktor-Codes";
+"welcome.codes.subtitle" = "Füge Codes hinzu, indem du einen QR-Code scannst oder aus Google Authenticator importierst.";
+"welcome.cards.title" = "Karten";
+"welcome.cards.subtitle" = "Habe deine Zahlungskarten griffbereit, fertig zum Kopieren.";
+"welcome.encrypted.title" = "Ende-zu-Ende-verschlüsselt";
+"welcome.encrypted.subtitle" = "Alles wird auf deinem Gerät verschlüsselt. Nur du kannst es lesen.";
+"welcome.getStarted" = "Los geht’s";
+"welcome.haveVault" = "Ich habe bereits einen Tresor";
+"gate.signIn.title" = "Tresor sichern";
+"gate.signIn.message" = "Melde dich mit Apple an, um deinen Tresor zu sichern und auf all deinen Geräten zu nutzen.";
+"onboarding.vaultExists" = "Dieser Apple Account hat bereits einen Tresor. Entsperre ihn mit seinem Master-Passwort.";
+"onboarding.saveFailed" = "Dein Tresor konnte auf diesem Gerät nicht gesichert werden. Versuche es erneut.";

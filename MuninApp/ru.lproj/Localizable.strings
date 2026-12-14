@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Мастер-пароль только что задан на другом устройстве. Разблокируйте с его помощью.";
 "masterPassword.field" = "Мастер-пароль";
 "masterPassword.mismatch" = "Пароли не совпадают.";
+"masterPassword.needsDigits" = "Используйте не менее %lld цифр.";
+"masterPassword.needsSymbol" = "Используйте хотя бы один специальный символ.";
 "masterPassword.reset.title" = "Задайте новый мастер-пароль";
+"masterPassword.rule.digits" = "Не менее %lld цифр";
+"masterPassword.rule.length" = "Не менее %lld символов";
+"masterPassword.rule.match" = "Пароли совпадают";
+"masterPassword.rule.symbol" = "Хотя бы один специальный символ";
 "masterPassword.tooShort" = "Минимальная длина: %lld символов.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Код безопасности";
 "cardEditor.newTitle" = "Новая карта";
 "cardEditor.editTitle" = "Изменить карту";
+
+/** Onboarding **/
+"welcome.title" = "Добро пожаловать в Munin";
+"welcome.passwords.title" = "Пароли";
+"welcome.passwords.subtitle" = "Сохраняйте данные для входа и подставляйте их в Safari и приложениях с помощью автозаполнения.";
+"welcome.codes.title" = "Коды двухфакторной аутентификации";
+"welcome.codes.subtitle" = "Добавляйте коды, сканируя QR-код или импортируя их из Google Authenticator.";
+"welcome.cards.title" = "Карты";
+"welcome.cards.subtitle" = "Держите платежные карты под рукой, готовыми к копированию.";
+"welcome.encrypted.title" = "Сквозное шифрование";
+"welcome.encrypted.subtitle" = "Все шифруется на вашем устройстве. Прочитать данные можете только вы.";
+"welcome.getStarted" = "Начать";
+"welcome.haveVault" = "У меня уже есть хранилище";
+"gate.signIn.title" = "Сохраните хранилище";
+"gate.signIn.message" = "Войдите с Apple, чтобы сохранить хранилище и пользоваться им на всех своих устройствах.";
+"onboarding.vaultExists" = "У этого Аккаунта Apple уже есть хранилище. Разблокируйте его мастер-паролем.";
+"onboarding.saveFailed" = "Не удалось сохранить хранилище на этом устройстве. Повторите попытку.";

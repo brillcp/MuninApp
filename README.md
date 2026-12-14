@@ -48,6 +48,7 @@ design and how to report a vulnerability.
 MuninApp/              The app target
 ├── App/               Menu bar commands (Find, Lock, sections)
 ├── Core/
+│   ├── Debug/         The test user and in-memory server for Debug builds (`-testUser`)
 │   ├── DesignSystem/  Design tokens, shared components, layout and platform helpers, and AppKit color overrides
 │   ├── Domain/        Password items, the password generator, and vault errors
 │   ├── Security/      The vault session's lock states, settings, and auto-lock
@@ -61,8 +62,9 @@ MuninApp/              The app target
     ├── Lock/          Sign-in and lock screen
     ├── Main/          The main window: sidebar and tabs
     ├── MenuBar/       The Mac menu bar extra
+    ├── Onboarding/    The welcome screen and vault setup before sign-in
     ├── Settings/      Settings and changing the master password
-    ├── Subscription/  Paywall and subscription banners
+    ├── Subscription/  Paywall, the gate for actions that need a subscription, and banners
     ├── TwoFactor/     The list of 2FA codes
     ├── Vault/         The password list, detail, editor, and generator
     └── VaultKey/      Master password setup and the recovery key

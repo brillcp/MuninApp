@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Pääsalasana asetettiin juuri toisella laitteella. Avaa sillä.";
 "masterPassword.field" = "Pääsalasana";
 "masterPassword.mismatch" = "Salasanat eivät täsmää.";
+"masterPassword.needsDigits" = "Käytä vähintään %lld numeroa.";
+"masterPassword.needsSymbol" = "Käytä vähintään yhtä erikoismerkkiä.";
 "masterPassword.reset.title" = "Valitse uusi pääsalasana";
+"masterPassword.rule.digits" = "Vähintään %lld numeroa";
+"masterPassword.rule.length" = "Vähintään %lld merkkiä";
+"masterPassword.rule.match" = "Salasanat täsmäävät";
+"masterPassword.rule.symbol" = "Vähintään yksi erikoismerkki";
 "masterPassword.tooShort" = "Käytä vähintään %lld merkkiä.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Turvakoodi";
 "cardEditor.newTitle" = "Uusi kortti";
 "cardEditor.editTitle" = "Muokkaa korttia";
+
+/** Onboarding **/
+"welcome.title" = "Tervetuloa Muniniin";
+"welcome.passwords.title" = "Salasanat";
+"welcome.passwords.subtitle" = "Tallenna kirjautumistietosi ja täytä ne Safarissa ja apeissa automaattisella täytöllä.";
+"welcome.codes.title" = "Kaksivaiheiset koodit";
+"welcome.codes.subtitle" = "Lisää koodeja skannaamalla QR-koodi tai tuomalla ne Google Authenticatorista.";
+"welcome.cards.title" = "Kortit";
+"welcome.cards.subtitle" = "Pidä maksukorttisi käden ulottuvilla, valmiina kopioitaviksi.";
+"welcome.encrypted.title" = "Päästä päähän salattu";
+"welcome.encrypted.subtitle" = "Kaikki salataan laitteellasi. Vain sinä voit lukea sen.";
+"welcome.getStarted" = "Aloita";
+"welcome.haveVault" = "Minulla on jo holvi";
+"gate.signIn.title" = "Tallenna holvisi";
+"gate.signIn.message" = "Kirjaudu sisään Applella tallentaaksesi holvisi ja käyttääksesi sitä kaikilla laitteillasi.";
+"onboarding.vaultExists" = "Tällä Apple-tilillä on jo holvi. Avaa se sen pääsalasanalla.";
+"onboarding.saveFailed" = "Holvia ei voitu tallentaa tälle laitteelle. Yritä uudelleen.";

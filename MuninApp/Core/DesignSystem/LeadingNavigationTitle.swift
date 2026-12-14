@@ -19,7 +19,8 @@ extension View {
     /// - Parameters:
     ///   - titleKey: The title's localization key.
     ///   - subtitle: Text below the title, if any.
-    ///   - showsLockButton: Whether the toolbar shows a Lock button.
+    ///   - showsLockButton: Whether the toolbar shows a Lock button while the
+    ///     vault is unlocked.
     ///   - onCancel: The action of a Cancel button (an xmark), for sheets, or
     ///     `nil` for none.
     func leadingNavigationTitle(
@@ -63,6 +64,9 @@ private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
     /// instead of the custom one, because a camera sits where the bar's
     /// buttons are, as on a folded iPhone Duo.
     @State private var usesStandardTitle = false
+    /// The vault session. Lock shows only while the vault is unlocked, so not
+    /// before sign-in.
+    @Environment(VaultSession.self) private var session
 
     /// The title, which is also the navigation title for the back button.
     let title: Text
@@ -98,7 +102,7 @@ private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
             .toolbarTitleDisplayMode(usesStandardTitle ? .inlineLarge : .inline)
             .toolbar(removing: usesStandardTitle ? nil : .title)
             .toolbar {
-                if showsLockButton {
+                if showsLockButton, session.state == .unlocked {
                     ToolbarItem(placement: usesStandardTitle ? .topBarTrailing : .topBarLeading) { LockToolbarButton() }
                 }
                 if let onCancel {
@@ -135,7 +139,7 @@ private struct LeadingNavigationTitle<Icon: View>: ViewModifier {
             }
         }
         .toolbar {
-            if showsLockButton {
+            if showsLockButton, session.state == .unlocked {
                 ToolbarItem(placement: .navigation) { LockToolbarButton() }
             }
             if let onCancel {

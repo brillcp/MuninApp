@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Se acaba de configurar una contraseña maestra en otro dispositivo. Desbloquea con esa.";
 "masterPassword.field" = "Contraseña maestra";
 "masterPassword.mismatch" = "Las contraseñas no coinciden.";
+"masterPassword.needsDigits" = "Incluye al menos %lld números.";
+"masterPassword.needsSymbol" = "Incluye al menos un símbolo.";
 "masterPassword.reset.title" = "Elegir una nueva contraseña maestra";
+"masterPassword.rule.digits" = "Al menos %lld números";
+"masterPassword.rule.length" = "Al menos %lld caracteres";
+"masterPassword.rule.match" = "Las contraseñas coinciden";
+"masterPassword.rule.symbol" = "Al menos un símbolo";
 "masterPassword.tooShort" = "Usa al menos %lld caracteres.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Código de seguridad";
 "cardEditor.newTitle" = "Nueva tarjeta";
 "cardEditor.editTitle" = "Editar tarjeta";
+
+/** Onboarding **/
+"welcome.title" = "Te damos la bienvenida a Munin";
+"welcome.passwords.title" = "Contraseñas";
+"welcome.passwords.subtitle" = "Guarda tus inicios de sesión y rellénalos en Safari y en apps con Autorrelleno.";
+"welcome.codes.title" = "Códigos de dos factores";
+"welcome.codes.subtitle" = "Añade códigos escaneando un código QR o importándolos desde Google Authenticator.";
+"welcome.cards.title" = "Tarjetas";
+"welcome.cards.subtitle" = "Ten tus tarjetas de pago a mano, listas para copiar.";
+"welcome.encrypted.title" = "Cifrado de extremo a extremo";
+"welcome.encrypted.subtitle" = "Todo se cifra en tu dispositivo. Solo tú puedes leerlo.";
+"welcome.getStarted" = "Empezar";
+"welcome.haveVault" = "Ya tengo una bóveda";
+"gate.signIn.title" = "Guarda tu bóveda";
+"gate.signIn.message" = "Inicia sesión con Apple para guardar tu bóveda y usarla en todos tus dispositivos.";
+"onboarding.vaultExists" = "Esta cuenta de Apple ya tiene una bóveda. Desbloquéala con su contraseña maestra.";
+"onboarding.saveFailed" = "No se ha podido guardar la bóveda en este dispositivo. Inténtalo de nuevo.";

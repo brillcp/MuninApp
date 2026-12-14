@@ -162,6 +162,10 @@ nonisolated enum DesignKit {
         static let touchID = "touchid"
         /// A generated password's strength.
         static let passwordStrength = "checkmark.shield.fill"
+        /// A master password requirement that's met.
+        static let requirementMet = "checkmark.circle.fill"
+        /// A master password requirement that isn't met yet.
+        static let requirementUnmet = "checkmark.circle"
 
         // MARK: Account and subscription
         /// Subscribe.

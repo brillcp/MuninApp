@@ -192,7 +192,13 @@
 "masterPassword.exists" = "別のデバイスでマスターパスワードが設定されました。そのパスワードでロックを解除してください。";
 "masterPassword.field" = "マスターパスワード";
 "masterPassword.mismatch" = "パスワードが一致しません。";
+"masterPassword.needsDigits" = "数字を%lld個以上含めてください。";
+"masterPassword.needsSymbol" = "記号を1つ以上含めてください。";
 "masterPassword.reset.title" = "新しいマスターパスワードを設定";
+"masterPassword.rule.digits" = "数字%lld個以上";
+"masterPassword.rule.length" = "%lld文字以上";
+"masterPassword.rule.match" = "パスワードが一致";
+"masterPassword.rule.symbol" = "記号1つ以上";
 "masterPassword.tooShort" = "%lld 文字以上にしてください。";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "セキュリティコード";
 "cardEditor.newTitle" = "新規カード";
 "cardEditor.editTitle" = "カードを編集";
+
+/** Onboarding **/
+"welcome.title" = "Muninへようこそ";
+"welcome.passwords.title" = "パスワード";
+"welcome.passwords.subtitle" = "ログイン情報を保存して、自動入力でSafariやアプリに入力できます。";
+"welcome.codes.title" = "2ファクタコード";
+"welcome.codes.subtitle" = "QRコードをスキャンするか、Google Authenticatorから読み込んでコードを追加できます。";
+"welcome.cards.title" = "カード";
+"welcome.cards.subtitle" = "支払いカードをすぐにコピーできるよう手元に保管できます。";
+"welcome.encrypted.title" = "エンドツーエンドで暗号化";
+"welcome.encrypted.subtitle" = "すべてのデータはデバイス上で暗号化されます。読めるのはあなただけです。";
+"welcome.getStarted" = "はじめる";
+"welcome.haveVault" = "すでに保管庫を持っています";
+"gate.signIn.title" = "保管庫を保存";
+"gate.signIn.message" = "Appleでサインインすると、保管庫を保存してすべてのデバイスで使えるようになります。";
+"onboarding.vaultExists" = "このApple Accountにはすでに保管庫があります。その保管庫のマスターパスワードでロックを解除してください。";
+"onboarding.saveFailed" = "このデバイスに保管庫を保存できませんでした。もう一度お試しください。";

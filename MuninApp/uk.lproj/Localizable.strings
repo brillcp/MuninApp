@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Головний пароль щойно налаштовано на іншому пристрої. Розблокуйте ним.";
 "masterPassword.field" = "Головний пароль";
 "masterPassword.mismatch" = "Паролі не збігаються.";
+"masterPassword.needsDigits" = "Використайте щонайменше %lld цифри.";
+"masterPassword.needsSymbol" = "Використайте щонайменше один спеціальний символ.";
 "masterPassword.reset.title" = "Виберіть новий головний пароль";
+"masterPassword.rule.digits" = "Щонайменше %lld цифри";
+"masterPassword.rule.length" = "Щонайменше %lld символів";
+"masterPassword.rule.match" = "Паролі збігаються";
+"masterPassword.rule.symbol" = "Щонайменше один спеціальний символ";
 "masterPassword.tooShort" = "Мінімальна довжина: %lld символів.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Код безпеки";
 "cardEditor.newTitle" = "Нова картка";
 "cardEditor.editTitle" = "Редагувати картку";
+
+/** Onboarding **/
+"welcome.title" = "Вітаємо в Munin";
+"welcome.passwords.title" = "Паролі";
+"welcome.passwords.subtitle" = "Зберігайте дані для входу та заповнюйте їх у Safari й програмах за допомогою автозаповнення.";
+"welcome.codes.title" = "Коди двофакторної автентифікації";
+"welcome.codes.subtitle" = "Додавайте коди, скануючи QR-код або імпортуючи їх із Google Authenticator.";
+"welcome.cards.title" = "Картки";
+"welcome.cards.subtitle" = "Тримайте платіжні картки під рукою, готовими до копіювання.";
+"welcome.encrypted.title" = "Наскрізне шифрування";
+"welcome.encrypted.subtitle" = "Усе шифрується на вашому пристрої. Прочитати дані можете лише ви.";
+"welcome.getStarted" = "Почати";
+"welcome.haveVault" = "У мене вже є сховище";
+"gate.signIn.title" = "Збережіть сховище";
+"gate.signIn.message" = "Увійдіть з Apple, щоб зберегти сховище й користуватися ним на всіх своїх пристроях.";
+"onboarding.vaultExists" = "Цей обліковий запис Apple уже має сховище. Розблокуйте його головним паролем.";
+"onboarding.saveFailed" = "Не вдалося зберегти сховище на цьому пристрої. Спробуйте ще раз.";

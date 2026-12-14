@@ -189,9 +189,12 @@ extension VaultViewModel {
     /// off the main actor.
     ///
     /// Uses prefetched passwords when available. Items that fail to decrypt
-    /// are counted in ``errorMessage``.
+    /// are counted in ``errorMessage``. Before sign-in, the vault is empty.
     func refresh() async {
-        guard user.isSignedIn else { return }
+        guard user.isSignedIn else {
+            hasLoaded = true
+            return
+        }
         do {
             let vault = try unlockedVault()
             let encrypted: [EncryptedPassword]

@@ -64,15 +64,16 @@ struct ChangeMasterPasswordView: View {
 private extension ChangeMasterPasswordView {
     /// A Boolean value that indicates whether Save is enabled.
     ///
-    /// Requires the current password and a matching new password of sufficient length.
+    /// Requires the current password and a matching new password that meets
+    /// ``MasterPasswordPolicy``.
     var isValid: Bool {
-        !current.isEmpty && password.count >= VaultSession.minimumPasswordLength && password == confirmation
+        !current.isEmpty && MasterPasswordPolicy.accepts(password) && password == confirmation
     }
 
     /// The validation message shown below the new password fields, if any.
     var problem: LocalizedStringKey? {
-        if !password.isEmpty, password.count < VaultSession.minimumPasswordLength {
-            return LocalizedKey("masterPassword.tooShort", VaultSession.minimumPasswordLength)
+        if !password.isEmpty, let problem = MasterPasswordPolicy.problem(with: password) {
+            return problem
         }
         if !confirmation.isEmpty, password != confirmation {
             return "masterPassword.mismatch"

@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Uma senha mestra acabou de ser definida em outro dispositivo. Desbloqueie com ela.";
 "masterPassword.field" = "Senha mestra";
 "masterPassword.mismatch" = "As senhas não coincidem.";
+"masterPassword.needsDigits" = "Inclua pelo menos %lld números.";
+"masterPassword.needsSymbol" = "Inclua pelo menos um símbolo.";
 "masterPassword.reset.title" = "Escolha uma nova senha mestra";
+"masterPassword.rule.digits" = "Pelo menos %lld números";
+"masterPassword.rule.length" = "Pelo menos %lld caracteres";
+"masterPassword.rule.match" = "As senhas coincidem";
+"masterPassword.rule.symbol" = "Pelo menos um símbolo";
 "masterPassword.tooShort" = "Use pelo menos %lld caracteres.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Código de segurança";
 "cardEditor.newTitle" = "Novo cartão";
 "cardEditor.editTitle" = "Editar cartão";
+
+/** Onboarding **/
+"welcome.title" = "Boas-vindas ao Munin";
+"welcome.passwords.title" = "Senhas";
+"welcome.passwords.subtitle" = "Salve seus logins e preencha-os no Safari e em apps com o Preenchimento Automático.";
+"welcome.codes.title" = "Códigos de dois fatores";
+"welcome.codes.subtitle" = "Adicione códigos escaneando um código QR ou importando do Google Authenticator.";
+"welcome.cards.title" = "Cartões";
+"welcome.cards.subtitle" = "Tenha seus cartões de pagamento à mão, prontos para copiar.";
+"welcome.encrypted.title" = "Criptografia de ponta a ponta";
+"welcome.encrypted.subtitle" = "Tudo é criptografado no seu dispositivo. Só você pode ler.";
+"welcome.getStarted" = "Começar";
+"welcome.haveVault" = "Já tenho um cofre";
+"gate.signIn.title" = "Salve seu cofre";
+"gate.signIn.message" = "Inicie sessão com a Apple para salvar seu cofre e usá-lo em todos os seus dispositivos.";
+"onboarding.vaultExists" = "Esta Conta Apple já tem um cofre. Desbloqueie-o com a senha mestra dele.";
+"onboarding.saveFailed" = "Não foi possível salvar o cofre neste dispositivo. Tente novamente.";

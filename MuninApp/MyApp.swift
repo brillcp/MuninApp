@@ -19,6 +19,8 @@ import SwiftUI
     @State private var cardsModel: CardsViewModel
     /// The App Store subscription, shared by the main window and Settings.
     @State private var subscriptions: SubscriptionManager
+    /// The gate for actions that need an account and a subscription.
+    @State private var gate: ProAccessGate
     /// The model behind Settings.
     @State private var settingsModel: SettingsViewModel
     /// The AutoFill extension's status, shared by the main window and Settings.
@@ -29,11 +31,10 @@ import SwiftUI
     /// Creates the shared models and, on macOS, applies the AppKit color
     /// overrides for table selection and accent.
     ///
-    /// In Debug builds, the `-previewData` launch argument signs in as the
-    /// preview user with ``PreviewData``'s sample vault, held in memory
-    /// instead of on the server. Unlock it with ``PreviewData/masterPassword``.
+    /// In Debug builds, the `-testUser` launch argument starts the app as a
+    /// first launch with ``TestUser`` and an in-memory server; see ``TestUser``.
     init() {
-        let api = MuninService(tokenProvider: .shared)
+        let api = Self.makeAPI()
         let auth = AuthManager(tokenProvider: .shared, api: api)
         let session = VaultSession(api: api, user: auth)
         let subscriptions = SubscriptionManager(api: api, user: auth)
@@ -43,6 +44,7 @@ import SwiftUI
         _twoFactorModel = State(initialValue: TwoFactorViewModel(session: session, api: api, user: auth))
         _cardsModel = State(initialValue: CardsViewModel(session: session, api: api, user: auth))
         _subscriptions = State(initialValue: subscriptions)
+        _gate = State(initialValue: ProAccessGate(user: auth, session: session, subscriptions: subscriptions))
         _settingsModel = State(initialValue: SettingsViewModel(api: api, auth: auth, session: session, subscriptions: subscriptions))
         #if os(macOS)
         TableSelectionStyle.apply(color: NSColor(resource: .wood))
@@ -110,10 +112,25 @@ import SwiftUI
             .environment(twoFactorModel)
             .environment(cardsModel)
             .environment(subscriptions)
+            .environment(gate)
             .environment(settingsModel)
             .environment(autoFill)
             .environment(updateChecker)
             .tint(.accent)
             .scrollEdgeEffectStyle(.soft, for: .top)
+    }
+}
+
+private extension MyApp {
+    /// Returns the live Munin API, or in Debug builds with `-testUser`, the
+    /// in-memory one, after clearing what earlier runs left on the device.
+    static func makeAPI() -> any MuninAPI {
+        #if DEBUG
+        if TestUser.isEnabled {
+            TestUser.resetDevice()
+            return TestMuninAPI()
+        }
+        #endif
+        return MuninService(tokenProvider: .shared)
     }
 }

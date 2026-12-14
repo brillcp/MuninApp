@@ -5,8 +5,9 @@ import SwiftUI
 /// Each row has a context menu to copy the code or delete the account. Rows
 /// animate when accounts are added, deleted, or filtered by the search.
 struct TwoFactorList: View {
-    /// The subscription state. Delete is disabled while the vault is read-only.
-    @Environment(SubscriptionManager.self) private var subscriptions
+    /// The gate that Delete goes through, which asks to subscribe first
+    /// when needed.
+    @Environment(ProAccessGate.self) private var gate
     /// The width the macOS sidebar covers, which the rows start after.
     @Environment(\.sidebarWidth) private var sidebarWidth
 
@@ -25,9 +26,10 @@ struct TwoFactorList: View {
                     .contextMenu {
                         Button("codes.copyCode", systemImage: DesignKit.Icon.copy) { TwoFactorRow.copyCode(of: item.account) }
                             .tint(.primary)
-                        Button("global.delete", systemImage: DesignKit.Icon.delete, role: .destructive) { pendingDeletion = item }
-                            .disabled(subscriptions.isReadOnly)
-                            .tint(.red)
+                        Button("global.delete", systemImage: DesignKit.Icon.delete, role: .destructive) {
+                            gate.perform { pendingDeletion = item }
+                        }
+                        .tint(.red)
                     }
             }
             if viewModel.undecryptableCount > 0 {

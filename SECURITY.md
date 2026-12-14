@@ -49,6 +49,15 @@ proofs.
   wrapping key and proof from the master password and from the recovery key,
   wraps the vault key with each wrapping key, and uploads both wrapped copies,
   the KDF parameters, and both proofs.
+- **Setting up a vault before sign-in.** A new user can choose the master
+  password during onboarding, before Sign in with Apple. The app creates the
+  random vault key and derives the password's wrapping key and proof right
+  away, with a fresh salt, and keeps them on the device (see *Storage on the
+  device*). The master password itself isn't stored. Wrapping needs the user
+  ID, so it waits: after sign-in, the app wraps the vault key with the stored
+  wrapping key and with the recovery key, uploads it as above, and deletes
+  the stored copy. If the account already has a vault, the stored copy is
+  deleted without uploading, and the user unlocks the account's vault.
 - **Saving an item.** The app encrypts the item with the vault key on the
   device (each password or card field separately, or a 2FA account as one
   item), then uploads the ciphertext.
@@ -154,6 +163,10 @@ extension share one access group.
   `biometryCurrentSet`. It never syncs, and it becomes unreadable if the
   enrolled faces or fingerprints change. Turning biometric unlock off, or
   signing out, deletes it.
+- **Vault set up before sign-in.** Until the user signs in, the vault key, the
+  KDF parameters, and the master password's wrapping key and proof are
+  stored with `WhenUnlockedThisDeviceOnly`. They never sync and are deleted as
+  soon as the vault key is saved to the server.
 
 Decrypted vault data isn't written to disk. Exports are built in memory and
 written only to the location the user picks in the save panel.

@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Un mot de passe principal vient d’être défini sur un autre appareil. Déverrouillez avec celui-ci.";
 "masterPassword.field" = "Mot de passe principal";
 "masterPassword.mismatch" = "Les mots de passe ne correspondent pas.";
+"masterPassword.needsDigits" = "Utilisez au moins %lld chiffres.";
+"masterPassword.needsSymbol" = "Utilisez au moins un caractère spécial.";
 "masterPassword.reset.title" = "Choisir un nouveau mot de passe principal";
+"masterPassword.rule.digits" = "Au moins %lld chiffres";
+"masterPassword.rule.length" = "Au moins %lld caractères";
+"masterPassword.rule.match" = "Les mots de passe correspondent";
+"masterPassword.rule.symbol" = "Au moins un caractère spécial";
 "masterPassword.tooShort" = "Utilisez au moins %lld caractères.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Code de sécurité";
 "cardEditor.newTitle" = "Nouvelle carte";
 "cardEditor.editTitle" = "Modifier la carte";
+
+/** Onboarding **/
+"welcome.title" = "Bienvenue dans Munin";
+"welcome.passwords.title" = "Mots de passe";
+"welcome.passwords.subtitle" = "Enregistrez vos identifiants et remplissez-les dans Safari et les apps avec le remplissage automatique.";
+"welcome.codes.title" = "Codes à deux facteurs";
+"welcome.codes.subtitle" = "Ajoutez des codes en scannant un code QR ou en les important depuis Google Authenticator.";
+"welcome.cards.title" = "Cartes";
+"welcome.cards.subtitle" = "Gardez vos cartes de paiement à portée de main, prêtes à être copiées.";
+"welcome.encrypted.title" = "Chiffré de bout en bout";
+"welcome.encrypted.subtitle" = "Tout est chiffré sur votre appareil. Vous seul pouvez le lire.";
+"welcome.getStarted" = "Commencer";
+"welcome.haveVault" = "J’ai déjà un coffre";
+"gate.signIn.title" = "Enregistrez votre coffre";
+"gate.signIn.message" = "Connectez-vous avec Apple pour enregistrer votre coffre et l’utiliser sur tous vos appareils.";
+"onboarding.vaultExists" = "Ce compte Apple a déjà un coffre. Déverrouillez-le avec son mot de passe principal.";
+"onboarding.saveFailed" = "Votre coffre n’a pas pu être enregistré sur cet appareil. Réessayez.";

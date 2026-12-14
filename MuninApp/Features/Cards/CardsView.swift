@@ -6,8 +6,9 @@ struct CardsView: View {
     /// The app's layout. In the compact layout, the detail opens in a sheet
     /// instead of a column.
     @Environment(\.appLayout) private var appLayout
-    /// The subscription status; without a subscription, the vault is read-only.
-    @Environment(SubscriptionManager.self) private var subscriptions
+    /// The gate that New Card goes through, which asks to sign in or
+    /// subscribe first when needed.
+    @Environment(ProAccessGate.self) private var gate
     /// A Boolean value that indicates whether the New Card sheet is presented.
     @State private var isCreating = false
     /// The card being edited, with every field decrypted for the editor.
@@ -139,14 +140,13 @@ private extension CardsView {
     var createButton: some View {
         Button("cards.createItem", systemImage: DesignKit.Icon.createCard, action: startCreating)
             .buttonStyle(.glassProminent)
-            .disabled(subscriptions.isReadOnly)
             .keyboardShortcut("n")
     }
 
-    /// Opens the New Card sheet.
+    /// Opens the New Card sheet, after the gate.
     func startCreating() {
         hapticTaps += 1
-        isCreating = true
+        gate.perform { isCreating = true }
     }
 
     /// Decrypts every field of the card and opens the editor with them.

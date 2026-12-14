@@ -11,9 +11,9 @@ import SwiftUI
 /// to full height, with a Close button, and closes itself once the card is
 /// deleted.
 struct CardDetail: View {
-    /// The subscription state. While the vault is read-only, Edit shows the
-    /// paywall and Delete is disabled.
-    @Environment(SubscriptionManager.self) private var subscriptions
+    /// The gate that Edit and Delete go through, which asks to subscribe
+    /// first when needed.
+    @Environment(ProAccessGate.self) private var gate
     /// The action that closes the view when the card is deleted.
     @Environment(\.dismiss) private var dismiss
     /// The card being edited, with every field decrypted.
@@ -132,21 +132,18 @@ private extension CardDetail {
     }
     #endif
 
-    /// Asks for confirmation before deleting the card.
+    /// Asks for confirmation before deleting the card, after the gate.
     func confirmDeletion() {
-        pendingDeletion = item
+        gate.perform { pendingDeletion = item }
     }
 
-    /// Decrypts every field and opens the editor, or shows the paywall while
-    /// the vault is read-only.
+    /// Decrypts every field and opens the editor, after the gate.
     func startEditing() {
         hapticTaps += 1
-        guard !subscriptions.isReadOnly else {
-            subscriptions.isPaywallPresented = true
-            return
+        gate.perform {
+            guard let item else { return }
+            editing = viewModel.editDraft(for: item)
         }
-        guard let item else { return }
-        editing = viewModel.editDraft(for: item)
     }
 
     /// Closes the sheet once the card is gone, when the view is in a sheet.

@@ -10,14 +10,15 @@ import Observation
 /// the master password, which unwraps the key stored on the server. A
 /// forgotten master password is reset with the recovery key.
 ///
+/// A new user can create the vault before signing in: the master password is
+/// chosen during onboarding, and the vault is kept on the device as a
+/// ``PendingVault`` until Sign in with Apple, when it's saved to the server.
+///
 /// The session is the lock state machine. Key wrapping lives in
 /// ``VaultKeyCrypto``, preferences in ``VaultSettings``, and server calls go
 /// through ``MuninAPI``.
 @Observable
 final class VaultSession {
-    /// The shortest master password accepted.
-    static let minimumPasswordLength = 8
-
     /// The API that loads and saves the wrapped vault key.
     private let api: any MuninAPI
     /// The signed-in user, whose identifier scopes the stored keys.
@@ -54,8 +55,15 @@ final class VaultSession {
     /// The user's vault preferences.
     let settings: VaultSettings
 
+    /// A Boolean value that indicates whether a vault created before sign-in
+    /// is waiting on this device to be saved to the server.
+    private(set) var hasPendingVault = PendingVaultStore.load() != nil
+
     /// The recovery key for a newly created vault, set once so it can be shown to the user.
     var newRecoveryKey: NewRecoveryKey?
+    /// The recovery key for a vault created before sign-in, set once so
+    /// onboarding can show it.
+    var pendingRecoveryKey: NewRecoveryKey?
 
     /// Creates a session in the checking state.
     ///
@@ -171,6 +179,11 @@ extension VaultSession {
     /// appears immediately and the server is queried in the background. If the
     /// server rejects the session, the user is signed out; if it has no vault
     /// key, the session moves to the setup state it needs.
+    ///
+    /// A vault created before sign-in is saved to the server and unlocked, so
+    /// the user doesn't enter the master password again. If the account
+    /// already has a vault, the one on this device is discarded and the user
+    /// unlocks the account's vault instead.
     func prepare() async {
         let previousUserID = userID
         clear()
@@ -187,12 +200,20 @@ extension VaultSession {
             recordFetch = fetch
             if let record = try await fetch.value {
                 self.record = record
+                if hasPendingVault {
+                    discardPendingVault()
+                    errorMessage = Localized("onboarding.vaultExists")
+                }
                 if state == .checking { state = .locked }
                 return
             }
             // Without a server key, a vault unlocked from the local copy is stale.
             vault = nil
             if try await api.entries().isEmpty, try await api.passwords().isEmpty {
+                if let pending = PendingVaultStore.load() {
+                    try await savePendingVault(pending, userID: userID)
+                    return
+                }
                 pendingKey = SymmetricKey(size: .bits256)
                 isNewVault = true
                 state = .needsMasterPassword
@@ -220,8 +241,15 @@ extension VaultSession {
     /// the recovery key. If another device has already set up a master
     /// password, the session moves to the locked state instead.
     ///
+    /// Before sign-in, creates a vault on this device instead; see
+    /// ``createPendingVault(password:)``.
+    ///
     /// - Parameter password: The new master password.
     func setMasterPassword(_ password: String) async {
+        guard user.isSignedIn else {
+            await createPendingVault(password: password)
+            return
+        }
         guard let userID, let key = pendingKey, !isWorking else { return }
         isWorking = true
         defer { isWorking = false }
@@ -285,6 +313,31 @@ extension VaultSession {
         } catch {
             errorMessage = error.muninDescription
             return false
+        }
+    }
+
+    /// Creates a vault on this device before sign-in, and sets
+    /// ``pendingRecoveryKey`` so onboarding can show the recovery key.
+    ///
+    /// The vault key and the keys derived from the master password are kept
+    /// in the Keychain until the user signs in; see ``prepare()``.
+    ///
+    /// - Parameter password: The new master password.
+    func createPendingVault(password: String) async {
+        guard !user.isSignedIn, !isWorking else { return }
+        isWorking = true
+        defer { isWorking = false }
+        errorMessage = nil
+        do {
+            let pending = try await VaultKeyCrypto.makePendingVault(password: password)
+            guard PendingVaultStore.save(pending) else {
+                errorMessage = Localized("onboarding.saveFailed")
+                return
+            }
+            hasPendingVault = true
+            pendingRecoveryKey = NewRecoveryKey(key: VaultKeyStore.recoveryString(for: pending.key))
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 
@@ -389,6 +442,36 @@ private extension VaultSession {
         self.vault = vault
         errorMessage = nil
         state = .unlocked
+    }
+
+    /// Saves a vault created before sign-in to the server, then unlocks it.
+    ///
+    /// If another device saved a vault key first, the one on this device is
+    /// discarded and the session moves to the locked state.
+    func savePendingVault(_ pending: PendingVault, userID: String) async throws {
+        let body = try VaultKeyCrypto.makeVaultKeyBody(
+            key: pending.key,
+            passwordKeys: pending.passwordKeys,
+            parameters: pending.parameters,
+            userID: userID,
+            currentProof: nil
+        )
+        guard try await api.createVaultKey(body) else {
+            discardPendingVault()
+            errorMessage = Localized("masterPassword.exists")
+            record = try await api.vaultKey()
+            state = .locked
+            return
+        }
+        record = VaultKeyCrypto.record(for: body)
+        discardPendingVault()
+        finishUnlock(UnlockedVault(userID: userID, key: pending.key, proof: pending.passwordKeys.proof))
+    }
+
+    /// Deletes the vault created before sign-in from this device.
+    func discardPendingVault() {
+        PendingVaultStore.delete()
+        hasPendingVault = false
     }
 
     /// Resets the session to the checking state.

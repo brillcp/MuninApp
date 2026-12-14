@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Et hovedpassord ble nettopp satt på en annen enhet. Lås opp med det.";
 "masterPassword.field" = "Hovedpassord";
 "masterPassword.mismatch" = "Passordene er ikke like.";
+"masterPassword.needsDigits" = "Ta med minst %lld tall.";
+"masterPassword.needsSymbol" = "Ta med minst ett spesialtegn.";
 "masterPassword.reset.title" = "Velg et nytt hovedpassord";
+"masterPassword.rule.digits" = "Minst %lld tall";
+"masterPassword.rule.length" = "Minst %lld tegn";
+"masterPassword.rule.match" = "Passordene samsvarer";
+"masterPassword.rule.symbol" = "Minst ett spesialtegn";
 "masterPassword.tooShort" = "Bruk minst %lld tegn.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Sikkerhetskode";
 "cardEditor.newTitle" = "Nytt kort";
 "cardEditor.editTitle" = "Rediger kort";
+
+/** Onboarding **/
+"welcome.title" = "Velkommen til Munin";
+"welcome.passwords.title" = "Passord";
+"welcome.passwords.subtitle" = "Lagre påloggingene dine og fyll dem ut i Safari og apper med Autoutfylling.";
+"welcome.codes.title" = "Tofaktorkoder";
+"welcome.codes.subtitle" = "Legg til koder ved å skanne en QR-kode eller importere fra Google Authenticator.";
+"welcome.cards.title" = "Kort";
+"welcome.cards.subtitle" = "Ha betalingskortene dine for hånden, klare til å kopieres.";
+"welcome.encrypted.title" = "Ende-til-ende-kryptert";
+"welcome.encrypted.subtitle" = "Alt krypteres på enheten din. Bare du kan lese det.";
+"welcome.getStarted" = "Kom i gang";
+"welcome.haveVault" = "Jeg har allerede et hvelv";
+"gate.signIn.title" = "Lagre hvelvet ditt";
+"gate.signIn.message" = "Logg på med Apple for å lagre hvelvet ditt og bruke det på alle enhetene dine.";
+"onboarding.vaultExists" = "Denne Apple-kontoen har allerede et hvelv. Lås det opp med hovedpassordet.";
+"onboarding.saveFailed" = "Hvelvet kunne ikke lagres på denne enheten. Prøv igjen.";

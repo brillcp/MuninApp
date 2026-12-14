@@ -187,12 +187,18 @@
 
 /** Master password **/
 "masterPassword.confirm" = "Confirm master password";
-"masterPassword.create.message" = "It unlocks Munin on all your devices. Munin never sees it and can't reset it; if you forget it, your recovery key is the only way back.";
+"masterPassword.create.message" = "It unlocks Munin on all your devices. Munin never sees it and can't reset it; if you loose it, your recovery key is the only way back.";
 "masterPassword.create.title" = "Create a master password";
 "masterPassword.exists" = "A master password was just set up on another device. Unlock with that one.";
 "masterPassword.field" = "Master password";
 "masterPassword.mismatch" = "The passwords don't match.";
+"masterPassword.needsDigits" = "Include at least %lld numbers.";
+"masterPassword.needsSymbol" = "Include at least one symbol.";
 "masterPassword.reset.title" = "Choose a new master password";
+"masterPassword.rule.digits" = "At least %lld numbers";
+"masterPassword.rule.length" = "At least %lld characters";
+"masterPassword.rule.match" = "Passwords match";
+"masterPassword.rule.symbol" = "At least one symbol";
 "masterPassword.tooShort" = "Use at least %lld characters.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Security Code";
 "cardEditor.newTitle" = "New Card";
 "cardEditor.editTitle" = "Edit Card";
+
+/** Onboarding **/
+"welcome.title" = "Welcome to Munin";
+"welcome.passwords.title" = "Passwords";
+"welcome.passwords.subtitle" = "Save your logins and fill them in Safari and apps with AutoFill.";
+"welcome.codes.title" = "Two-Factor Codes";
+"welcome.codes.subtitle" = "Add codes by scanning a QR code or importing from another Authenticator.";
+"welcome.cards.title" = "Cards";
+"welcome.cards.subtitle" = "Keep your payment cards at hand, ready to copy.";
+"welcome.encrypted.title" = "End-to-End Encrypted";
+"welcome.encrypted.subtitle" = "Everything is encrypted on your device. Only you can read it.";
+"welcome.getStarted" = "Get Started";
+"welcome.haveVault" = "I Already Have a Vault";
+"gate.signIn.title" = "Save Your Vault";
+"gate.signIn.message" = "Sign in with Apple to save your vault and use it on all your devices.";
+"onboarding.vaultExists" = "This Apple Account already has a vault. Unlock it with its master password.";
+"onboarding.saveFailed" = "Your vault couldn't be saved on this device. Try again.";

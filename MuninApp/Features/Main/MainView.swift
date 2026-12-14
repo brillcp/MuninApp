@@ -8,13 +8,16 @@ import SwiftUI
 /// fixed ``MainSidebar``, and Settings is a separate window opened from the
 /// user's initials at its bottom.
 struct MainView: View {
-    /// The vault session, used to hold the AutoFill guide while a new recovery
-    /// key is shown.
+    /// The vault session, used to load the subscription once the vault unlocks
+    /// and to hold the AutoFill guide while a new recovery key is shown.
     @Environment(VaultSession.self) private var session
     /// The vault model shared by the vault and the macOS menu bar.
     @Environment(VaultViewModel.self) private var vaultModel
-    /// The subscription state, used to show the paywall while the vault is read-only.
+    /// The subscription state, loaded once the vault unlocks.
     @Environment(SubscriptionManager.self) private var subscriptions
+    /// The gate for actions that need an account and a subscription, which
+    /// presents its sheet here.
+    @Environment(ProAccessGate.self) private var gate
     /// The AutoFill setup state, used to present the setup guide.
     @Environment(AutoFillSetup.self) private var autoFill
     /// The 2FA model, which receives accounts from `otpauth` links.
@@ -37,11 +40,16 @@ struct MainView: View {
         @Bindable var vaultModel = vaultModel
         @Bindable var cardsModel = cardsModel
         @Bindable var autoFill = autoFill
+        @Bindable var gate = gate
         sections
-            .task { await subscriptions.start() }
+            .task(id: session.state == .unlocked, startSubscriptions)
             .sheet(isPresented: $subscriptions.isPaywallPresented) {
                 PaywallView()
             }
+            .sheet(isPresented: $gate.isPresented, onDismiss: gate.sheetDismissed) {
+                ProGateView()
+            }
+            .onChange(of: gate.hasAccess, gate.accessChanged)
             .sheet(isPresented: $autoFill.isGuidePresented) {
                 AutoFillSetupView()
             }
@@ -150,13 +158,22 @@ private extension MainView {
     }
     #endif
 
+    /// Starts loading the subscription once the vault is unlocked, including
+    /// after a vault created before sign-in is saved.
+    func startSubscriptions() async {
+        guard session.state == .unlocked else { return }
+        await subscriptions.start()
+    }
+
     /// A Boolean value that indicates whether the AutoFill guide can open by
     /// itself: AutoFill's status is known, the subscription has loaded, and
-    /// no other sheet is showing, such as the paywall or a new recovery key.
+    /// no other sheet is showing or about to, such as the paywall, a new
+    /// recovery key, or a sheet that an action opens after the gate.
     var canPresentAutoFillGuide: Bool {
         autoFill.isEnabled != nil
             && subscriptions.status != nil
             && !subscriptions.isPaywallPresented
+            && !gate.hasOpened
             && session.newRecoveryKey == nil
             && linkedAccounts == nil
     }
@@ -168,15 +185,16 @@ private extension MainView {
     }
 
     /// Handles a pending 2FA setup link by switching to the 2FA tab and asking
-    /// to add its accounts, or explaining why when the vault is read-only.
+    /// to add its accounts, after the gate when the user can't make changes yet.
     func openPendingCodeLink() {
         guard let url = pendingCodeLink else { return }
         pendingCodeLink = nil
         selection = .twoFactor
-        guard !subscriptions.isReadOnly else {
-            linkError = Localized("errors.munin.subscriptionRequired")
-            return
-        }
+        gate.perform { confirmLinkedAccounts(in: url) }
+    }
+
+    /// Asks to add the accounts in a 2FA setup link, or explains why it can't be read.
+    func confirmLinkedAccounts(in url: URL) {
         do {
             linkedAccounts = LinkedAccounts(accounts: try OTPAuthParser.parse(url.absoluteString))
         } catch {

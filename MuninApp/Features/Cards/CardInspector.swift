@@ -10,8 +10,6 @@ import SwiftUI
 /// ``CardInspectorHeader`` heads the form; on iOS, the card's name is in the
 /// navigation title.
 struct CardInspector: View {
-    /// The subscription state; Delete is disabled while the vault is read-only.
-    @Environment(SubscriptionManager.self) private var subscriptions
 
     /// The decrypted expiry date while the card is displayed.
     @State private var expiry: String?
@@ -103,7 +101,6 @@ struct CardInspector: View {
                 }
                 .foregroundStyle(.red)
                 .tint(.red)
-                .disabled(subscriptions.isReadOnly)
             }
         }
         .frame(maxHeight: .infinity)

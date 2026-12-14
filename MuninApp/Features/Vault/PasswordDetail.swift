@@ -11,9 +11,9 @@ import SwiftUI
 /// to full height, with a Close button, and closes itself once the item is
 /// deleted.
 struct PasswordDetail: View {
-    /// The subscription state. While the vault is read-only, Edit shows the
-    /// paywall and Delete is disabled.
-    @Environment(SubscriptionManager.self) private var subscriptions
+    /// The gate that Edit and Delete go through, which asks to subscribe
+    /// first when needed.
+    @Environment(ProAccessGate.self) private var gate
     @Environment(\.dismiss) private var dismiss
     /// The item being edited, with its password and note decrypted.
     @State private var editing: VaultViewModel.EditDraft?
@@ -133,21 +133,18 @@ private extension PasswordDetail {
     }
     #endif
 
-    /// Asks for confirmation before deleting the item.
+    /// Asks for confirmation before deleting the item, after the gate.
     func confirmDeletion() {
-        pendingDeletion = item
+        gate.perform { pendingDeletion = item }
     }
 
-    /// Decrypts the password and note, and opens the editor, or shows the
-    /// paywall while the vault is read-only.
+    /// Decrypts the password and note, and opens the editor, after the gate.
     func startEditing() {
         hapticTaps += 1
-        guard !subscriptions.isReadOnly else {
-            subscriptions.isPaywallPresented = true
-            return
+        gate.perform {
+            guard let item else { return }
+            editing = viewModel.editDraft(for: item)
         }
-        guard let item else { return }
-        editing = viewModel.editDraft(for: item)
     }
 
     /// Closes the sheet once the item is gone, when the view is in a sheet.

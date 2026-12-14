@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Μόλις ορίστηκε κύριος κωδικός σε άλλη συσκευή. Ξεκλειδώστε με αυτόν.";
 "masterPassword.field" = "Κύριος κωδικός";
 "masterPassword.mismatch" = "Οι κωδικοί δεν ταιριάζουν.";
+"masterPassword.needsDigits" = "Χρησιμοποιήστε τουλάχιστον %lld αριθμούς.";
+"masterPassword.needsSymbol" = "Χρησιμοποιήστε τουλάχιστον ένα σύμβολο.";
 "masterPassword.reset.title" = "Επιλογή νέου κύριου κωδικού";
+"masterPassword.rule.digits" = "Τουλάχιστον %lld αριθμοί";
+"masterPassword.rule.length" = "Τουλάχιστον %lld χαρακτήρες";
+"masterPassword.rule.match" = "Οι κωδικοί ταιριάζουν";
+"masterPassword.rule.symbol" = "Τουλάχιστον ένα σύμβολο";
 "masterPassword.tooShort" = "Χρησιμοποιήστε τουλάχιστον %lld χαρακτήρες.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Κωδικός ασφαλείας";
 "cardEditor.newTitle" = "Νέα κάρτα";
 "cardEditor.editTitle" = "Επεξεργασία κάρτας";
+
+/** Onboarding **/
+"welcome.title" = "Καλώς ήρθατε στο Munin";
+"welcome.passwords.title" = "Συνθηματικά";
+"welcome.passwords.subtitle" = "Αποθηκεύστε τα στοιχεία σύνδεσής σας και συμπληρώστε τα στο Safari και σε εφαρμογές με την Αυτόματη συμπλήρωση.";
+"welcome.codes.title" = "Κωδικοί δύο παραγόντων";
+"welcome.codes.subtitle" = "Προσθέστε κωδικούς σαρώνοντας έναν κωδικό QR ή εισάγοντάς τους από το Google Authenticator.";
+"welcome.cards.title" = "Κάρτες";
+"welcome.cards.subtitle" = "Έχετε τις κάρτες πληρωμής σας πρόχειρες, έτοιμες για αντιγραφή.";
+"welcome.encrypted.title" = "Κρυπτογράφηση από άκρο σε άκρο";
+"welcome.encrypted.subtitle" = "Όλα κρυπτογραφούνται στη συσκευή σας. Μόνο εσείς μπορείτε να τα διαβάσετε.";
+"welcome.getStarted" = "Ξεκινήστε";
+"welcome.haveVault" = "Έχω ήδη θησαυροφυλάκιο";
+"gate.signIn.title" = "Αποθηκεύστε το θησαυροφυλάκιό σας";
+"gate.signIn.message" = "Συνδεθείτε με την Apple για να αποθηκεύσετε το θησαυροφυλάκιό σας και να το χρησιμοποιείτε σε όλες τις συσκευές σας.";
+"onboarding.vaultExists" = "Αυτός ο λογαριασμός Apple έχει ήδη θησαυροφυλάκιο. Ξεκλειδώστε το με τον κύριο κωδικό του.";
+"onboarding.saveFailed" = "Δεν ήταν δυνατή η αποθήκευση του θησαυροφυλακίου σε αυτήν τη συσκευή. Δοκιμάστε ξανά.";

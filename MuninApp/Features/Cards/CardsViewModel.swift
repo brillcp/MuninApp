@@ -79,9 +79,13 @@ extension CardsViewModel {
     /// Loads cards from the server and decrypts their name, cardholder, and
     /// last four digits off the main actor.
     ///
-    /// Cards that fail to decrypt are counted in ``errorMessage``.
+    /// Cards that fail to decrypt are counted in ``errorMessage``. Before
+    /// sign-in, there are no cards.
     func refresh() async {
-        guard user.isSignedIn else { return }
+        guard user.isSignedIn else {
+            hasLoaded = true
+            return
+        }
         do {
             let vault = try unlockedVault()
             let encrypted = try await api.cards()

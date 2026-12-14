@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Er is net een hoofdwachtwoord ingesteld op een ander apparaat. Ontgrendel daarmee.";
 "masterPassword.field" = "Hoofdwachtwoord";
 "masterPassword.mismatch" = "De wachtwoorden komen niet overeen.";
+"masterPassword.needsDigits" = "Gebruik minstens %lld cijfers.";
+"masterPassword.needsSymbol" = "Gebruik minstens één speciaal teken.";
 "masterPassword.reset.title" = "Kies een nieuw hoofdwachtwoord";
+"masterPassword.rule.digits" = "Minstens %lld cijfers";
+"masterPassword.rule.length" = "Minstens %lld tekens";
+"masterPassword.rule.match" = "Wachtwoorden komen overeen";
+"masterPassword.rule.symbol" = "Minstens één speciaal teken";
 "masterPassword.tooShort" = "Gebruik minstens %lld tekens.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Beveiligingscode";
 "cardEditor.newTitle" = "Nieuwe kaart";
 "cardEditor.editTitle" = "Wijzig kaart";
+
+/** Onboarding **/
+"welcome.title" = "Welkom bij Munin";
+"welcome.passwords.title" = "Wachtwoorden";
+"welcome.passwords.subtitle" = "Bewaar je inloggegevens en vul ze in Safari en apps in met Automatisch invullen.";
+"welcome.codes.title" = "Tweestapscodes";
+"welcome.codes.subtitle" = "Voeg codes toe door een QR-code te scannen of te importeren uit Google Authenticator.";
+"welcome.cards.title" = "Kaarten";
+"welcome.cards.subtitle" = "Houd je betaalkaarten bij de hand, klaar om te kopiëren.";
+"welcome.encrypted.title" = "End-to-end versleuteld";
+"welcome.encrypted.subtitle" = "Alles wordt op je apparaat versleuteld. Alleen jij kunt het lezen.";
+"welcome.getStarted" = "Aan de slag";
+"welcome.haveVault" = "Ik heb al een kluis";
+"gate.signIn.title" = "Bewaar je kluis";
+"gate.signIn.message" = "Log in met Apple om je kluis te bewaren en op al je apparaten te gebruiken.";
+"onboarding.vaultExists" = "Dit Apple-account heeft al een kluis. Ontgrendel die met het bijbehorende hoofdwachtwoord.";
+"onboarding.saveFailed" = "Je kluis kon niet op dit apparaat worden bewaard. Probeer het opnieuw.";

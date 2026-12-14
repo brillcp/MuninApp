@@ -192,7 +192,13 @@
 "masterPassword.exists" = "È appena stata impostata una password principale su un altro dispositivo. Sblocca con quella.";
 "masterPassword.field" = "Password principale";
 "masterPassword.mismatch" = "Le password non coincidono.";
+"masterPassword.needsDigits" = "Includi almeno %lld numeri.";
+"masterPassword.needsSymbol" = "Includi almeno un simbolo.";
 "masterPassword.reset.title" = "Scegli una nuova password principale";
+"masterPassword.rule.digits" = "Almeno %lld numeri";
+"masterPassword.rule.length" = "Almeno %lld caratteri";
+"masterPassword.rule.match" = "Le password corrispondono";
+"masterPassword.rule.symbol" = "Almeno un simbolo";
 "masterPassword.tooShort" = "Usa almeno %lld caratteri.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Codice di sicurezza";
 "cardEditor.newTitle" = "Nuova carta";
 "cardEditor.editTitle" = "Modifica carta";
+
+/** Onboarding **/
+"welcome.title" = "Ti diamo il benvenuto in Munin";
+"welcome.passwords.title" = "Password";
+"welcome.passwords.subtitle" = "Salva i tuoi accessi e inseriscili in Safari e nelle app con il riempimento automatico.";
+"welcome.codes.title" = "Codici a due fattori";
+"welcome.codes.subtitle" = "Aggiungi codici scansionando un codice QR o importandoli da Google Authenticator.";
+"welcome.cards.title" = "Carte";
+"welcome.cards.subtitle" = "Tieni a portata di mano le tue carte di pagamento, pronte da copiare.";
+"welcome.encrypted.title" = "Crittografia end-to-end";
+"welcome.encrypted.subtitle" = "Tutto viene crittografato sul tuo dispositivo. Solo tu puoi leggerlo.";
+"welcome.getStarted" = "Inizia";
+"welcome.haveVault" = "Ho già una cassaforte";
+"gate.signIn.title" = "Salva la tua cassaforte";
+"gate.signIn.message" = "Accedi con Apple per salvare la tua cassaforte e usarla su tutti i tuoi dispositivi.";
+"onboarding.vaultExists" = "Questo Account Apple ha già una cassaforte. Sbloccala con la sua password principale.";
+"onboarding.saveFailed" = "Impossibile salvare la cassaforte su questo dispositivo. Riprova.";

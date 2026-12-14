@@ -102,6 +102,16 @@ extension AuthManager {
         isSignedIn = false
     }
 
+    #if DEBUG
+    /// Signs in as ``TestUser`` without Sign in with Apple, for the
+    /// `-testUser` launch argument.
+    func signInAsTestUser() {
+        setUser(id: TestUser.id, email: TestUser.email)
+        isSignedIn = true
+        signInError = nil
+    }
+    #endif
+
     /// Deletes the account and all its data, then signs out.
     ///
     /// The user confirms with Sign in with Apple first. Deleting the account

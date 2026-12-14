@@ -58,10 +58,12 @@ extension TwoFactorViewModel {
 
     /// Loads entries from the server and decrypts them off the main actor.
     ///
-    /// Signs the user out if the server rejects their token.
+    /// Signs the user out if the server rejects their token. Before sign-in,
+    /// there are no accounts.
     func refresh() async {
         guard user.isSignedIn else {
             clear()
+            hasLoaded = true
             return
         }
         isLoading = true

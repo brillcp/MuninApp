@@ -5,9 +5,9 @@ import UniformTypeIdentifiers
 ///
 /// Supports adding, importing, refreshing, and deleting accounts.
 struct TwoFactorView: View {
-    /// The subscription state. Without an active subscription, the vault is
-    /// read-only.
-    @Environment(SubscriptionManager.self) private var subscriptions
+    /// The gate that Add and Import go through, which asks to sign in or
+    /// subscribe first when needed.
+    @Environment(ProAccessGate.self) private var gate
     /// The width the macOS sidebar covers, which the empty state starts after.
     @Environment(\.sidebarWidth) private var sidebarWidth
     /// A Boolean value that indicates whether the Add Account sheet is presented.
@@ -38,7 +38,7 @@ struct TwoFactorView: View {
                         hasLoaded: viewModel.hasLoaded,
                         searchText: viewModel.visibleItems.isEmpty ? viewModel.searchText : nil,
                         onRetry: { Task { await viewModel.refresh() } },
-                        onAdd: { isAdding = true }
+                        onAdd: startAdding
                     )
                     .padding(.leading, sidebarWidth)
                 }
@@ -108,13 +108,13 @@ private extension TwoFactorView {
     /// `otpauth://` URL per line.
     var importButton: some View {
         Button("codes.import.button", systemImage: DesignKit.Icon.importFile, action: pickImportFile)
-            .disabled(!viewModel.hasLoaded || subscriptions.isReadOnly)
+            .disabled(!viewModel.hasLoaded)
     }
 
-    /// Opens the file picker for importing accounts.
+    /// Opens the file picker for importing accounts, after the gate.
     func pickImportFile() {
         hapticTaps += 1
-        isPickingImportFile = true
+        gate.perform { isPickingImportFile = true }
     }
 
     /// Reads the selected file and asks the user to confirm the new accounts.
@@ -151,17 +151,20 @@ private extension TwoFactorView {
         }
     }
 
-    /// A button that opens the Add Account sheet (⌘N).
+    /// A button that opens the Add Account sheet (⌘N), after the gate.
     ///
-    /// Disabled until accounts have loaded, and while the vault is read-only.
+    /// Disabled until accounts have loaded.
     var addButton: some View {
-        Button("codes.add", systemImage: DesignKit.Icon.createCode) {
-            hapticTaps += 1
-            isAdding = true
-        }
-        .buttonStyle(.glassProminent)
-        .disabled(!viewModel.hasLoaded || subscriptions.isReadOnly)
-        .keyboardShortcut("n")
+        Button("codes.add", systemImage: DesignKit.Icon.createCode, action: startAdding)
+            .buttonStyle(.glassProminent)
+            .disabled(!viewModel.hasLoaded)
+            .keyboardShortcut("n")
+    }
+
+    /// Opens the Add Account sheet, after the gate.
+    func startAdding() {
+        hapticTaps += 1
+        gate.perform { isAdding = true }
     }
 }
 

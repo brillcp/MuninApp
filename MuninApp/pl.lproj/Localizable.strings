@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Hasło główne zostało właśnie ustawione na innym urządzeniu. Odblokuj nim.";
 "masterPassword.field" = "Hasło główne";
 "masterPassword.mismatch" = "Hasła nie są zgodne.";
+"masterPassword.needsDigits" = "Użyj co najmniej %lld cyfry.";
+"masterPassword.needsSymbol" = "Użyj co najmniej jednego znaku specjalnego.";
 "masterPassword.reset.title" = "Ustaw nowe hasło główne";
+"masterPassword.rule.digits" = "Co najmniej %lld cyfry";
+"masterPassword.rule.length" = "Co najmniej %lld znaków";
+"masterPassword.rule.match" = "Hasła są zgodne";
+"masterPassword.rule.symbol" = "Co najmniej jeden znak specjalny";
 "masterPassword.tooShort" = "Minimalna długość: %lld znaków.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Kod bezpieczeństwa";
 "cardEditor.newTitle" = "Nowa karta";
 "cardEditor.editTitle" = "Edytuj kartę";
+
+/** Onboarding **/
+"welcome.title" = "Witamy w Muninie";
+"welcome.passwords.title" = "Hasła";
+"welcome.passwords.subtitle" = "Zapisuj dane logowania i wypełniaj je w Safari i aplikacjach za pomocą autouzupełniania.";
+"welcome.codes.title" = "Kody dwuskładnikowe";
+"welcome.codes.subtitle" = "Dodawaj kody, skanując kod QR lub importując je z Google Authenticator.";
+"welcome.cards.title" = "Karty";
+"welcome.cards.subtitle" = "Miej karty płatnicze pod ręką, gotowe do skopiowania.";
+"welcome.encrypted.title" = "Szyfrowanie end-to-end";
+"welcome.encrypted.subtitle" = "Wszystko jest szyfrowane na Twoim urządzeniu. Tylko Ty możesz to odczytać.";
+"welcome.getStarted" = "Zaczynamy";
+"welcome.haveVault" = "Mam już sejf";
+"gate.signIn.title" = "Zapisz swój sejf";
+"gate.signIn.message" = "Zaloguj się przez Apple, aby zapisać sejf i używać go na wszystkich swoich urządzeniach.";
+"onboarding.vaultExists" = "To konto Apple ma już sejf. Odblokuj go jego hasłem głównym.";
+"onboarding.saveFailed" = "Nie udało się zapisać sejfu na tym urządzeniu. Spróbuj ponownie.";

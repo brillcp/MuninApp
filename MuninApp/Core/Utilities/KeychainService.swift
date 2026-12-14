@@ -9,6 +9,8 @@ import Security
 /// see the same session and the same biometric copy of the vault key.
 ///
 /// - Session tokens and user details are stored on this device only.
+/// - A vault created before sign-in is stored on this device only, and only
+///   while the device is unlocked.
 /// - Biometric items require Face ID or Touch ID to read.
 nonisolated enum KeychainService {
     /// The keychain service for all items.
@@ -27,6 +29,8 @@ nonisolated enum KeychainService {
     private static let userIDAccount = "auth.user_id"
     /// The account name of the email address.
     private static let emailAccount = "auth.email"
+    /// The account name of a vault created before sign-in.
+    private static let pendingVaultAccount = "vault.pending"
 
     // MARK: - Session
 
@@ -59,6 +63,26 @@ nonisolated enum KeychainService {
     static func loadEmail() -> String? { load(account: emailAccount) }
     /// Deletes the saved email address.
     static func deleteEmail() { deleteEverywhere(account: emailAccount) }
+
+    // MARK: - Vault created before sign-in
+
+    /// Saves a vault created before sign-in, readable only while this device
+    /// is unlocked and never synced.
+    ///
+    /// - Returns: `true` if the item was saved.
+    static func savePendingVault(_ data: Data) -> Bool {
+        deleteEverywhere(account: pendingVaultAccount)
+        var query = baseQuery(account: pendingVaultAccount)
+        query[kSecValueData as String] = data
+        query[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        return SecItemAdd(query as CFDictionary, nil) == errSecSuccess
+    }
+
+    /// Returns the saved vault created before sign-in.
+    static func loadPendingVault() -> Data? { read(baseQuery(account: pendingVaultAccount)) }
+
+    /// Deletes the saved vault created before sign-in.
+    static func deletePendingVault() { deleteEverywhere(account: pendingVaultAccount) }
 
     // MARK: - Biometrics
 
@@ -141,6 +165,19 @@ nonisolated enum KeychainService {
     static func deleteBiometric(account: String) {
         deleteEverywhere(account: account)
     }
+
+    #if DEBUG
+    /// Deletes every item the app stored, in every access group it can reach,
+    /// so ``TestUser`` starts from a clean device.
+    static func deleteAll() {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecUseDataProtectionKeychain as String: true,
+        ]
+        SecItemDelete(query as CFDictionary)
+    }
+    #endif
 
     // MARK: - Private
 

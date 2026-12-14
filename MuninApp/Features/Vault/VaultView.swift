@@ -7,8 +7,9 @@ struct VaultView: View {
     /// The app's layout. In the compact layout, the detail opens in a sheet
     /// instead of a column.
     @Environment(\.appLayout) private var appLayout
-    /// The subscription status; without a subscription, the vault is read-only.
-    @Environment(SubscriptionManager.self) private var subscriptions
+    /// The gate that Create and Import go through, which asks to sign in or
+    /// subscribe first when needed.
+    @Environment(ProAccessGate.self) private var gate
     /// The AutoFill status, which shows a banner while AutoFill is off.
     @Environment(AutoFillSetup.self) private var autoFill
     /// The width the macOS sidebar covers, which the import progress starts
@@ -204,9 +205,8 @@ private extension VaultView {
         .searchable(text: $viewModel.searchText, placement: .list, prompt: "vault.search.prompt")
         #if os(macOS)
         .dropDestination(for: URL.self) { urls, _ in
-            guard !subscriptions.isReadOnly,
-                  let url = urls.first(where: { $0.pathExtension.lowercased() == "csv" }) else { return false }
-            prepareImport(from: url)
+            guard let url = urls.first(where: { $0.pathExtension.lowercased() == "csv" }) else { return false }
+            gate.perform { prepareImport(from: url) }
             return true
         }
         .searchFocused($isSearchFocused)
@@ -260,26 +260,31 @@ private extension VaultView {
         .sensoryFeedback(.selection, trigger: viewModel.sortOrder)
     }
 
-    /// A button that opens the New Password sheet (⌘N).
+    /// A button that opens the New Password sheet (⌘N), after the gate.
     var createButton: some View {
-        Button("vault.createItem", systemImage: DesignKit.Icon.createPassword) {
-            hapticTaps += 1
-            isCreating = true
-        }
-        .buttonStyle(.glassProminent)
-        .disabled(subscriptions.isReadOnly)
-        .keyboardShortcut("n")
+        Button("vault.createItem", systemImage: DesignKit.Icon.createPassword, action: startCreating)
+            .buttonStyle(.glassProminent)
+            .keyboardShortcut("n")
     }
 
-    /// A button that opens the CSV file picker.
+    /// Opens the New Password sheet, after the gate.
+    func startCreating() {
+        hapticTaps += 1
+        gate.perform { isCreating = true }
+    }
+
+    /// A button that opens the CSV file picker, after the gate.
     ///
     /// The button is disabled until the vault loads and while an import runs.
     var importButton: some View {
-        Button("import.button", systemImage: DesignKit.Icon.importFile) {
-            hapticTaps += 1
-            isPickingImportFile = true
-        }
-        .disabled(!viewModel.hasLoaded || viewModel.importProgress != nil || subscriptions.isReadOnly)
+        Button("import.button", systemImage: DesignKit.Icon.importFile, action: pickImportFile)
+            .disabled(!viewModel.hasLoaded || viewModel.importProgress != nil)
+    }
+
+    /// Opens the CSV file picker, after the gate.
+    func pickImportFile() {
+        hapticTaps += 1
+        gate.perform { isPickingImportFile = true }
     }
 
     /// Reads a CSV file and asks the user to confirm the import.

@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Aðalaðgangsorð var rétt í þessu sett upp á öðru tæki. Taktu úr lás með því.";
 "masterPassword.field" = "Aðalaðgangsorð";
 "masterPassword.mismatch" = "Aðgangsorðin passa ekki saman.";
+"masterPassword.needsDigits" = "Notaðu að minnsta kosti %lld tölustafi.";
+"masterPassword.needsSymbol" = "Notaðu að minnsta kosti eitt sértákn.";
 "masterPassword.reset.title" = "Veldu nýtt aðalaðgangsorð";
+"masterPassword.rule.digits" = "Að minnsta kosti %lld tölustafir";
+"masterPassword.rule.length" = "Að minnsta kosti %lld stafir";
+"masterPassword.rule.match" = "Aðgangsorðin passa saman";
+"masterPassword.rule.symbol" = "Að minnsta kosti eitt sértákn";
 "masterPassword.tooShort" = "Notaðu minnst %lld stafi.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Öryggiskóði";
 "cardEditor.newTitle" = "Nýtt kort";
 "cardEditor.editTitle" = "Breyta korti";
+
+/** Onboarding **/
+"welcome.title" = "Velkomin í Munin";
+"welcome.passwords.title" = "Lykilorð";
+"welcome.passwords.subtitle" = "Vistaðu innskráningar og fylltu þær út í Safari og forritum með sjálfvirkri útfyllingu.";
+"welcome.codes.title" = "Tveggja þátta kóðar";
+"welcome.codes.subtitle" = "Bættu við kóðum með því að skanna QR-kóða eða flytja inn úr Google Authenticator.";
+"welcome.cards.title" = "Kort";
+"welcome.cards.subtitle" = "Hafðu greiðslukortin við höndina, tilbúin til afritunar.";
+"welcome.encrypted.title" = "Dulkóðað enda á milli";
+"welcome.encrypted.subtitle" = "Allt er dulkóðað á tækinu þínu. Aðeins þú getur lesið það.";
+"welcome.getStarted" = "Byrja";
+"welcome.haveVault" = "Ég er þegar með hvelfingu";
+"gate.signIn.title" = "Vistaðu hvelfinguna þína";
+"gate.signIn.message" = "Skráðu þig inn með Apple til að vista hvelfinguna og nota hana í öllum tækjunum þínum.";
+"onboarding.vaultExists" = "Þessi Apple-aðgangur er þegar með hvelfingu. Opnaðu hana með aðalaðgangsorði hennar.";
+"onboarding.saveFailed" = "Ekki tókst að vista hvelfinguna í þessu tæki. Reyndu aftur.";

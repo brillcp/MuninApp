@@ -192,7 +192,13 @@
 "masterPassword.exists" = "刚刚在另一台设备上设置了主密码。请用它解锁。";
 "masterPassword.field" = "主密码";
 "masterPassword.mismatch" = "密码不一致。";
+"masterPassword.needsDigits" = "请至少包含 %lld 个数字。";
+"masterPassword.needsSymbol" = "请至少包含一个符号。";
 "masterPassword.reset.title" = "设置新的主密码";
+"masterPassword.rule.digits" = "至少 %lld 个数字";
+"masterPassword.rule.length" = "至少 %lld 个字符";
+"masterPassword.rule.match" = "密码一致";
+"masterPassword.rule.symbol" = "至少一个符号";
 "masterPassword.tooShort" = "请至少使用 %lld 个字符。";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "安全码";
 "cardEditor.newTitle" = "新建卡片";
 "cardEditor.editTitle" = "编辑卡片";
+
+/** Onboarding **/
+"welcome.title" = "欢迎使用 Munin";
+"welcome.passwords.title" = "密码";
+"welcome.passwords.subtitle" = "保存你的登录信息，并通过自动填充在 Safari 和 App 中填写。";
+"welcome.codes.title" = "双重认证码";
+"welcome.codes.subtitle" = "扫描二维码或从 Google Authenticator 导入来添加验证码。";
+"welcome.cards.title" = "卡片";
+"welcome.cards.subtitle" = "随时备好你的支付卡，一键拷贝。";
+"welcome.encrypted.title" = "端到端加密";
+"welcome.encrypted.subtitle" = "所有内容都在你的设备上加密，只有你能读取。";
+"welcome.getStarted" = "开始使用";
+"welcome.haveVault" = "我已有保险库";
+"gate.signIn.title" = "保存你的保险库";
+"gate.signIn.message" = "通过 Apple 登录以保存你的保险库，并在你的所有设备上使用。";
+"onboarding.vaultExists" = "此 Apple 账户已有保险库。请使用其主密码解锁。";
+"onboarding.saveFailed" = "无法在此设备上保存保险库。请重试。";

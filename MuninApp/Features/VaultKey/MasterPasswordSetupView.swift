@@ -1,6 +1,13 @@
 import SwiftUI
 
 /// A view for choosing a master password, during first setup or after unlocking with the recovery key.
+///
+/// The password must meet ``MasterPasswordPolicy``, whose requirements are
+/// listed below the fields: grey until met, then green with a filled
+/// checkmark. Once the password meets them, the list also shows whether the
+/// confirmation matches. The password field has focus when the view appears,
+/// and the list's rows and any error animate in and out. Save sits at the
+/// bottom, full width.
 struct MasterPasswordSetupView: View {
     /// The vault session that sets the master password.
     @Environment(VaultSession.self) private var session
@@ -9,72 +16,107 @@ struct MasterPasswordSetupView: View {
     @State private var password = ""
     /// The confirmation of the new master password.
     @State private var confirmation = ""
+    /// A Boolean value that indicates whether the password field has focus.
+    @FocusState private var isPasswordFocused: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s24) {
-            Text(session.isResettingMasterPassword ? "masterPassword.reset.title" : "masterPassword.create.title")
-                .font(.largeTitle.weight(.semibold))
-            Text("masterPassword.create.message")
-                .foregroundStyle(.secondary)
-
-            VStack(spacing: DesignKit.Spacing.Primitive.s12) {
-                SecureField("masterPassword.field", text: $password)
-                    .textInput(.newPassword)
-                SecureField("masterPassword.confirm", text: $confirmation)
-                    .textInput(.newPassword)
-                    .onSubmit(save)
-            }
-            .textFieldStyle(.roundedBorder)
-
-            if let problem {
-                Text(problem)
-                    .font(.footnote)
+        ScrollView {
+            VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s24) {
+                Text(session.isResettingMasterPassword ? "masterPassword.reset.title" : "masterPassword.create.title")
+                    .font(.title.weight(.semibold))
+                Text("masterPassword.create.message")
                     .foregroundStyle(.secondary)
-            }
-            if let error = session.errorMessage {
-                Text(error)
-                    .font(.footnote)
-                    .foregroundStyle(.red)
-            }
 
-            HStack {
-                if session.isResettingMasterPassword {
-                    Button("global.cancel", action: session.cancelReset)
+                VStack(spacing: DesignKit.Spacing.Primitive.s12) {
+                    SecureField("masterPassword.field", text: $password)
+                        .textInput(.newPassword)
+                        .focused($isPasswordFocused)
+                    SecureField("masterPassword.confirm", text: $confirmation)
+                        .textInput(.newPassword)
+                        .onSubmit(save)
                 }
-                Button("global.save", action: save)
-                    .buttonStyle(.borderedProminent)
-                    .disabled(!isValid || session.isWorking)
-                if session.isWorking {
-                    AccentSpinner(size: DesignKit.Spacing.Primitive.s24)
+                .textFieldStyle(.roundedBorder)
+
+                VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s8) {
+                    ForEach(MasterPasswordPolicy.Requirement.allCases) { requirement in
+                        RequirementRow(title: requirement.title, isMet: requirement.isMet(by: password))
+                    }
+                    if MasterPasswordPolicy.accepts(password) {
+                        RequirementRow(title: "masterPassword.rule.match", isMet: passwordsMatch)
+                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
+                }
+
+                if let error = session.errorMessage {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
                 }
             }
+            .frame(maxWidth: 420)
+            .padding(DesignKit.Spacing.Primitive.s32)
+            .frame(maxWidth: .infinity)
+            .animation(DesignKit.Motion.quickBouncy, value: MasterPasswordPolicy.accepts(password))
+            .animation(DesignKit.Motion.quickBouncy, value: session.errorMessage)
         }
-        .frame(maxWidth: 420)
-        .padding(DesignKit.Spacing.Primitive.s32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onAppear(perform: focusPassword)
+        .safeAreaBar(edge: .bottom) {
+            VStack(spacing: DesignKit.Spacing.Primitive.s12) {
+                LockButton("global.save", isLoading: session.isWorking, action: save)
+                    .disabled(!isValid || session.isWorking)
+                if session.isResettingMasterPassword {
+                    LockButton("global.cancel", style: .tertiary, action: session.cancelReset)
+                }
+            }
+            .buttonSizing(.flexible)
+            .frame(maxWidth: 420)
+            .padding(DesignKit.Spacing.Primitive.s24)
+        }
     }
 }
 
 private extension MasterPasswordSetupView {
-    /// A Boolean value that indicates whether the password is long enough and matches its confirmation.
+    /// A Boolean value that indicates whether the password meets
+    /// ``MasterPasswordPolicy`` and matches its confirmation.
     var isValid: Bool {
-        password.count >= VaultSession.minimumPasswordLength && password == confirmation
+        MasterPasswordPolicy.accepts(password) && passwordsMatch
     }
 
-    /// A description of the password's problem, shown below the fields.
-    var problem: LocalizedStringKey? {
-        if !password.isEmpty, password.count < VaultSession.minimumPasswordLength {
-            return LocalizedKey("masterPassword.tooShort", VaultSession.minimumPasswordLength)
-        }
-        if !confirmation.isEmpty, password != confirmation {
-            return "masterPassword.mismatch"
-        }
-        return nil
+    /// A Boolean value that indicates whether the confirmation is filled in
+    /// and matches the password.
+    var passwordsMatch: Bool {
+        !confirmation.isEmpty && password == confirmation
+    }
+
+    /// Focuses the password field.
+    func focusPassword() {
+        isPasswordFocused = true
     }
 
     /// Sets the master password and unlocks the vault.
     func save() {
         guard isValid else { return }
         Task { await session.setMasterPassword(password) }
+    }
+}
+
+/// A master password requirement in the list below the fields: grey with an
+/// empty checkmark until it's met, then green with a filled one.
+private struct RequirementRow: View {
+    /// The requirement, such as "At least 10 characters".
+    let title: LocalizedStringKey
+    /// A Boolean value that indicates whether the password meets the requirement.
+    let isMet: Bool
+
+    var body: some View {
+        Label {
+            Text(title)
+        } icon: {
+            Image(systemName: isMet ? DesignKit.Icon.requirementMet : DesignKit.Icon.requirementUnmet)
+                .contentTransition(.symbolEffect(.replace))
+        }
+        .font(.footnote)
+        .foregroundStyle(isMet ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
+        .animation(DesignKit.Motion.quickBouncy, value: isMet)
     }
 }

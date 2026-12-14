@@ -192,7 +192,13 @@
 "masterPassword.exists" = "Ett huvudlösenord har precis skapats på en annan enhet. Lås upp med det.";
 "masterPassword.field" = "Huvudlösenord";
 "masterPassword.mismatch" = "Lösenorden matchar inte.";
+"masterPassword.needsDigits" = "Ta med minst %lld siffror.";
+"masterPassword.needsSymbol" = "Ta med minst ett specialtecken.";
 "masterPassword.reset.title" = "Välj ett nytt huvudlösenord";
+"masterPassword.rule.digits" = "Minst %lld siffror";
+"masterPassword.rule.length" = "Minst %lld tecken";
+"masterPassword.rule.match" = "Lösenorden matchar";
+"masterPassword.rule.symbol" = "Minst ett specialtecken";
 "masterPassword.tooShort" = "Använd minst %lld tecken.";
 
 /** Settings **/
@@ -308,3 +314,20 @@
 "card.field.cvv" = "Säkerhetskod";
 "cardEditor.newTitle" = "Nytt kort";
 "cardEditor.editTitle" = "Redigera kort";
+
+/** Onboarding **/
+"welcome.title" = "Välkommen till Munin";
+"welcome.passwords.title" = "Lösenord";
+"welcome.passwords.subtitle" = "Spara dina inloggningar och fyll i dem i Safari och appar med Autofyll.";
+"welcome.codes.title" = "Tvåfaktorskoder";
+"welcome.codes.subtitle" = "Lägg till koder genom att skanna en QR-kod eller importera från Google Authenticator.";
+"welcome.cards.title" = "Kort";
+"welcome.cards.subtitle" = "Ha dina betalkort nära till hands, redo att kopiera.";
+"welcome.encrypted.title" = "Krypterat från ände till ände";
+"welcome.encrypted.subtitle" = "Allt krypteras på din enhet. Bara du kan läsa det.";
+"welcome.getStarted" = "Kom igång";
+"welcome.haveVault" = "Jag har redan ett valv";
+"gate.signIn.title" = "Spara ditt valv";
+"gate.signIn.message" = "Logga in med Apple för att spara ditt valv och använda det på alla dina enheter.";
+"onboarding.vaultExists" = "Det här Apple-kontot har redan ett valv. Lås upp det med dess huvudlösenord.";
+"onboarding.saveFailed" = "Valvet kunde inte sparas på den här enheten. Försök igen.";

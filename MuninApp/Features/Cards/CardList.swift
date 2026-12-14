@@ -6,9 +6,9 @@ import SwiftUI
 /// the detail in a sheet in the compact layout, and in the detail column
 /// otherwise.
 struct CardList: View {
-    /// The subscription state. Edit and Delete are disabled while the vault
-    /// is read-only.
-    @Environment(SubscriptionManager.self) private var subscriptions
+    /// The gate that Edit and Delete go through, which asks to subscribe
+    /// first when needed.
+    @Environment(ProAccessGate.self) private var gate
     /// The width the macOS sidebar covers, which the rows start after.
     @Environment(\.sidebarWidth) private var sidebarWidth
     /// The app's layout. In the compact layout, rows open their detail in a
@@ -36,13 +36,15 @@ struct CardList: View {
                     viewModel.copySensitive(item.encryptedNumber, field: .number)
                 }
                 .tint(.primary)
-                Button("global.edit", systemImage: DesignKit.Icon.edit) { onEdit(item) }
-                    .disabled(subscriptions.isReadOnly)
-                    .tint(.primary)
+                Button("global.edit", systemImage: DesignKit.Icon.edit) {
+                    gate.perform { onEdit(item) }
+                }
+                .tint(.primary)
                 Divider()
-                Button("global.delete", systemImage: DesignKit.Icon.delete, role: .destructive) { pendingDeletion = item }
-                    .disabled(subscriptions.isReadOnly)
-                    .tint(.red)
+                Button("global.delete", systemImage: DesignKit.Icon.delete, role: .destructive) {
+                    gate.perform { pendingDeletion = item }
+                }
+                .tint(.red)
             }
         } primaryAction: { ids in
             open(ids)
