@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "Tras 1 minuto";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld días gratis";
+"paywall.monthlyPrice" = "%@ / mes";
+"paywall.save" = "Ahorra un %lld %%";
+"paywall.yearlyPrice" = "%@ / mes · %@ al año";
 "subscription.billingIssue" = "El App Store no pudo renovar tu suscripción. Actualiza tu método de pago para seguir añadiendo y editando.";
 "subscription.error.unverified" = "El App Store no pudo verificar esta compra.";
 "subscription.gracePeriod" = "No se pudo renovar tu suscripción.";

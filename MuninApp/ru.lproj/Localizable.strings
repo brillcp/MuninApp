@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "Через 1 минуту";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld дней бесплатно";
+"paywall.monthlyPrice" = "%@ / мес.";
+"paywall.save" = "Экономия %lld%%";
+"paywall.yearlyPrice" = "%@ / мес. · %@ в год";
 "subscription.billingIssue" = "App Store не удалось продлить подписку. Обновите способ оплаты, чтобы продолжить добавлять и изменять объекты.";
 "subscription.error.unverified" = "App Store не удалось подтвердить эту покупку.";
 "subscription.gracePeriod" = "Не удалось продлить подписку.";

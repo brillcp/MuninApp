@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "1 分後";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld日間無料";
+"paywall.monthlyPrice" = "%@ / 月";
+"paywall.save" = "%lld%%お得";
+"paywall.yearlyPrice" = "%@ / 月 · 年額%@";
 "subscription.billingIssue" = "App Store でサブスクリプションを更新できませんでした。引き続き追加や編集をするには、お支払い方法を更新してください。";
 "subscription.error.unverified" = "App Store でこの購入を確認できませんでした。";
 "subscription.gracePeriod" = "サブスクリプションを更新できませんでした。";

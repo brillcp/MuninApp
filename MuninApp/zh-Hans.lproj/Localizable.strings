@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "1 分钟后";
 
 /** Subscription **/
+"paywall.freeTrial" = "免费试用 %lld 天";
+"paywall.monthlyPrice" = "每月 %@";
+"paywall.save" = "节省 %lld%%";
+"paywall.yearlyPrice" = "每月 %@ · 每年 %@";
 "subscription.billingIssue" = "App Store 无法续订你的订阅。请更新付款方式以继续添加和编辑。";
 "subscription.error.unverified" = "App Store 无法验证此购买。";
 "subscription.gracePeriod" = "无法续订你的订阅。";

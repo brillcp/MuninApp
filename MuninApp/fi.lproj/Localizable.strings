@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "1 minuutin jälkeen";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld päivää ilmaiseksi";
+"paywall.monthlyPrice" = "%@ / kk";
+"paywall.save" = "Säästä %lld %%";
+"paywall.yearlyPrice" = "%@ / kk · %@ vuodessa";
 "subscription.billingIssue" = "App Store ei voinut uusia tilaustasi. Päivitä maksutapasi, jotta voit jatkaa lisäämistä ja muokkaamista.";
 "subscription.error.unverified" = "App Store ei voinut vahvistaa tätä ostoa.";
 "subscription.gracePeriod" = "Tilaustasi ei voitu uusia.";

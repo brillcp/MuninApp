@@ -10,8 +10,9 @@ import StoreKit
 /// as their app account token, so the server can match them to the account.
 @Observable
 final class SubscriptionManager {
-    /// The product identifier of the monthly subscription in App Store Connect.
-    static let productID = "munin.monthly.sub"
+    /// The product identifiers of the subscriptions in App Store Connect: yearly
+    /// and monthly, in the same subscription group.
+    static let productIDs = ["munin.yearly.sub", "munin.monthly.sub"]
 
     /// The API that links purchases and loads the subscription status.
     private let api: any SubscriptionAPI
@@ -139,7 +140,7 @@ private extension SubscriptionManager {
     func linkCurrentEntitlements() async {
         for await entitlement in Transaction.currentEntitlements {
             guard case .verified(let transaction) = entitlement,
-                  transaction.productID == Self.productID else { continue }
+                  Self.productIDs.contains(transaction.productID) else { continue }
             await link(transaction)
         }
     }

@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "1분 후";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld일 무료";
+"paywall.monthlyPrice" = "월 %@";
+"paywall.save" = "%lld%% 절약";
+"paywall.yearlyPrice" = "월 %@ · 연 %@";
 "subscription.billingIssue" = "App Store에서 구독을 갱신할 수 없습니다. 계속 추가하고 편집하려면 결제 수단을 업데이트하십시오.";
 "subscription.error.unverified" = "App Store에서 이 구입을 확인할 수 없습니다.";
 "subscription.gracePeriod" = "구독을 갱신할 수 없습니다.";

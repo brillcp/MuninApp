@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "Eftir 1 mínútu";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld dagar ókeypis";
+"paywall.monthlyPrice" = "%@ / mán.";
+"paywall.save" = "Sparaðu %lld%%";
+"paywall.yearlyPrice" = "%@ / mán. · %@ á ári";
 "subscription.billingIssue" = "App Store gat ekki endurnýjað áskriftina þína. Uppfærðu greiðslumátann til að halda áfram að bæta við og breyta.";
 "subscription.error.unverified" = "App Store gat ekki staðfest þessi kaup.";
 "subscription.gracePeriod" = "Ekki tókst að endurnýja áskriftina þína.";

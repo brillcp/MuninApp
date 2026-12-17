@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "Μετά από 1 λεπτό";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld ημέρες δωρεάν";
+"paywall.monthlyPrice" = "%@ / μήνα";
+"paywall.save" = "Εξοικονόμηση %lld%%";
+"paywall.yearlyPrice" = "%@ / μήνα · %@ τον χρόνο";
 "subscription.billingIssue" = "Το App Store δεν μπόρεσε να ανανεώσει τη συνδρομή σας. Ενημερώστε τον τρόπο πληρωμής για να συνεχίσετε να προσθέτετε και να επεξεργάζεστε.";
 "subscription.error.unverified" = "Το App Store δεν μπόρεσε να επαληθεύσει αυτήν την αγορά.";
 "subscription.gracePeriod" = "Δεν ήταν δυνατή η ανανέωση της συνδρομής σας.";

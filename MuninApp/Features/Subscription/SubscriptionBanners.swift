@@ -17,13 +17,35 @@ struct SubscriptionBanners<Fallback: View>: View {
         Group {
             if subscriptions.isReadOnly {
                 ReadOnlyBanner()
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             } else if subscriptions.isInGracePeriod {
                 BillingIssueBanner()
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             } else {
                 fallback
             }
         }
         .padding(.leading, sidebarWidth)
+        .animation(DesignKit.Motion.banner, value: banner)
+    }
+}
+
+private extension SubscriptionBanners {
+    /// The subscription banners that can show.
+    enum Banner {
+        /// The vault is read-only.
+        case readOnly
+        /// The App Store couldn't renew the subscription.
+        case billingIssue
+        /// Neither applies, so the fallback shows.
+        case none
+    }
+
+    /// The banner the subscription calls for, which the slide-in animates on.
+    var banner: Banner {
+        if subscriptions.isReadOnly { return .readOnly }
+        if subscriptions.isInGracePeriod { return .billingIssue }
+        return .none
     }
 }
 

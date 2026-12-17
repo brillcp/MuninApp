@@ -14,7 +14,7 @@ struct PaywallHeader: View {
 
     var body: some View {
         VStack(spacing: DesignKit.Spacing.Primitive.s12) {
-            AppIcon(size: 128)
+            AppIcon(size: 96)
             Text("subscription.title")
                 .font(.largeTitle.weight(.semibold))
             Text("subscription.message")

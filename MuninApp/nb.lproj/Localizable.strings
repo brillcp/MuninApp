@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "Etter 1 minutt";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld dager gratis";
+"paywall.monthlyPrice" = "%@ / mnd.";
+"paywall.save" = "Spar %lld %%";
+"paywall.yearlyPrice" = "%@ / mnd. · %@ per år";
 "subscription.billingIssue" = "App Store kunne ikke fornye abonnementet ditt. Oppdater betalingsmåten for å fortsette å legge til og redigere.";
 "subscription.error.unverified" = "App Store kunne ikke bekrefte dette kjøpet.";
 "subscription.gracePeriod" = "Abonnementet ditt kunne ikke fornyes.";

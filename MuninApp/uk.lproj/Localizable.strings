@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "Через 1 хвилину";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld днів безкоштовно";
+"paywall.monthlyPrice" = "%@ / міс.";
+"paywall.save" = "Економія %lld%%";
+"paywall.yearlyPrice" = "%@ / міс. · %@ на рік";
 "subscription.billingIssue" = "App Store не вдалося поновити вашу підписку. Оновіть спосіб оплати, щоб і далі додавати та змінювати елементи.";
 "subscription.error.unverified" = "App Store не вдалося підтвердити цю покупку.";
 "subscription.gracePeriod" = "Не вдалося поновити вашу підписку.";

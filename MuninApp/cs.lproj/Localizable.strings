@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "Po 1 minutě";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld dní zdarma";
+"paywall.monthlyPrice" = "%@ / měsíc";
+"paywall.save" = "Ušetřete %lld %%";
+"paywall.yearlyPrice" = "%@ / měsíc · %@ ročně";
 "subscription.billingIssue" = "App Store nemohl obnovit vaše předplatné. Aktualizujte platební metodu, abyste mohli dál přidávat a upravovat.";
 "subscription.error.unverified" = "App Store nemohl ověřit tento nákup.";
 "subscription.gracePeriod" = "Předplatné nebylo možné obnovit.";

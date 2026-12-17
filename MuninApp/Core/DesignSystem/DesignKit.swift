@@ -53,6 +53,8 @@ nonisolated enum DesignKit {
         static let bouncy: Animation = .bouncy
         /// A short bounce, for showing and hiding panels.
         static let quickBouncy: Animation = .bouncy(duration: 0.25)
+        /// A spring with a light bounce, for banners sliding in from the bottom.
+        static let banner: Animation = .spring(bounce: 0.25)
         /// A gentle ease, for color and tint changes.
         static let easeInOut: Animation = .easeInOut
         /// A short bounce, for rows being added, removed or moved in a list.
@@ -174,6 +176,10 @@ nonisolated enum DesignKit {
         static let restorePurchases = "arrow.clockwise"
         /// Manage the App Store subscription.
         static let manageSubscription = "creditcard"
+        /// The selected subscription plan.
+        static let planSelected = "checkmark.circle.fill"
+        /// A subscription plan that isn't selected.
+        static let planUnselected = "circle"
         /// Sign out.
         static let signOut = "rectangle.portrait.and.arrow.right"
         /// Delete the account.

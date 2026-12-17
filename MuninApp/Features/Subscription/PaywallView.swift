@@ -1,7 +1,7 @@
 import StoreKit
 import SwiftUI
 
-/// A view that offers the monthly subscription using the system subscription store.
+/// A view that offers the yearly and monthly subscriptions using the system subscription store.
 ///
 /// ``ProAccessGate`` shows the paywall when the user tries to make a change
 /// without an active subscription, and the read-only banner and Settings open
@@ -15,9 +15,10 @@ struct PaywallView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        SubscriptionStoreView(productIDs: [SubscriptionManager.productID]) {
+        SubscriptionStoreView(productIDs: SubscriptionManager.productIDs) {
             PaywallHeader()
         }
+        .subscriptionStoreControlStyle(PlanPickerStyle())
         .storeButton(.visible, for: .restorePurchases)
         .storeButton(.visible, for: .cancellation)
         .subscriptionStorePolicyDestination(url: AppLinks.privacyPolicy, for: .privacyPolicy)

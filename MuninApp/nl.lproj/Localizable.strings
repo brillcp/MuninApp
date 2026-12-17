@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "Na 1 minuut";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld dagen gratis";
+"paywall.monthlyPrice" = "%@ / maand";
+"paywall.save" = "Bespaar %lld%%";
+"paywall.yearlyPrice" = "%@ / maand · %@ per jaar";
 "subscription.billingIssue" = "De App Store kon je abonnement niet verlengen. Werk je betaalmethode bij om te blijven toevoegen en wijzigen.";
 "subscription.error.unverified" = "De App Store kon deze aankoop niet verifiëren.";
 "subscription.gracePeriod" = "Je abonnement kon niet worden verlengd.";

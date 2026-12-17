@@ -260,6 +260,10 @@
 "autoLock.oneMinute" = "After 1 minute";
 
 /** Subscription **/
+"paywall.freeTrial" = "%lld days free";
+"paywall.monthlyPrice" = "%@ / month";
+"paywall.save" = "Save %lld%%";
+"paywall.yearlyPrice" = "%@ / month · %@ a year";
 "subscription.billingIssue" = "The App Store couldn't renew your subscription. Update your payment method to keep adding and editing.";
 "subscription.error.unverified" = "The App Store couldn't verify this purchase.";
 "subscription.gracePeriod" = "Your subscription couldn't be renewed.";
