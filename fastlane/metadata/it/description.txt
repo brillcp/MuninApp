@@ -1,0 +1,39 @@
+Munin conserva password e codici a due fattori in un unico posto, crittografati sul tuo dispositivo prima che qualsiasi cosa venga inviata al server. Solo tu puoi leggere la tua cassaforte.
+
+PASSWORD
+• Salva i login con sito web, nome utente, password e note
+• Genera password sicure
+• Cerca e ordina la tua cassaforte
+• Le password copiate vengono cancellate dagli appunti dopo un minuto
+
+CODICI A DUE FATTORI
+• Codici basati sul tempo (TOTP) per ogni sito che supporta le app di autenticazione
+• Aggiungi account scansionando un codice QR, aprendo un link otpauth o inserendo la chiave di configurazione
+• Sposta più account insieme da Google Authenticator
+
+CARTE
+• Salva carte di pagamento con titolare, numero, scadenza, codice di sicurezza e note
+
+RIEMPIMENTO AUTOMATICO
+• Inserisci password e codici monouso in Safari e in altre app
+
+CRITTOGRAFIA END-TO-END
+• La tua cassaforte è crittografata con AES-256-GCM tramite una chiave che non lascia mai i tuoi dispositivi in chiaro
+• La tua password principale non viene mai inviata al server
+• Una chiave di recupero ti permette di reimpostare una password principale dimenticata
+• Sblocca con Face ID o Touch ID e fai bloccare automaticamente la cassaforte
+• Open source, così chiunque può verificare come sono protetti i tuoi dati
+
+ENTRA ED ESCI QUANDO VUOI
+• Importa da Password di Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox e altre esportazioni CSV
+• Esporta in qualsiasi momento le password in CSV e gli account 2FA come link otpauth
+
+UNA CASSAFORTE, TUTTI I DISPOSITIVI
+• iPhone, iPad e Mac, con un’icona nella barra dei menu del Mac
+• Accedi con Apple, senza creare un altro account
+
+ABBONAMENTO
+Munin richiede un abbonamento a rinnovo automatico, mensile o annuale, per aggiungere e modificare elementi. Senza abbonamento la tua cassaforte resta leggibile: puoi comunque sbloccarla e visualizzare, copiare ed esportare i tuoi dati. Il pagamento viene addebitato sul tuo Account Apple alla conferma dell’acquisto. L’abbonamento si rinnova automaticamente se non viene disdetto almeno 24 ore prima della fine del periodo in corso. Gestiscilo o disdicilo nelle impostazioni del tuo Account Apple.
+
+Condizioni d’uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Informativa sulla privacy: https://gidlof.dev/munin-policy

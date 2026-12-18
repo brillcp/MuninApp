@@ -1,0 +1,39 @@
+Munin bewaart je wachtwoorden en tweestapscodes op één plek, versleuteld op je apparaat voordat er iets naar de server gaat. Alleen jij kunt je kluis lezen.
+
+WACHTWOORDEN
+• Bewaar logins met website, gebruikersnaam, wachtwoord en notities
+• Maak sterke wachtwoorden
+• Zoek en sorteer in je kluis
+• Gekopieerde wachtwoorden worden na een minuut van het klembord gewist
+
+TWEESTAPSCODES
+• Tijdgebaseerde codes (TOTP) voor elke website die authenticator-apps ondersteunt
+• Voeg accounts toe door een QR-code te scannen, een otpauth-link te openen of de configuratiesleutel in te voeren
+• Verhuis meerdere accounts tegelijk vanuit Google Authenticator
+
+KAARTEN
+• Bewaar betaalkaarten met kaarthouder, nummer, vervaldatum, beveiligingscode en notities
+
+AUTOMATISCH INVULLEN
+• Vul wachtwoorden en eenmalige codes in Safari en andere apps in
+
+END-TO-END VERSLEUTELD
+• Je kluis wordt versleuteld met AES-256-GCM met een sleutel die je apparaten nooit onversleuteld verlaat
+• Je hoofdwachtwoord wordt nooit naar de server gestuurd
+• Met een herstelsleutel stel je een vergeten hoofdwachtwoord opnieuw in
+• Ontgrendel met Face ID of Touch ID en laat de kluis automatisch vergrendelen
+• Open source, zodat iedereen kan nagaan hoe je gegevens worden beschermd
+
+ERIN EN ERUIT
+• Importeer uit Apple Wachtwoorden, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox en andere CSV-exports
+• Exporteer je wachtwoorden als CSV en je 2FA-accounts als otpauth-links wanneer je wilt
+
+ÉÉN KLUIS, AL JE APPARATEN
+• iPhone, iPad en Mac, met een menubalkonderdeel op de Mac
+• Log in met Apple, zonder extra account
+
+ABONNEMENT
+Munin vereist een automatisch verlengd abonnement, maandelijks of jaarlijks, om onderdelen toe te voegen en te wijzigen. Zonder abonnement blijft je kluis leesbaar: je kunt hem nog steeds ontgrendelen en je gegevens bekijken, kopiëren en exporteren. De betaling wordt bij bevestiging van de aankoop in rekening gebracht via je Apple Account. Het abonnement wordt automatisch verlengd, tenzij het minstens 24 uur voor het einde van de huidige periode wordt opgezegd. Beheer of zeg het op in de instellingen van je Apple Account.
+
+Gebruiksvoorwaarden: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacybeleid: https://gidlof.dev/munin-policy

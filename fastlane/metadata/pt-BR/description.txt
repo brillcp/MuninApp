@@ -1,0 +1,39 @@
+O Munin guarda suas senhas e códigos de dois fatores em um só lugar, criptografados no seu dispositivo antes de qualquer coisa ser enviada ao servidor. Só você pode ler o seu cofre.
+
+SENHAS
+• Guarde logins com site, nome de usuário, senha e notas
+• Gere senhas fortes
+• Pesquise e organize o seu cofre
+• Senhas copiadas são apagadas da área de transferência após um minuto
+
+CÓDIGOS DE DOIS FATORES
+• Códigos baseados em tempo (TOTP) para qualquer site compatível com apps autenticadores
+• Adicione contas lendo um código QR, abrindo um link otpauth ou digitando a chave de configuração
+• Traga várias contas de uma vez do Google Authenticator
+
+CARTÕES
+• Guarde cartões de pagamento com titular, número, validade, código de segurança e notas
+
+PREENCHIMENTO AUTOMÁTICO
+• Preencha senhas e códigos de uso único no Safari e em outros apps
+
+CRIPTOGRAFIA DE PONTA A PONTA
+• Seu cofre é criptografado com AES-256-GCM usando uma chave que nunca sai dos seus dispositivos sem criptografia
+• Sua senha mestra nunca é enviada ao servidor
+• Uma chave de recuperação permite redefinir uma senha mestra esquecida
+• Desbloqueie com Face ID ou Touch ID e defina o bloqueio automático do cofre
+• Código aberto, para que qualquer pessoa possa verificar como seus dados são protegidos
+
+ENTRE E SAIA QUANDO QUISER
+• Importe do app Senhas da Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox e outras exportações CSV
+• Exporte suas senhas em CSV e suas contas 2FA como links otpauth a qualquer momento
+
+UM COFRE, TODOS OS DISPOSITIVOS
+• iPhone, iPad e Mac, com um item na barra de menus do Mac
+• Inicie sessão com a Apple, sem criar outra conta
+
+ASSINATURA
+O Munin exige uma assinatura com renovação automática, mensal ou anual, para adicionar e editar itens. Sem ela, seu cofre continua legível: você ainda pode desbloqueá-lo e ver, copiar e exportar seus dados. O pagamento é cobrado na sua Conta Apple na confirmação da compra. A assinatura é renovada automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele nos ajustes da sua Conta Apple.
+
+Termos de Uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de Privacidade: https://gidlof.dev/munin-policy

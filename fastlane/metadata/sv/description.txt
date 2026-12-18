@@ -1,0 +1,39 @@
+Munin samlar dina lösenord och tvåfaktorskoder på ett ställe, krypterade på din enhet innan något skickas till servern. Bara du kan läsa ditt valv.
+
+LÖSENORD
+• Spara inloggningar med webbplats, användarnamn, lösenord och anteckningar
+• Skapa starka lösenord
+• Sök och sortera i ditt valv
+• Kopierade lösenord rensas från urklipp efter en minut
+
+TVÅFAKTORSKODER
+• Tidsbaserade koder (TOTP) för alla webbplatser som stöder autentiseringsappar
+• Lägg till konton genom att skanna en QR-kod, öppna en otpauth-länk eller ange inställningsnyckeln
+• Flytta flera konton på en gång från Google Authenticator
+
+KORT
+• Spara betalkort med kortinnehavare, nummer, utgångsdatum, säkerhetskod och anteckningar
+
+AUTOFYLL
+• Fyll i lösenord och engångskoder i Safari och andra appar
+
+END-TO-END-KRYPTERAT
+• Ditt valv krypteras med AES-256-GCM med en nyckel som aldrig lämnar dina enheter okrypterad
+• Ditt huvudlösenord skickas aldrig till servern
+• Med en återställningsnyckel kan du återställa ett glömt huvudlösenord
+• Lås upp med Face ID eller Touch ID och låt valvet låsas automatiskt
+• Öppen källkod, så att vem som helst kan granska hur dina data skyddas
+
+FLYTTA IN, FLYTTA UT
+• Importera från Apple Lösenord, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox och andra CSV-exporter
+• Exportera dina lösenord som CSV och dina 2FA-konton som otpauth-länkar när du vill
+
+ETT VALV, ALLA ENHETER
+• iPhone, iPad och Mac, med ett menyradsobjekt på Mac
+• Logga in med Apple, utan något extra konto
+
+PRENUMERATION
+Munin kräver en automatiskt förnyad prenumeration, per månad eller per år, för att lägga till och redigera objekt. Utan prenumeration förblir ditt valv läsbart: du kan fortfarande låsa upp det och visa, kopiera och exportera dina data. Betalningen debiteras ditt Apple-konto när köpet bekräftas. Prenumerationen förnyas automatiskt om den inte sägs upp minst 24 timmar innan den aktuella perioden slutar. Hantera eller avsluta den i inställningarna för ditt Apple-konto.
+
+Användarvillkor: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Integritetspolicy: https://gidlof.dev/munin-policy

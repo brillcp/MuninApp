@@ -1,0 +1,39 @@
+Munin réunit vos mots de passe et vos codes à deux facteurs, chiffrés sur votre appareil avant que quoi que ce soit ne soit envoyé au serveur. Vous seul pouvez lire votre coffre.
+
+MOTS DE PASSE
+• Enregistrez vos identifiants avec site, nom d’utilisateur, mot de passe et notes
+• Générez des mots de passe robustes
+• Recherchez et triez votre coffre
+• Les mots de passe copiés sont effacés du presse-papiers au bout d’une minute
+
+CODES À DEUX FACTEURS
+• Codes temporels (TOTP) pour tout site compatible avec les apps d’authentification
+• Ajoutez des comptes en scannant un code QR, en ouvrant un lien otpauth ou en saisissant la clé de configuration
+• Transférez plusieurs comptes à la fois depuis Google Authenticator
+
+CARTES
+• Enregistrez vos cartes de paiement avec titulaire, numéro, date d’expiration, code de sécurité et notes
+
+REMPLISSAGE AUTOMATIQUE
+• Remplissez mots de passe et codes à usage unique dans Safari et d’autres apps
+
+CHIFFRÉ DE BOUT EN BOUT
+• Votre coffre est chiffré avec AES-256-GCM à l’aide d’une clé qui ne quitte jamais vos appareils en clair
+• Votre mot de passe principal n’est jamais envoyé au serveur
+• Une clé de récupération permet de réinitialiser un mot de passe principal oublié
+• Déverrouillez avec Face ID ou Touch ID et verrouillez le coffre automatiquement
+• Open source, pour que chacun puisse vérifier comment vos données sont protégées
+
+ARRIVER ET PARTIR LIBREMENT
+• Importez depuis Mots de passe d’Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox et d’autres exports CSV
+• Exportez vos mots de passe en CSV et vos comptes 2FA en liens otpauth à tout moment
+
+UN COFFRE, TOUS VOS APPAREILS
+• iPhone, iPad et Mac, avec un extra dans la barre des menus du Mac
+• Connexion avec Apple, sans compte supplémentaire à créer
+
+ABONNEMENT
+Munin nécessite un abonnement à renouvellement automatique, mensuel ou annuel, pour ajouter et modifier des éléments. Sans abonnement, votre coffre reste lisible : vous pouvez toujours le déverrouiller, consulter, copier et exporter vos données. Le paiement est débité de votre compte Apple à la confirmation de l’achat. L’abonnement se renouvelle automatiquement sauf s’il est résilié au moins 24 heures avant la fin de la période en cours. Gérez-le ou résiliez-le dans les réglages de votre compte Apple.
+
+Conditions d’utilisation: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Politique de confidentialité: https://gidlof.dev/munin-policy

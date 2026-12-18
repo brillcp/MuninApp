@@ -1,0 +1,39 @@
+Munin samler passordene og tofaktorkodene dine på ett sted, kryptert på enheten din før noe sendes til serveren. Bare du kan lese hvelvet ditt.
+
+PASSORD
+• Lagre innlogginger med nettsted, brukernavn, passord og notater
+• Lag sterke passord
+• Søk og sorter i hvelvet
+• Kopierte passord fjernes fra utklippstavlen etter ett minutt
+
+TOFAKTORKODER
+• Tidsbaserte koder (TOTP) for alle nettsteder som støtter autentiseringsapper
+• Legg til kontoer ved å skanne en QR-kode, åpne en otpauth-lenke eller skrive inn oppsettsnøkkelen
+• Flytt flere kontoer samtidig fra Google Authenticator
+
+KORT
+• Lagre betalingskort med kortinnehaver, nummer, utløpsdato, sikkerhetskode og notater
+
+AUTOUTFYLLING
+• Fyll inn passord og engangskoder i Safari og andre apper
+
+ENDE-TIL-ENDE-KRYPTERT
+• Hvelvet krypteres med AES-256-GCM med en nøkkel som aldri forlater enhetene dine ukryptert
+• Hovedpassordet ditt sendes aldri til serveren
+• Med en gjenopprettingsnøkkel kan du tilbakestille et glemt hovedpassord
+• Lås opp med Face ID eller Touch ID, og la hvelvet låses automatisk
+• Åpen kildekode, så alle kan se hvordan dataene dine beskyttes
+
+FLYTT INN, FLYTT UT
+• Importer fra Apple Passord, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox og andre CSV-eksporter
+• Eksporter passordene som CSV og 2FA-kontoene som otpauth-lenker når som helst
+
+ETT HVELV, ALLE ENHETER
+• iPhone, iPad og Mac, med et menylinjeobjekt på Mac
+• Logg på med Apple, uten å opprette en ekstra konto
+
+ABONNEMENT
+Munin krever et abonnement med automatisk fornyelse, månedlig eller årlig, for å legge til og redigere objekter. Uten abonnement forblir hvelvet lesbart: Du kan fortsatt låse det opp og se, kopiere og eksportere dataene dine. Betalingen trekkes fra Apple-kontoen din når kjøpet bekreftes. Abonnementet fornyes automatisk med mindre det sies opp minst 24 timer før slutten av gjeldende periode. Administrer eller si det opp i innstillingene for Apple-kontoen din.
+
+Bruksvilkår: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Personvernerklæring: https://gidlof.dev/munin-policy

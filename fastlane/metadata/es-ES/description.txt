@@ -1,0 +1,39 @@
+Munin guarda tus contraseñas y códigos de doble factor en un solo lugar, cifrados en tu dispositivo antes de enviar nada al servidor. Solo tú puedes leer tu bóveda.
+
+CONTRASEÑAS
+• Guarda inicios de sesión con sitio web, usuario, contraseña y notas
+• Genera contraseñas seguras
+• Busca y ordena tu bóveda
+• Las contraseñas copiadas se borran del portapapeles al cabo de un minuto
+
+CÓDIGOS DE DOBLE FACTOR
+• Códigos basados en tiempo (TOTP) para cualquier sitio compatible con apps de autenticación
+• Añade cuentas escaneando un código QR, abriendo un enlace otpauth o introduciendo la clave de configuración
+• Trae varias cuentas a la vez desde Google Authenticator
+
+TARJETAS
+• Guarda tarjetas de pago con titular, número, fecha de caducidad, código de seguridad y notas
+
+AUTORRELLENO
+• Rellena contraseñas y códigos de un solo uso en Safari y otras apps
+
+CIFRADO DE EXTREMO A EXTREMO
+• Tu bóveda se cifra con AES-256-GCM mediante una clave que nunca sale de tus dispositivos sin cifrar
+• Tu contraseña maestra nunca se envía al servidor
+• Una clave de recuperación te permite restablecer una contraseña maestra olvidada
+• Desbloquea con Face ID o Touch ID y haz que la bóveda se bloquee automáticamente
+• Código abierto, para que cualquiera pueda revisar cómo se protegen tus datos
+
+ENTRA Y SAL CUANDO QUIERAS
+• Importa desde Contraseñas de Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox y otras exportaciones CSV
+• Exporta tus contraseñas en CSV y tus cuentas 2FA como enlaces otpauth cuando quieras
+
+UNA BÓVEDA, TODOS TUS DISPOSITIVOS
+• iPhone, iPad y Mac, con un extra en la barra de menús del Mac
+• Inicia sesión con Apple, sin crear otra cuenta
+
+SUSCRIPCIÓN
+Munin requiere una suscripción de renovación automática, mensual o anual, para añadir y editar elementos. Sin ella, tu bóveda sigue siendo legible: puedes desbloquearla y ver, copiar y exportar tus datos. El pago se carga en tu cuenta de Apple al confirmar la compra. La suscripción se renueva automáticamente salvo que se cancele al menos 24 horas antes del final del periodo actual. Gestiónala o cancélala en los ajustes de tu cuenta de Apple.
+
+Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de privacidad: https://gidlof.dev/munin-policy

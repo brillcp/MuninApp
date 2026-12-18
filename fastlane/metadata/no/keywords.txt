@@ -1,0 +1,1 @@
+autentisering,totp,otp,autoutfylling,nøkkelring,behandler,generator,tofaktor,mfa,sikker,privat,kode

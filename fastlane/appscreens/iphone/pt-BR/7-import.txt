@@ -1,0 +1,1 @@
+Importe de qualquer gerenciador de senhas

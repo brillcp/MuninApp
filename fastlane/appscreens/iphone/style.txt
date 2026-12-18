@@ -1,0 +1,2 @@
+# App Store Connect asks for the medium iPhone with Dynamic Island (6.1" and 6.3").
+size: 1206x2622

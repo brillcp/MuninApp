@@ -1,0 +1,1 @@
+authenticator,totp,otp,autofill,schlüsselbund,manager,generator,zwei-faktor,mfa,sicher,tresor,code

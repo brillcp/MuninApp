@@ -1,0 +1,1 @@
+autenticatore,totp,otp,riempimento,portachiavi,gestore,generatore,due fattori,mfa,sicuro,codice

@@ -1,0 +1,1 @@
+godkendelse,totp,otp,autoudfyld,nøglering,manager,generator,tofaktor,mfa,sikker,kode,authenticator

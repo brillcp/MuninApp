@@ -1,0 +1,39 @@
+Munin przechowuje Twoje hasła i kody dwuskładnikowe w jednym miejscu, szyfrowane na Twoim urządzeniu, zanim cokolwiek trafi na serwer. Tylko Ty możesz odczytać swój sejf.
+
+HASŁA
+• Zapisuj loginy ze stroną, nazwą użytkownika, hasłem i notatkami
+• Generuj silne hasła
+• Wyszukuj i sortuj w sejfie
+• Skopiowane hasła są usuwane ze schowka po minucie
+
+KODY DWUSKŁADNIKOWE
+• Kody czasowe (TOTP) dla każdej strony obsługującej aplikacje uwierzytelniające
+• Dodawaj konta, skanując kod QR, otwierając link otpauth lub wpisując klucz konfiguracji
+• Przenieś kilka kont naraz z Google Authenticator
+
+KARTY
+• Zapisuj karty płatnicze z posiadaczem, numerem, datą ważności, kodem zabezpieczającym i notatkami
+
+AUTOUZUPEŁNIANIE
+• Wypełniaj hasła i kody jednorazowe w Safari i innych aplikacjach
+
+SZYFROWANIE END-TO-END
+• Sejf jest szyfrowany algorytmem AES-256-GCM kluczem, który nigdy nie opuszcza Twoich urządzeń w postaci niezaszyfrowanej
+• Hasło główne nigdy nie jest wysyłane na serwer
+• Klucz odzyskiwania pozwala zresetować zapomniane hasło główne
+• Odblokowuj za pomocą Face ID lub Touch ID i ustaw automatyczne blokowanie sejfu
+• Otwarty kod źródłowy, więc każdy może sprawdzić, jak chronione są Twoje dane
+
+PRZEPROWADZKA W OBIE STRONY
+• Importuj z Haseł Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefoksa i innych eksportów CSV
+• Eksportuj hasła jako CSV, a konta 2FA jako linki otpauth w dowolnej chwili
+
+JEDEN SEJF, WSZYSTKIE URZĄDZENIA
+• iPhone, iPad i Mac, z ikoną na pasku menu Maca
+• Logowanie przez Apple, bez zakładania kolejnego konta
+
+SUBSKRYPCJA
+Munin wymaga automatycznie odnawianej subskrypcji, miesięcznej lub rocznej, aby dodawać i edytować pozycje. Bez niej sejf pozostaje czytelny: nadal możesz go odblokować oraz przeglądać, kopiować i eksportować swoje dane. Płatność jest pobierana z Twojego konta Apple po potwierdzeniu zakupu. Subskrypcja odnawia się automatycznie, jeśli nie zostanie anulowana co najmniej 24 godziny przed końcem bieżącego okresu. Zarządzaj nią lub anuluj ją w ustawieniach konta Apple.
+
+Warunki korzystania: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Polityka prywatności: https://gidlof.dev/munin-policy

@@ -1,0 +1,1 @@
+authentificateur,totp,otp,remplissage,trousseau,gestionnaire,générateur,mfa,sécurisé,privé,code,clé

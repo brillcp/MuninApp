@@ -1,0 +1,39 @@
+Munin bewahrt deine Passwörter und Zwei-Faktor-Codes an einem Ort auf – verschlüsselt auf deinem Gerät, bevor irgendetwas an den Server gesendet wird. Nur du kannst deinen Tresor lesen.
+
+PASSWÖRTER
+• Logins mit Website, Benutzername, Passwort und Notizen speichern
+• Sichere Passwörter erzeugen
+• Tresor durchsuchen und sortieren
+• Kopierte Passwörter werden nach einer Minute aus der Zwischenablage gelöscht
+
+ZWEI-FAKTOR-CODES
+• Zeitbasierte Codes (TOTP) für jede Website, die Authenticator-Apps unterstützt
+• Konten per QR-Code, otpauth-Link oder Einrichtungsschlüssel hinzufügen
+• Mehrere Konten auf einmal aus Google Authenticator übernehmen
+
+KARTEN
+• Zahlungskarten mit Karteninhaber, Nummer, Ablaufdatum, Sicherheitscode und Notizen speichern
+
+AUTOFILL
+• Passwörter und Einmalcodes in Safari und anderen Apps ausfüllen
+
+ENDE-ZU-ENDE-VERSCHLÜSSELT
+• Dein Tresor wird mit AES-256-GCM verschlüsselt, mit einem Schlüssel, der deine Geräte nie unverschlüsselt verlässt
+• Dein Master-Passwort wird nie an den Server gesendet
+• Mit einem Wiederherstellungsschlüssel setzt du ein vergessenes Master-Passwort zurück
+• Mit Face ID oder Touch ID entsperren und den Tresor automatisch sperren lassen
+• Open Source, damit jeder prüfen kann, wie deine Daten geschützt sind
+
+UMZIEHEN UND MITNEHMEN
+• Import aus Apple Passwörter, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox und anderen CSV-Exporten
+• Passwörter jederzeit als CSV und 2FA-Konten als otpauth-Links exportieren
+
+EIN TRESOR, ALLE GERÄTE
+• iPhone, iPad und Mac, mit einem Menüleisten-Extra auf dem Mac
+• Mit Apple anmelden, ohne zusätzliches Konto
+
+ABO
+Munin benötigt ein sich automatisch verlängerndes Abo, monatlich oder jährlich, um Einträge hinzuzufügen und zu bearbeiten. Ohne Abo bleibt dein Tresor lesbar: Du kannst ihn weiterhin entsperren und deine Daten ansehen, kopieren und exportieren. Die Zahlung wird bei Bestätigung des Kaufs über deinen Apple Account abgerechnet. Das Abo verlängert sich automatisch, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalte oder kündige es in den Einstellungen deines Apple Accounts.
+
+Nutzungsbedingungen: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzrichtlinie: https://gidlof.dev/munin-policy

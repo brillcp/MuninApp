@@ -1,0 +1,39 @@
+Munin samler dine adgangskoder og tofaktorkoder ét sted, krypteret på din enhed, før noget sendes til serveren. Kun du kan læse din boks.
+
+ADGANGSKODER
+• Gem logins med websted, brugernavn, adgangskode og noter
+• Opret stærke adgangskoder
+• Søg og sortér i din boks
+• Kopierede adgangskoder ryddes fra udklipsholderen efter et minut
+
+TOFAKTORKODER
+• Tidsbaserede koder (TOTP) til alle websteder, der understøtter godkendelsesapps
+• Tilføj konti ved at scanne en QR-kode, åbne et otpauth-link eller indtaste opsætningsnøglen
+• Flyt flere konti på én gang fra Google Authenticator
+
+KORT
+• Gem betalingskort med kortholder, nummer, udløbsdato, sikkerhedskode og noter
+
+AUTOUDFYLD
+• Udfyld adgangskoder og engangskoder i Safari og andre apps
+
+END-TO-END-KRYPTERET
+• Din boks krypteres med AES-256-GCM med en nøgle, der aldrig forlader dine enheder ukrypteret
+• Din hovedadgangskode sendes aldrig til serveren
+• Med en gendannelsesnøgle kan du nulstille en glemt hovedadgangskode
+• Lås op med Face ID eller Touch ID, og lad boksen låse automatisk
+• Open source, så alle kan se, hvordan dine data beskyttes
+
+FLYT IND, FLYT UD
+• Importér fra Apple Adgangskoder, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox og andre CSV-eksporter
+• Eksportér dine adgangskoder som CSV og dine 2FA-konti som otpauth-links når som helst
+
+ÉN BOKS, ALLE ENHEDER
+• iPhone, iPad og Mac, med et menulinjeemne på Mac
+• Log ind med Apple uden at oprette en ekstra konto
+
+ABONNEMENT
+Munin kræver et abonnement med automatisk fornyelse, månedligt eller årligt, for at tilføje og redigere emner. Uden abonnement forbliver din boks læsbar: Du kan stadig låse den op og se, kopiere og eksportere dine data. Betalingen trækkes fra din Apple-konto, når købet bekræftes. Abonnementet fornyes automatisk, medmindre det opsiges mindst 24 timer før udløbet af den aktuelle periode. Administrer eller opsig det i indstillingerne for din Apple-konto.
+
+Brugsvilkår: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privatlivspolitik: https://gidlof.dev/munin-policy

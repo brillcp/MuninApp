@@ -1,0 +1,1 @@
+Munin: Hesla a 2FA

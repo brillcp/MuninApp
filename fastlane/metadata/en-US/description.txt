@@ -1,0 +1,39 @@
+Munin keeps your passwords and two-factor codes in one place, encrypted on your device before anything is sent to the server. Only you can read your vault.
+
+PASSWORDS
+• Store logins with website, username, password, and notes
+• Generate strong passwords
+• Search and sort your vault
+• Copied passwords are cleared from the clipboard after a minute
+
+TWO-FACTOR CODES
+• Time-based codes (TOTP) for any site that supports authenticator apps
+• Add accounts by scanning a QR code, opening an otpauth link, or entering the setup key
+• Move several accounts at once from Google Authenticator
+
+CARDS
+• Store payment cards with cardholder, number, expiry date, security code, and notes
+
+AUTOFILL
+• Fill passwords and one-time codes in Safari and other apps
+
+END-TO-END ENCRYPTED
+• Your vault is encrypted with AES-256-GCM using a key that never leaves your devices unencrypted
+• Your master password is never sent to the server
+• A recovery key lets you reset a forgotten master password
+• Unlock with Face ID or Touch ID, and set the vault to lock automatically
+• Open source, so anyone can review how your data is protected
+
+MOVE IN, MOVE OUT
+• Import from Apple Passwords, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox, and other CSV exports
+• Export your passwords as CSV and your 2FA accounts as otpauth links at any time
+
+ONE VAULT, EVERY DEVICE
+• iPhone, iPad, and Mac, with a menu bar extra on Mac
+• Sign in with Apple, with no extra account to create
+
+SUBSCRIPTION
+Munin requires an auto-renewable subscription, monthly or yearly, to add and edit items. Without one, your vault stays readable: you can still unlock it, view, copy, and export your data. Payment is charged to your Apple Account at confirmation of purchase. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel it in your Apple Account settings.
+
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://gidlof.dev/munin-policy

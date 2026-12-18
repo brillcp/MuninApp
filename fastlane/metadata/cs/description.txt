@@ -1,0 +1,39 @@
+Munin uchovává vaše hesla a dvoufázové kódy na jednom místě, zašifrované ve vašem zařízení dřív, než se cokoli odešle na server. Váš trezor můžete číst jen vy.
+
+HESLA
+• Ukládejte přihlašovací údaje s webem, uživatelským jménem, heslem a poznámkami
+• Generujte silná hesla
+• Vyhledávejte a řaďte v trezoru
+• Zkopírovaná hesla se po minutě vymažou ze schránky
+
+DVOUFÁZOVÉ KÓDY
+• Časové kódy (TOTP) pro každý web, který podporuje ověřovací aplikace
+• Přidávejte účty naskenováním QR kódu, otevřením odkazu otpauth nebo zadáním klíče
+• Přeneste víc účtů najednou z Google Authenticatoru
+
+KARTY
+• Ukládejte platební karty s držitelem, číslem, platností, bezpečnostním kódem a poznámkami
+
+AUTOMATICKÉ VYPLŇOVÁNÍ
+• Vyplňujte hesla a jednorázové kódy v Safari a dalších aplikacích
+
+ŠIFROVÁNÍ END-TO-END
+• Váš trezor je šifrovaný pomocí AES-256-GCM klíčem, který nikdy neopustí vaše zařízení nezašifrovaný
+• Vaše hlavní heslo se nikdy neodesílá na server
+• Klíč pro obnovení vám umožní resetovat zapomenuté hlavní heslo
+• Odemykejte pomocí Face ID nebo Touch ID a nechte trezor automaticky zamknout
+• Open source, takže kdokoli může ověřit, jak jsou vaše data chráněna
+
+PŘECHOD SEM I JINAM
+• Importujte z Hesel od Applu, Chromu, 1Passwordu, Bitwardenu, LastPassu, Proton Passu, NordPassu, Firefoxu a dalších exportů CSV
+• Exportujte hesla jako CSV a účty 2FA jako odkazy otpauth kdykoli
+
+JEDEN TREZOR, VŠECHNA ZAŘÍZENÍ
+• iPhone, iPad i Mac, na Macu s položkou v řádku nabídek
+• Přihlášení přes Apple, bez dalšího účtu
+
+PŘEDPLATNÉ
+Munin vyžaduje automaticky obnovované předplatné, měsíční nebo roční, k přidávání a úpravám položek. Bez něj zůstane váš trezor čitelný: můžete ho dál odemknout a prohlížet, kopírovat a exportovat svá data. Platba se strhne z vašeho účtu Apple při potvrzení nákupu. Předplatné se automaticky obnoví, pokud ho nezrušíte alespoň 24 hodin před koncem aktuálního období. Spravovat nebo zrušit ho můžete v nastavení svého účtu Apple.
+
+Podmínky použití: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Zásady ochrany osobních údajů: https://gidlof.dev/munin-policy

@@ -1,0 +1,3 @@
+• Nytt årsabonnemang: spara 50 % jämfört med att betala per månad
+• Prenumerationsvyn visar nu varje abonnemangs pris per månad
+• Mindre förbättringar av design och text

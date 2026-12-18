@@ -1,0 +1,39 @@
+Munin säilyttää salasanasi ja kaksivaiheisen tunnistuksen koodisi yhdessä paikassa, salattuina laitteellasi ennen kuin mitään lähetetään palvelimelle. Vain sinä voit lukea holviasi.
+
+SALASANAT
+• Tallenna kirjautumiset verkkosivun, käyttäjänimen, salasanan ja muistiinpanojen kanssa
+• Luo vahvoja salasanoja
+• Hae ja järjestä holviasi
+• Kopioidut salasanat poistetaan leikepöydältä minuutin kuluttua
+
+KAKSIVAIHEISEN TUNNISTUKSEN KOODIT
+• Aikaan perustuvat koodit (TOTP) kaikille sivustoille, jotka tukevat todennussovelluksia
+• Lisää tilejä skannaamalla QR-koodi, avaamalla otpauth-linkki tai syöttämällä asetusavain
+• Siirrä useita tilejä kerralla Google Authenticatorista
+
+KORTIT
+• Tallenna maksukortit kortinhaltijan, numeron, voimassaolon, turvakoodin ja muistiinpanojen kanssa
+
+AUTOMAATTINEN TÄYTTÖ
+• Täytä salasanat ja kertakäyttökoodit Safarissa ja muissa apeissa
+
+PÄÄSTÄ PÄÄHÄN SALATTU
+• Holvisi salataan AES-256-GCM:llä avaimella, joka ei koskaan poistu laitteiltasi salaamattomana
+• Pääsalasanaasi ei koskaan lähetetä palvelimelle
+• Palautusavaimella voit nollata unohtuneen pääsalasanan
+• Avaa Face ID:llä tai Touch ID:llä ja anna holvin lukittua automaattisesti
+• Avoin lähdekoodi, joten kuka tahansa voi tarkistaa, miten tietojasi suojataan
+
+MUUTA SISÄÄN, MUUTA POIS
+• Tuo Applen Salasanoista, Chromesta, 1Passwordista, Bitwardenista, LastPassista, Proton Passista, NordPassista, Firefoxista ja muista CSV-vienneistä
+• Vie salasanasi CSV-muodossa ja 2FA-tilisi otpauth-linkkeinä milloin tahansa
+
+YKSI HOLVI, KAIKKI LAITTEET
+• iPhone, iPad ja Mac, ja Macissa valikkorivin lisäosa
+• Kirjaudu Applella ilman erillistä tiliä
+
+TILAUS
+Munin vaatii automaattisesti uusiutuvan tilauksen, kuukausi- tai vuositilauksen, kohteiden lisäämiseen ja muokkaamiseen. Ilman tilausta holvisi pysyy luettavana: voit yhä avata sen sekä katsella, kopioida ja viedä tietojasi. Maksu veloitetaan Apple-tililtäsi, kun osto vahvistetaan. Tilaus uusiutuu automaattisesti, ellei sitä peruta vähintään 24 tuntia ennen nykyisen jakson päättymistä. Hallitse tai peru tilaus Apple-tilisi asetuksissa.
+
+Käyttöehdot: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Tietosuojakäytäntö: https://gidlof.dev/munin-policy

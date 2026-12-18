@@ -1,0 +1,1 @@
+authenticator,totp,otp,automatisch invullen,sleutelhanger,manager,generator,tweestaps,mfa,veilig

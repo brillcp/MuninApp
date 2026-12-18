@@ -1,0 +1,1 @@
+autentizátor,totp,otp,automatické vyplňování,klíčenka,správce,generátor,dvoufázové,mfa,bezpečný,kód

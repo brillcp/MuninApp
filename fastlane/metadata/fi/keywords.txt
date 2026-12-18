@@ -1,0 +1,1 @@
+todennus,totp,otp,automaattinen täyttö,avainnippu,hallinta,generaattori,mfa,turvallinen,koodi
