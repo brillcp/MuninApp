@@ -166,6 +166,19 @@ nonisolated enum KeychainService {
         deleteEverywhere(account: account)
     }
 
+    #if DEBUG
+    /// Deletes every item the app stored, in every access group it can reach,
+    /// so ``TestUser`` starts from a clean device.
+    static func deleteAll() {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecUseDataProtectionKeychain as String: true,
+        ]
+        SecItemDelete(query as CFDictionary)
+    }
+    #endif
+
     // MARK: - Private
 
     /// Returns an item's value as a UTF-8 string.

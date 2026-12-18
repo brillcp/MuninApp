@@ -30,10 +30,16 @@ import SwiftUI
 
     /// Creates the shared models and, on macOS, applies the AppKit color
     /// overrides for table selection and accent.
+    ///
+    /// In Debug builds, the `-testUser` launch argument starts the app as a
+    /// first launch with ``TestUser`` and an in-memory server; see ``TestUser``.
+    /// With `-demoVault` too, it starts signed in with the demo vault used for
+    /// App Store screenshots; see ``DemoVault``.
     init() {
-        let api = MuninService(tokenProvider: .shared)
+        let api = Self.makeAPI()
         let auth = AuthManager(tokenProvider: .shared, api: api)
-        let session = VaultSession(api: api, user: auth)
+        Self.startDemoVault(auth: auth)
+        let session = VaultSession(api: api, user: auth, biometricsAvailable: Self.biometricsAvailable)
         let subscriptions = SubscriptionManager(api: api, user: auth)
         _auth = State(initialValue: auth)
         _session = State(initialValue: session)
@@ -117,5 +123,38 @@ import SwiftUI
             .environment(updateChecker)
             .tint(.accent)
             .scrollEdgeEffectStyle(.soft, for: .top)
+    }
+}
+
+private extension MyApp {
+    /// Returns the live Munin API, or in Debug builds with `-testUser`, the
+    /// in-memory one, after clearing what earlier runs left on the device.
+    static func makeAPI() -> any MuninAPI {
+        #if DEBUG
+        if TestUser.isEnabled {
+            TestUser.resetDevice()
+            return TestMuninAPI(demo: DemoVault.mode)
+        }
+        #endif
+        return MuninService(tokenProvider: .shared)
+    }
+
+    /// Whether Face ID or Touch ID counts as available: in Debug builds with
+    /// the demo vault, always, so the lock screen offers it in screenshots;
+    /// otherwise `nil`, so the device decides.
+    static var biometricsAvailable: Bool? {
+        #if DEBUG
+        DemoVault.mode == nil ? nil : true
+        #else
+        nil
+        #endif
+    }
+
+    /// Signs in as the test user for the demo vault, in Debug builds with
+    /// `-demoVault`; see ``DemoVault``.
+    static func startDemoVault(auth: AuthManager) {
+        #if DEBUG
+        DemoVault.start(auth: auth)
+        #endif
     }
 }
