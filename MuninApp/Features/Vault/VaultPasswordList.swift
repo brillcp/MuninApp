@@ -106,11 +106,13 @@ private extension VaultPasswordList {
         if opensInSheet {
             PasswordItemRow(item: item)
                 .contentShape(.rect)
+                .accessibilityIdentifier("vault.row")
         } else {
             NavigationLink(value: item.id) {
                 PasswordItemRow(item: item)
                     .padding(.leading, sidebarWidth)
             }
+            .accessibilityIdentifier("vault.row")
         }
     }
 

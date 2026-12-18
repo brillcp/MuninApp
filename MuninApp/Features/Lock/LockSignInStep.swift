@@ -2,6 +2,9 @@ import AuthenticationServices
 import SwiftUI
 
 /// A step that offers Sign in with Apple.
+///
+/// In Debug builds with the `-testUser` launch argument, it offers to sign in
+/// as ``TestUser`` instead.
 struct LockSignInStep: View {
     /// The sign-in state that handles the Sign in with Apple request.
     @Environment(AuthManager.self) private var auth
@@ -17,7 +20,16 @@ struct LockSignInStep: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s24) {
+            #if DEBUG
+            if TestUser.isEnabled {
+                PrimaryButton("Sign In as Test User", action: auth.signInAsTestUser)
+                    .buttonSizing(.flexible)
+            } else {
+                signInWithApple
+            }
+            #else
             signInWithApple
+            #endif
 
             if let onCancel {
                 PrimaryButton("global.cancel", style: .tertiary, action: onCancel)

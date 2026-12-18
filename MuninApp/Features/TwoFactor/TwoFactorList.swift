@@ -25,6 +25,7 @@ struct TwoFactorList: View {
             ForEach(viewModel.visibleItems) { item in
                 TwoFactorRow(account: item.account, clock: clock)
                     .padding(.leading, sidebarWidth)
+                    .accessibilityIdentifier("codes.row")
                     .contextMenu {
                         Button("codes.copyCode", systemImage: DesignKit.Icon.copy) { clipboard.copy(item.account.code(at: .now)) }
                             .tint(.primary)

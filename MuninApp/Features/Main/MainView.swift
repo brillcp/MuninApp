@@ -120,16 +120,19 @@ private extension MainView {
                     VaultView(viewModel: vaultModel, twoFactorModel: twoFactorModel)
                 } label: {
                     SidebarTabLabel(title: "main.tab.vault", systemImage: DesignKit.Icon.vault, isSelected: selection == .vault)
+                        .accessibilityIdentifier("section.vault")
                 }
                 Tab(value: Section.twoFactor) {
                     TwoFactorView(viewModel: twoFactorModel)
                 } label: {
                     SidebarTabLabel(title: "main.tab.codes", systemImage: DesignKit.Icon.twoFactor, isSelected: selection == .twoFactor)
+                        .accessibilityIdentifier("section.twoFactor")
                 }
                 Tab(value: Section.cards) {
                     CardsView(viewModel: cardsModel)
                 } label: {
                     SidebarTabLabel(title: "main.tab.cards", systemImage: DesignKit.Icon.cards, isSelected: selection == .cards)
+                        .accessibilityIdentifier("section.cards")
                 }
             }
             Tab("settings.title", systemImage: DesignKit.Icon.settings, value: Section.settings) {

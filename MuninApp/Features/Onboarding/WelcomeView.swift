@@ -59,6 +59,7 @@ private extension WelcomeView {
         .safeAreaBar(edge: .bottom) {
             VStack(spacing: DesignKit.Spacing.Primitive.s12) {
                 PrimaryButton("welcome.getStarted", action: startCreatingVault)
+                    .accessibilityIdentifier("welcome.getStarted")
                 PrimaryButton("welcome.haveVault", style: .tertiary, action: dismiss.callAsFunction)
             }
             .buttonSizing(.flexible)

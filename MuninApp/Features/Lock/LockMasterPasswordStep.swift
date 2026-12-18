@@ -41,6 +41,7 @@ struct LockMasterPasswordStep: View {
                     .textInput(.password)
                     .onSubmit(unlock)
                     .environment(\.colorScheme, .light)
+                    .accessibilityIdentifier("lock.masterPassword")
 
                 if usesForgotPasswordIcon {
                     PrimaryButton(systemImage: DesignKit.Icon.forgotPassword, style: .clear, action: onForgotPassword)

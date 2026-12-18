@@ -26,6 +26,7 @@ struct LockBiometricsStep: View {
             )
             PrimaryButton(systemImage: DesignKit.Icon.useMasterPassword, style: .secondary, action: onUseMasterPassword)
                 .buttonSizing(.fitted)
+                .accessibilityIdentifier("lock.useMasterPassword")
         }
         .lockSpinner(isShown: isUnlocking && !showsButtonSpinner)
         .animation(DesignKit.Motion.linear, value: isUnlocking)

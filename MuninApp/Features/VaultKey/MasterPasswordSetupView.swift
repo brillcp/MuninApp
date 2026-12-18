@@ -31,9 +31,11 @@ struct MasterPasswordSetupView: View {
                     SecureField("masterPassword.field", text: $password)
                         .textInput(.newPassword)
                         .focused($isPasswordFocused)
+                        .accessibilityIdentifier("masterPassword.field")
                     SecureField("masterPassword.confirm", text: $confirmation)
                         .textInput(.newPassword)
                         .onSubmit(save)
+                        .accessibilityIdentifier("masterPassword.confirm")
                 }
                 .textFieldStyle(.roundedBorder)
 
@@ -59,6 +61,8 @@ struct MasterPasswordSetupView: View {
             .animation(DesignKit.Motion.quickBouncy, value: MasterPasswordPolicy.accepts(password))
             .animation(DesignKit.Motion.quickBouncy, value: session.errorMessage)
         }
+        .scrollDismissesKeyboard(.interactively)
+        .accessibilityIdentifier("masterPassword.form")
         .onAppear(perform: focusPassword)
         .safeAreaBar(edge: .bottom) {
             VStack(spacing: DesignKit.Spacing.Primitive.s12) {

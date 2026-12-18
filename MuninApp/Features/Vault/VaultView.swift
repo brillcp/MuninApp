@@ -213,6 +213,9 @@ private extension VaultView {
         .onChange(of: searchFocusRequest.count) { isSearchFocused = true }
         .task(focusSearchAtLaunch)
         #endif
+        #if DEBUG
+        .task(prepareDemoImport)
+        #endif
     }
 
     /// The toolbar's buttons.
@@ -290,6 +293,14 @@ private extension VaultView {
     func prepareImport(from url: URL) {
         Task { await importer.prepare(from: url, vaultModel: viewModel, twoFactorModel: twoFactorModel) }
     }
+
+    #if DEBUG
+    /// Asks to import the demo vault, for the import screenshot; see ``DemoVault``.
+    func prepareDemoImport() {
+        guard let url = DemoVault.importFile() else { return }
+        prepareImport(from: url)
+    }
+    #endif
 
     /// Imports the confirmed plan.
     func runImport(_ plan: VaultViewModel.ImportPlan) {
