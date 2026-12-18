@@ -1,0 +1,24 @@
+# Settings for fastlane snapshot, which runs ScreenshotTests in MuninUITests.
+# Run it through `bundle exec fastlane screenshots`, which also picks the
+# simulators and moves the images into AppScreens' folders.
+
+project("MuninApp.xcodeproj")
+scheme("MuninScreenshots")
+
+# Simulator languages. Norwegian is nb-NO on the simulator and `no` on the App
+# Store; the screenshots lane renames it.
+languages([
+  "en-US", "cs", "da", "de-DE", "el", "es-ES", "es-MX", "fi", "fr-FR", "it",
+  "ja", "ko", "nl-NL", "nb-NO", "pl", "pt-BR", "ru", "sv", "uk", "zh-Hans"
+])
+
+output_directory("fastlane/snapshots")
+clear_previous_screenshots(true)
+# The screenshots lane sets the 9:41 status bar once with simctl. snapshot's own
+# override relaunches both simulators for every language.
+override_status_bar(false)
+# The app gets each language through launch arguments, so the simulator doesn't
+# restart per language. System parts, such as the iPad status bar date and the
+# keyboard, stay in the simulator's language.
+localize_simulator(false)
+skip_open_summary(true)

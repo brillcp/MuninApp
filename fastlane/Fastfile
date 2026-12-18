@@ -91,6 +91,145 @@ def attach_to_app_store_version(key:, platform:)
   )
 end
 
+# AppScreens' input: <device>/<language>/ with the screenshots, captions and style.txt files.
+# The iPhone and iPad screenshots come from the screenshots lane and are ignored by git.
+APPSCREENS_INPUT = File.expand_path("appscreens", __dir__)
+
+# The App Store images AppScreens makes, in folders by device and App Store language, such as
+# iphone/de-DE. build/ is ignored by git.
+APPSCREENS_OUTPUT = File.expand_path("../build/appscreens", __dir__)
+
+# Makes the App Store images with AppScreens (`make install` in the AppScreens repo). Images that
+# are up to date are skipped.
+def design_screenshots
+  sh("appscreens", APPSCREENS_INPUT, "--appstore", APPSCREENS_OUTPUT)
+end
+
+# Copies the AppScreens images into the folders deliver uploads from: iPhone and iPad into
+# fastlane/screenshots/<language>/, Mac into fastlane/screenshots_mac/<language>/. Each file
+# gets its device as a prefix, so the images stay in their order per device.
+def collect_screenshots
+  { "screenshots" => %w[iphone ipad], "screenshots_mac" => %w[mac] }.each do |folder, devices|
+    target = File.expand_path(folder, __dir__)
+    FileUtils.rm_rf(target)
+    devices.each do |device|
+      Dir.glob(File.join(APPSCREENS_OUTPUT, device, "*", "*.png")).sort.each do |image|
+        destination = File.join(target, File.basename(File.dirname(image)))
+        FileUtils.mkdir_p(destination)
+        FileUtils.cp(image, File.join(destination, "#{device}-#{File.basename(image)}"))
+      end
+    end
+    UI.message("#{folder}: #{Dir.glob(File.join(target, '*', '*.png')).count} images")
+  end
+end
+
+# The simulators the screenshots are taken on, by their names in `xcrun simctl list devices`: a
+# 6.3" iPhone and a 13" iPad Pro, both on iOS 26.4, the sizes App Store Connect asks for. Their
+# names have no parentheses, because snapshot reads parentheses as an iOS version.
+SCREENSHOT_DEVICES = ["iOS26", "iPad26"]
+
+# ScreenshotTests' tests that the iPad skips.
+IPHONE_ONLY_SCREENSHOT_TESTS = %w[testMasterPassword testImport]
+
+# Where the screenshot tests are built once per run. build/ is ignored by git.
+SCREENSHOT_DERIVED_DATA = File.expand_path("../build/screenshots", __dir__)
+
+# Simulator languages whose App Store name differs.
+APP_STORE_LANGUAGES = { "nb-NO" => "no" }
+
+desc "Takes the iPhone and iPad screenshots in every language with fastlane snapshot (see Snapfile),"
+desc "copies them into fastlane/appscreens and makes the App Store images with AppScreens into"
+desc "build/appscreens. Upload them with the listing lane."
+desc "With languages:en-US,sv, captures only those languages. With tests:testMasterPassword, runs only"
+desc "those ScreenshotTests tests, on the iPhone only if they're iPhone-only; the other screenshots"
+desc "stay as they are."
+lane :screenshots do |options|
+  languages = options[:languages]&.split(",")
+  tests = options[:tests]&.split(",")
+  only_testing = tests&.map { |test| "MuninUITests/ScreenshotTests/#{test}" }
+  devices = tests && (tests - IPHONE_ONLY_SCREENSHOT_TESTS).empty? ? SCREENSHOT_DEVICES.reject { |name| name.include?("iPad") } : SCREENSHOT_DEVICES
+
+  # Once for the whole run, instead of once per language: the 9:41 status bar, and the build.
+  devices.each do |device|
+    sh("xcrun", "simctl", "boot", device, error_callback: ->(_) { }) # Fails harmlessly if already booted.
+    sh("xcrun", "simctl", "status_bar", device, "override",
+       "--time", "9:41", "--dataNetwork", "wifi", "--wifiMode", "active", "--wifiBars", "3",
+       "--cellularMode", "active", "--cellularBars", "4", "--batteryState", "charged", "--batteryLevel", "100")
+  end
+  sh("xcodebuild", "build-for-testing", "-quiet",
+     "-project", File.expand_path("../#{PROJECT}", __dir__),
+     "-scheme", "MuninScreenshots",
+     "-destination", "generic/platform=iOS Simulator",
+     "-derivedDataPath", SCREENSHOT_DERIVED_DATA)
+
+  capture_ios_screenshots(
+    devices: devices,
+    languages: languages,
+    only_testing: only_testing,
+    test_without_building: true,
+    derived_data_path: SCREENSHOT_DERIVED_DATA
+  )
+  copied = 0
+  Dir.glob(File.expand_path("snapshots/*/*.png", __dir__)).sort.each do |image|
+    file = File.basename(image)
+    device_name = SCREENSHOT_DEVICES.find { |name| file.start_with?("#{name}-") }
+    next unless device_name
+    # Only ScreenshotTests' names, such as 3-codes: snapshot's cache can hold other apps' images.
+    next unless file.delete_prefix("#{device_name}-").match?(/\A\d-[a-z]+\.png\z/)
+    device = device_name.include?("iPad") ? "ipad" : "iphone"
+    simulator_language = File.basename(File.dirname(image))
+    language = APP_STORE_LANGUAGES.fetch(simulator_language, simulator_language)
+    destination = File.join(APPSCREENS_INPUT, device, language)
+    FileUtils.mkdir_p(destination)
+    FileUtils.cp(image, File.join(destination, file.delete_prefix("#{device_name}-")))
+    copied += 1
+  end
+  UI.success("Copied #{copied} screenshots into #{APPSCREENS_INPUT}")
+  design_screenshots
+end
+
+desc "Downloads the App Store texts of the latest iOS version into fastlane/metadata. Run locally."
+desc "Overwrites what's in fastlane/metadata."
+lane :download_listing do
+  require "deliver"
+  require "deliver/setup"
+  options = FastlaneCore::Configuration.create(Deliver::Options.available_options, {
+    api_key: api_key,
+    app_identifier: APP_ID,
+    platform: "ios",
+    metadata_path: File.expand_path("metadata", __dir__)
+  })
+  Deliver::Runner.new(options)
+  app = Deliver.cache[:app]
+  version = app.get_latest_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+  Deliver::Setup.new.generate_metadata_files(app, version, options[:metadata_path], options)
+end
+
+desc "Uploads the App Store texts and screenshots of the project's version, for iOS and then macOS"
+desc "Texts come from fastlane/metadata, screenshots from AppScreens. Never submits for review. Run locally."
+desc "With screenshots:false, uploads only the texts and leaves the screenshots as they are."
+lane :listing do |options|
+  upload_screenshots = options[:screenshots].to_s != "false"
+  key = api_key
+  collect_screenshots if upload_screenshots
+  [%w[ios screenshots], %w[osx screenshots_mac]].each do |platform, screenshots|
+    deliver(
+      api_key: key,
+      app_identifier: APP_ID,
+      platform: platform,
+      app_version: base_setting("MARKETING_VERSION"),
+      metadata_path: File.expand_path("metadata", __dir__),
+      screenshots_path: File.expand_path(screenshots, __dir__),
+      overwrite_screenshots: upload_screenshots,
+      skip_screenshots: !upload_screenshots,
+      skip_binary_upload: true,
+      submit_for_review: false,
+      force: true,
+      run_precheck_before_submit: false
+    )
+  end
+end
+
 desc "Creates or updates the App Store certificates and profiles for iOS and macOS. Run locally once."
 lane :certificates do
   key = api_key
