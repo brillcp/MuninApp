@@ -10,7 +10,7 @@ def api_key
   app_store_connect_api_key(
     key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
     issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
-    key_filepath: ENV.fetch("APP_STORE_CONNECT_API_KEY_KEY_FILEPATH"),
+    key_filepath: File.expand_path(ENV.fetch("APP_STORE_CONNECT_API_KEY_KEY_FILEPATH"), __dir__),
     in_house: false
   )
 end
@@ -162,13 +162,20 @@ lane :screenshots do |options|
      "-destination", "generic/platform=iOS Simulator",
      "-derivedDataPath", SCREENSHOT_DERIVED_DATA)
 
-  capture_ios_screenshots(
-    devices: devices,
-    languages: languages,
-    only_testing: only_testing,
-    test_without_building: true,
-    derived_data_path: SCREENSHOT_DERIVED_DATA
-  )
+  # A failing test in one language shouldn't throw away the others: copy and design what was
+  # captured, then fail the lane.
+  capture_error = nil
+  begin
+    capture_ios_screenshots(
+      devices: devices,
+      languages: languages,
+      only_testing: only_testing,
+      test_without_building: true,
+      derived_data_path: SCREENSHOT_DERIVED_DATA
+    )
+  rescue => error
+    capture_error = error
+  end
   copied = 0
   Dir.glob(File.expand_path("snapshots/*/*.png", __dir__)).sort.each do |image|
     file = File.basename(image)
@@ -186,6 +193,7 @@ lane :screenshots do |options|
   end
   UI.success("Copied #{copied} screenshots into #{APPSCREENS_INPUT}")
   design_screenshots
+  raise capture_error if capture_error
 end
 
 desc "Downloads the App Store texts of the latest iOS version into fastlane/metadata. Run locally."

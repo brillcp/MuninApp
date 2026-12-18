@@ -71,7 +71,7 @@ private extension ScreenshotTests {
     }
 
     /// Launches the app as the test user in the language snapshot chose,
-    /// in landscape on iPad.
+    /// with an English keyboard, in landscape on iPad.
     ///
     /// - Parameter demo: The demo vault mode, such as `vault`, or `nil` for a first launch.
     /// - Returns: The launched app.
@@ -80,6 +80,9 @@ private extension ScreenshotTests {
         if isPad { XCUIDevice.shared.orientation = .landscapeLeft }
         let app = XCUIApplication()
         setupSnapshot(app)
+        // Without this, the keyboard follows the app's language, so typing the master password
+        // in Greek or Russian gives Greek or Cyrillic letters and the vault doesn't unlock.
+        app.launchArguments += ["-AppleKeyboards", #"("en_US@sw=QWERTY;hw=Automatic")"#]
         app.launchArguments += ["-testUser"]
         if let demo { app.launchArguments += ["-demoVault", demo] }
         app.launch()
