@@ -226,15 +226,20 @@ lane :listing do |options|
   key = api_key
   collect_screenshots if upload_screenshots
   [%w[ios screenshots], %w[osx screenshots_mac]].each do |platform, screenshots|
+    # No images for a platform (such as no Mac screenshots yet) keeps the ones already in
+    # App Store Connect instead of clearing them.
+    folder = File.expand_path(screenshots, __dir__)
+    replace_screenshots = upload_screenshots && Dir.glob(File.join(folder, "*", "*.png")).any?
+    UI.important("No #{platform} screenshots in #{screenshots}/; keeping the ones in App Store Connect") if upload_screenshots && !replace_screenshots
     deliver(
       api_key: key,
       app_identifier: APP_ID,
       platform: platform,
       app_version: base_setting("MARKETING_VERSION"),
       metadata_path: File.expand_path("metadata", __dir__),
-      screenshots_path: File.expand_path(screenshots, __dir__),
-      overwrite_screenshots: upload_screenshots,
-      skip_screenshots: !upload_screenshots,
+      screenshots_path: folder,
+      overwrite_screenshots: replace_screenshots,
+      skip_screenshots: !replace_screenshots,
       skip_binary_upload: true,
       submit_for_review: false,
       force: true,
