@@ -4,6 +4,8 @@ import SwiftUI
 ///
 /// Used in the compact layout: on iPhone, and on iPad in a narrow window.
 struct LockFullScreenLayout: View {
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
         Color.clear
             .safeAreaBar(edge: .bottom) {
@@ -15,13 +17,13 @@ struct LockFullScreenLayout: View {
             .background {
                 Color.clear
                     .overlay {
-                        Image(DesignKit.Asset.lockArtwork)
+                        Image(colorScheme == .light ? DesignKit.Asset.lockArtwork : DesignKit.Asset.lockArtworkDark)
                             .resizable()
                             .scaledToFill()
                     }
                     .clipped()
                     .ignoresSafeArea()
             }
-            .environment(\.colorScheme, .dark)
+//            .environment(\.colorScheme, .dark)
     }
 }

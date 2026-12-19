@@ -218,6 +218,7 @@ nonisolated enum DesignKit {
         static let appIconDark = "icon-dark-512"
         /// The raven artwork behind the lock screen.
         static let lockArtwork = "corpus"
+        static let lockArtworkDark = "corpus-dark-2"
         /// The raven silhouette in the Mac menu bar: a template image, sized
         /// for the menu bar (18 pt high) in the asset itself.
         static let menuBarIcon = "munin-silouette"
