@@ -312,6 +312,7 @@
 "codes.search.prompt" = "Leita í 2FA";
 "cards.delete.title" = "Eyða korti?";
 "cards.copyNumber" = "Afrita kortanúmer";
+"cards.copyCVV" = "Afrita öryggiskóða";
 "card.field.holder" = "Korthafi";
 "card.field.number" = "Kortanúmer";
 "card.field.expiry" = "Gildistími";

@@ -312,6 +312,7 @@
 "codes.search.prompt" = "Hae 2FA";
 "cards.delete.title" = "Poistetaanko kortti?";
 "cards.copyNumber" = "Kopioi kortin numero";
+"cards.copyCVV" = "Kopioi turvakoodi";
 "card.field.holder" = "Kortinhaltija";
 "card.field.number" = "Kortin numero";
 "card.field.expiry" = "Voimassaolo";

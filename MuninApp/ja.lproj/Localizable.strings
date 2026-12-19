@@ -312,6 +312,7 @@
 "codes.search.prompt" = "2FAを検索";
 "cards.delete.title" = "カードを削除しますか?";
 "cards.copyNumber" = "カード番号をコピー";
+"cards.copyCVV" = "セキュリティコードをコピー";
 "card.field.holder" = "カード名義人";
 "card.field.number" = "カード番号";
 "card.field.expiry" = "有効期限";

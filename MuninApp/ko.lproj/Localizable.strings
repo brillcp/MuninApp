@@ -312,6 +312,7 @@
 "codes.search.prompt" = "2FA 검색";
 "cards.delete.title" = "카드를 삭제하겠습니까?";
 "cards.copyNumber" = "카드 번호 복사";
+"cards.copyCVV" = "보안 코드 복사";
 "card.field.holder" = "카드 소유자";
 "card.field.number" = "카드 번호";
 "card.field.expiry" = "만료일";

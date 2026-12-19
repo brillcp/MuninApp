@@ -84,6 +84,8 @@ import SwiftUI
                 .environment(auth)
                 .environment(session)
                 .environment(vaultModel)
+                .environment(twoFactorModel)
+                .environment(cardsModel)
                 .tint(.accent)
                 .scrollEdgeEffectStyle(.soft, for: .top)
         }

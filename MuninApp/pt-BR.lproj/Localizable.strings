@@ -312,6 +312,7 @@
 "codes.search.prompt" = "Buscar 2FA";
 "cards.delete.title" = "Apagar cartão?";
 "cards.copyNumber" = "Copiar número do cartão";
+"cards.copyCVV" = "Copiar código de segurança";
 "card.field.holder" = "Titular";
 "card.field.number" = "Número do cartão";
 "card.field.expiry" = "Validade";

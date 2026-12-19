@@ -312,6 +312,7 @@
 "codes.search.prompt" = "Sök 2FA";
 "cards.delete.title" = "Radera kort?";
 "cards.copyNumber" = "Kopiera kortnummer";
+"cards.copyCVV" = "Kopiera säkerhetskod";
 "card.field.holder" = "Kortinnehavare";
 "card.field.number" = "Kortnummer";
 "card.field.expiry" = "Utgångsdatum";

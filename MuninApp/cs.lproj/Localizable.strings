@@ -312,6 +312,7 @@
 "codes.search.prompt" = "Hledat 2FA";
 "cards.delete.title" = "Smazat kartu?";
 "cards.copyNumber" = "Kopírovat číslo karty";
+"cards.copyCVV" = "Kopírovat bezpečnostní kód";
 "card.field.holder" = "Držitel karty";
 "card.field.number" = "Číslo karty";
 "card.field.expiry" = "Platnost";

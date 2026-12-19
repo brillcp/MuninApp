@@ -312,6 +312,7 @@
 "codes.search.prompt" = "搜索 2FA";
 "cards.delete.title" = "删除卡片？";
 "cards.copyNumber" = "拷贝卡号";
+"cards.copyCVV" = "拷贝安全码";
 "card.field.holder" = "持卡人";
 "card.field.number" = "卡号";
 "card.field.expiry" = "有效期";

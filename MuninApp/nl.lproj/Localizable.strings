@@ -312,6 +312,7 @@
 "codes.search.prompt" = "2FA zoeken";
 "cards.delete.title" = "Kaart verwijderen?";
 "cards.copyNumber" = "Kopieer kaartnummer";
+"cards.copyCVV" = "Kopieer beveiligingscode";
 "card.field.holder" = "Kaarthouder";
 "card.field.number" = "Kaartnummer";
 "card.field.expiry" = "Vervaldatum";

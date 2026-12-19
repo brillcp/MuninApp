@@ -312,6 +312,7 @@
 "codes.search.prompt" = "Поиск 2FA";
 "cards.delete.title" = "Удалить карту?";
 "cards.copyNumber" = "Скопировать номер карты";
+"cards.copyCVV" = "Скопировать код безопасности";
 "card.field.holder" = "Владелец карты";
 "card.field.number" = "Номер карты";
 "card.field.expiry" = "Срок действия";

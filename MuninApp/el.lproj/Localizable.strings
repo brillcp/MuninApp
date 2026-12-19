@@ -312,6 +312,7 @@
 "codes.search.prompt" = "Αναζήτηση 2FA";
 "cards.delete.title" = "Διαγραφή κάρτας;";
 "cards.copyNumber" = "Αντιγραφή αριθμού κάρτας";
+"cards.copyCVV" = "Αντιγραφή κωδικού ασφαλείας";
 "card.field.holder" = "Κάτοχος κάρτας";
 "card.field.number" = "Αριθμός κάρτας";
 "card.field.expiry" = "Ημερομηνία λήξης";

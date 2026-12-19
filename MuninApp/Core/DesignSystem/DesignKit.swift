@@ -136,6 +136,10 @@ nonisolated enum DesignKit {
         static let username = "person"
         /// A password (Mac menu bar copy).
         static let password = "key"
+        /// A card number (Mac menu bar copy).
+        static let cardNumber = "creditcard"
+        /// A card's security code (Mac menu bar copy).
+        static let securityCode = "creditcard.and.123"
         /// Scan a 2FA QR code.
         static let scanQRCode = "qrcode.viewfinder"
         /// Choose an image or screenshot with a QR code.

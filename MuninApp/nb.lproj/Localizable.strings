@@ -312,6 +312,7 @@
 "codes.search.prompt" = "Søk i 2FA";
 "cards.delete.title" = "Slette kortet?";
 "cards.copyNumber" = "Kopier kortnummer";
+"cards.copyCVV" = "Kopier sikkerhetskode";
 "card.field.holder" = "Kortinnehaver";
 "card.field.number" = "Kortnummer";
 "card.field.expiry" = "Utløpsdato";
