@@ -149,9 +149,10 @@ lane :screenshots do |options|
   only_testing = tests&.map { |test| "MuninUITests/ScreenshotTests/#{test}" }
   devices = tests && (tests - IPHONE_ONLY_SCREENSHOT_TESTS).empty? ? SCREENSHOT_DEVICES.reject { |name| name.include?("iPad") } : SCREENSHOT_DEVICES
 
-  # Once for the whole run, instead of once per language: the 9:41 status bar, and the build.
+  # Once for the whole run, instead of once per language: light mode, the 9:41 status bar, and the build.
   devices.each do |device|
     sh("xcrun", "simctl", "boot", device, error_callback: ->(_) { }) # Fails harmlessly if already booted.
+    sh("xcrun", "simctl", "ui", device, "appearance", "light")
     sh("xcrun", "simctl", "status_bar", device, "override",
        "--time", "9:41", "--dataNetwork", "wifi", "--wifiMode", "active", "--wifiBars", "3",
        "--cellularMode", "active", "--cellularBars", "4", "--batteryState", "charged", "--batteryLevel", "100")
