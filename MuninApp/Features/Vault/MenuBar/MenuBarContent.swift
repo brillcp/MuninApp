@@ -2,7 +2,8 @@
 import AppKit
 import SwiftUI
 
-/// The menu bar extra's content: a searchable list of passwords.
+/// The menu bar extra's content: a searchable list of passwords, most recently
+/// used first.
 ///
 /// Each row has Copy Username and Copy Password buttons. A copied password is
 /// cleared from the clipboard after a minute. While the vault is locked, the
@@ -105,10 +106,17 @@ private extension MenuBarContent {
         .padding(DesignKit.Spacing.Primitive.s12)
     }
 
-    /// Sorts the vault's items by name, filters them by name, username, or URL,
-    /// and stores the result in `filteredItems`.
+    /// Sorts the vault's items by when they were last used, most recent first,
+    /// filters them by name, username, or URL, and stores the result in `filteredItems`.
+    ///
+    /// An item counts as used when it's edited or its password is copied. Items
+    /// used at the same time are sorted by name.
     func updateFilteredItems() {
-        let sorted = vaultModel.items.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        let sorted = vaultModel.items.sorted {
+            $0.lastUpdated != $1.lastUpdated
+                ? $0.lastUpdated > $1.lastUpdated
+                : $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
+        }
         let trimmed = query.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else {
             filteredItems = sorted
