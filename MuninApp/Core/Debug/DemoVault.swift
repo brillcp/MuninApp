@@ -24,7 +24,8 @@ enum DemoVault {
     static let mode: Mode? = TestUser.isEnabled ? UserDefaults.standard.string(forKey: "demoVault").flatMap(Mode.init) : nil
 
     /// The demo vault's master password, which the UI tests type to unlock.
-    static let masterPassword = "Raven-42-Hugin"
+    /// Only digits and dashes, which type the same with every language's keyboard.
+    static let masterPassword = "4242-1717-9393"
 
     /// Key derivation with few rounds, so saving and unlocking the demo vault
     /// takes milliseconds instead of a second each.

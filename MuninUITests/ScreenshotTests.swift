@@ -4,12 +4,16 @@ import XCTest
 ///
 /// Each test launches the app as the test user with the demo vault (see
 /// `DemoVault` in the app) and saves screens under the names AppScreens
-/// expects, such as `3-codes`. The iPhone and iPad sets have different screens
-/// and names. Run them with `bundle exec fastlane screenshots`.
+/// expects, such as `3-codes`, numbered in App Store order. The iPad set stops
+/// at `4-cards`. Run them with `bundle exec fastlane screenshots`.
 @MainActor
 final class ScreenshotTests: XCTestCase {
-    /// The demo vault's master password.
-    private let masterPassword = "Raven-42-Hugin"
+    /// The demo vault's master password. Digits and dashes type the same with
+    /// every language's keyboard, which follows the app's language.
+    private let masterPassword = "4242-1717-9393"
+    /// The password typed while choosing a master password, which meets every
+    /// requirement. What's typed isn't checked, so the keyboard's letters don't matter.
+    private let newMasterPassword = "Raven-42-Hugin"
 
     /// The lock screen, then the vault, 2FA, and cards, in one launch. On iPad,
     /// the vault shows a password beside the list.
@@ -21,12 +25,8 @@ final class ScreenshotTests: XCTestCase {
 
         let passwordRow = app.descendants(matching: .any)["vault.row"].firstMatch
         XCTAssertTrue(passwordRow.waitForExistence(timeout: 30))
-        if isPad {
-            passwordRow.tap()
-            snapshot("2-vault")
-        } else {
-            snapshot("5-vault")
-        }
+        if isPad { passwordRow.tap() }
+        snapshot("2-vault")
 
         open("twoFactor", tabIndex: 1, in: app)
         let codeRow = app.descendants(matching: .any)["codes.row"].firstMatch
@@ -36,7 +36,7 @@ final class ScreenshotTests: XCTestCase {
 
         open("cards", tabIndex: 2, in: app)
         XCTAssertTrue(app.staticTexts["Everyday Visa"].waitForExistence(timeout: 30))
-        snapshot(isPad ? "4-cards" : "6-cards")
+        snapshot("4-cards")
     }
 
     /// Choosing a master password during onboarding, with every requirement met.
@@ -46,11 +46,11 @@ final class ScreenshotTests: XCTestCase {
         let getStarted = app.buttons["welcome.getStarted"]
         XCTAssertTrue(getStarted.waitForExistence(timeout: 30))
         getStarted.tap()
-        type(masterPassword, into: app.secureTextFields["masterPassword.field"])
-        type(masterPassword, into: app.secureTextFields["masterPassword.confirm"])
+        type(newMasterPassword, into: app.secureTextFields["masterPassword.field"])
+        type(newMasterPassword, into: app.secureTextFields["masterPassword.confirm"])
         app.scrollViews["masterPassword.form"].swipeDown()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 10))
-        snapshot("4-encrypted")
+        snapshot("5-encrypted")
     }
 
     /// The confirmation before importing the demo vault into an empty one.
@@ -60,7 +60,7 @@ final class ScreenshotTests: XCTestCase {
         unlock(app)
         let message = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "22")).firstMatch
         XCTAssertTrue(message.waitForExistence(timeout: 30))
-        snapshot("7-import")
+        snapshot("6-import")
     }
 }
 
@@ -71,7 +71,7 @@ private extension ScreenshotTests {
     }
 
     /// Launches the app as the test user in the language snapshot chose,
-    /// with an English keyboard, in landscape on iPad.
+    /// in landscape on iPad.
     ///
     /// - Parameter demo: The demo vault mode, such as `vault`, or `nil` for a first launch.
     /// - Returns: The launched app.
@@ -80,9 +80,6 @@ private extension ScreenshotTests {
         if isPad { XCUIDevice.shared.orientation = .landscapeLeft }
         let app = XCUIApplication()
         setupSnapshot(app)
-        // Without this, the keyboard follows the app's language, so typing the master password
-        // in Greek or Russian gives Greek or Cyrillic letters and the vault doesn't unlock.
-        app.launchArguments += ["-AppleKeyboards", #"("en_US@sw=QWERTY;hw=Automatic")"#]
         app.launchArguments += ["-testUser"]
         if let demo { app.launchArguments += ["-demoVault", demo] }
         app.launch()
