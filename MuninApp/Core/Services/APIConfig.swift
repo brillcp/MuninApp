@@ -4,7 +4,8 @@ import Foundation
 ///
 /// The values come from the build settings in `Config/Base.xcconfig` and reach
 /// the app through the `Info.plist` keys `MuninAPIHost`, `SupabaseHost`, and `SupabasePublishableKey`.
-enum APIConfig {
+/// They're constants, so any actor can read them, such as ``AuthTokenProvider``.
+nonisolated enum APIConfig {
     /// The base URL of the Munin API.
     ///
     /// A local server, such as `localhost:8080` in Debug builds, is reached
@@ -30,7 +31,7 @@ enum APIConfig {
     static var isAnonKeyConfigured: Bool { !anonKey.isEmpty && !anonKey.hasPrefix("PASTE_") }
 }
 
-private extension APIConfig {
+nonisolated private extension APIConfig {
     /// Returns the string for an `Info.plist` key, or an empty string if the key is missing.
     static func infoValue(_ key: String) -> String {
         Bundle.main.object(forInfoDictionaryKey: key) as? String ?? ""

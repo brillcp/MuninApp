@@ -2,7 +2,7 @@ import Foundation
 import Networking
 
 /// Endpoints relative to the authentication base URL (`/auth/v1`).
-enum AuthEndpoint: EndpointType {
+nonisolated enum AuthEndpoint: EndpointType {
     /// The token endpoint, used for both identity token and refresh token grants.
     case token
 
@@ -14,7 +14,7 @@ enum AuthEndpoint: EndpointType {
 }
 
 /// A request that exchanges a Sign in with Apple identity token for a session.
-struct AppleIDTokenRequest: Requestable {
+nonisolated struct AppleIDTokenRequest: Requestable {
     /// The identity token from Apple, as a JWT.
     let idToken: String
     /// The raw nonce whose SHA-256 hash was sent to Apple.
@@ -30,7 +30,7 @@ struct AppleIDTokenRequest: Requestable {
 }
 
 /// A request that exchanges a refresh token for a new session.
-struct RefreshTokenRequest: Requestable {
+nonisolated struct RefreshTokenRequest: Requestable {
     /// The refresh token from the current session.
     let refreshToken: String
 

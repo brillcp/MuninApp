@@ -1,8 +1,8 @@
 import Foundation
 import Networking
 
-/// Classification of server and authentication errors.
-extension Error {
+/// Classification of server and authentication errors, usable from any actor.
+nonisolated extension Error {
     /// A Boolean value that indicates whether the session can't be reused
     /// because the token is missing or a refresh was rejected.
     ///

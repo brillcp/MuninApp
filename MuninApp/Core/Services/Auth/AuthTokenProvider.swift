@@ -10,10 +10,11 @@ import Synchronization
 /// the stored refresh token. Tokens persist in a ``SessionStore``, the
 /// Keychain by default.
 ///
-/// The network services read ``token`` from their own actors, so the tokens
-/// are kept behind a lock and the `TokenProvidable` methods aren't tied to the
-/// main actor.
-final class AuthTokenProvider: nonisolated TokenProvidable {
+/// The network services read ``token`` from their own actors, so the class is
+/// `nonisolated` and `Sendable`, as `TokenProvidable` requires: the tokens and
+/// the in-flight refresh are kept behind locks, and every other property is a
+/// constant.
+nonisolated final class AuthTokenProvider: TokenProvidable {
     /// The session's tokens.
     nonisolated fileprivate struct Tokens {
         /// The current access token (JWT).
@@ -36,11 +37,11 @@ final class AuthTokenProvider: nonisolated TokenProvidable {
     /// in-flight request doesn't race the expiration.
     private let refreshLeeway: TimeInterval = 30
 
-    /// The in-flight refresh, shared by concurrent callers.
+    /// The in-flight refresh, shared by concurrent callers, behind a lock.
     ///
     /// The auth server rotates the refresh token on every exchange, so
     /// parallel refreshes would invalidate each other.
-    private var inflightRefresh: Task<Void, Error>?
+    private let inflightRefresh = Mutex<Task<Void, Error>?>(nil)
 
     /// The service that sends requests to the auth server.
     private let authService: Network.Service
@@ -61,9 +62,9 @@ final class AuthTokenProvider: nonisolated TokenProvidable {
     }
 }
 
-extension AuthTokenProvider {
+nonisolated extension AuthTokenProvider {
     /// The current access token, or `.missing` when signed out.
-    nonisolated var token: Result<String, TokenProvidableError> {
+    var token: Result<String, TokenProvidableError> {
         guard let access = tokens.withLock({ $0.access }) else { return .failure(.missing) }
         return .success(access)
     }
@@ -72,12 +73,12 @@ extension AuthTokenProvider {
     var hasSession: Bool { tokens.withLock { $0.refresh != nil } }
 
     /// Replaces the cached access token (`TokenProvidable` requirement).
-    nonisolated func setToken(_ token: String) {
+    func setToken(_ token: String) {
         tokens.withLock { $0.access = token }
     }
 
     /// Clears the session from memory and the store.
-    nonisolated func reset() {
+    func reset() {
         tokens.withLock { $0 = Tokens() }
         store.deleteTokens()
     }
@@ -112,7 +113,7 @@ extension AuthTokenProvider {
     }
 }
 
-private extension AuthTokenProvider {
+nonisolated private extension AuthTokenProvider {
     /// A Boolean value that indicates whether the cached access token remains
     /// valid for longer than `refreshLeeway`.
     var isFresh: Bool {
@@ -128,7 +129,7 @@ private extension AuthTokenProvider {
     }
 
     /// Returns the tokens saved in a store.
-    nonisolated static func storedTokens(in store: any SessionStore) -> Tokens {
+    static func storedTokens(in store: any SessionStore) -> Tokens {
         let access = store.loadAccessToken()
         return Tokens(access: access, refresh: store.loadRefreshToken(), expiresAt: access.flatMap(expiry(of:)))
     }
@@ -136,7 +137,7 @@ private extension AuthTokenProvider {
     /// Returns the expiration date from a token's `exp` claim.
     ///
     /// This method doesn't verify the token; the server does.
-    nonisolated static func expiry(of token: String) -> Date? {
+    static func expiry(of token: String) -> Date? {
         let parts = token.split(separator: ".")
         guard parts.count == 3 else { return nil }
         var base64 = parts[1].replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
@@ -159,13 +160,13 @@ private extension AuthTokenProvider {
 
     /// Coalesces concurrent refresh attempts into a single task.
     func refreshShared() async throws {
-        if let inflight = inflightRefresh {
-            try await inflight.value
-            return
+        let task = inflightRefresh.withLock { current in
+            if let current { return current }
+            let task = Task { try await refreshTokenIfPossible() }
+            current = task
+            return task
         }
-        let task = Task { try await refreshTokenIfPossible() }
-        inflightRefresh = task
-        defer { inflightRefresh = nil }
+        defer { inflightRefresh.withLock { if $0 == task { $0 = nil } } }
         try await task.value
     }
 
