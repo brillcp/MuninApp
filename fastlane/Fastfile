@@ -142,12 +142,16 @@ desc "copies them into fastlane/appscreens and makes the App Store images with A
 desc "build/appscreens. Upload them with the listing lane."
 desc "With languages:en-US,sv, captures only those languages. With tests:testMasterPassword, runs only"
 desc "those ScreenshotTests tests, on the iPhone only if they're iPhone-only; the other screenshots"
-desc "stay as they are."
+desc "stay as they are. With devices:iPad26, captures only on that simulator (iOS26 or iPad26)."
 lane :screenshots do |options|
   languages = options[:languages]&.split(",")
   tests = options[:tests]&.split(",")
   only_testing = tests&.map { |test| "MuninUITests/ScreenshotTests/#{test}" }
-  devices = tests && (tests - IPHONE_ONLY_SCREENSHOT_TESTS).empty? ? SCREENSHOT_DEVICES.reject { |name| name.include?("iPad") } : SCREENSHOT_DEVICES
+  devices = options[:devices]&.split(",") || SCREENSHOT_DEVICES
+  unknown = devices - SCREENSHOT_DEVICES
+  UI.user_error!("Unknown devices: #{unknown.join(', ')}. Use #{SCREENSHOT_DEVICES.join(' or ')}.") unless unknown.empty?
+  devices = devices.reject { |name| name.include?("iPad") } if tests && (tests - IPHONE_ONLY_SCREENSHOT_TESTS).empty?
+  UI.user_error!("Nothing to capture: those tests are iPhone-only.") if devices.empty?
 
   # Once for the whole run, instead of once per language: light mode, the 9:41 status bar, and the build.
   devices.each do |device|
