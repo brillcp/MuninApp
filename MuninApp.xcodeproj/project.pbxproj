@@ -944,7 +944,7 @@
 			repositoryURL = "https://github.com/brillcp/networking";
 			requirement = {
 				kind = upToNextMinorVersion;
-				minimumVersion = 0.10.3;
+				minimumVersion = 0.10.4;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
