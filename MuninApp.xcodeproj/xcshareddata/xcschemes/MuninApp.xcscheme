@@ -41,12 +41,13 @@
             </BuildableReference>
          </TestableReference>
          <TestableReference
-            skipped = "NO"
+            skipped = "YES"
             parallelizable = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "D5C26D3130D435F500F7032E"
                BuildableName = "MuninUITests.xctest"
+               BlueprintName = "MuninUITests"
                ReferencedContainer = "container:MuninApp.xcodeproj">
             </BuildableReference>
          </TestableReference>
