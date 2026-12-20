@@ -20,6 +20,7 @@ struct MenuBarContent: View {
 
     var body: some View {
         VStack(spacing: DesignKit.Spacing.Primitive.s0) {
+            MenuBarHeader()
             if session.state == .unlocked {
                 Picker(selection: $section) {
                     ForEach(Section.allCases) { section in
@@ -47,7 +48,7 @@ struct MenuBarContent: View {
             Divider()
             footer
         }
-        .frame(width: 320, height: 420)
+        .frame(width: 360, height: 580)
         .tint(.primary)
     }
 }

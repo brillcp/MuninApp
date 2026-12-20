@@ -221,8 +221,13 @@ end
 desc "Uploads the App Store texts and screenshots of the project's version, for iOS and then macOS"
 desc "Texts come from fastlane/metadata, screenshots from AppScreens. Never submits for review. Run locally."
 desc "With screenshots:false, uploads only the texts and leaves the screenshots as they are."
+desc "With changed:true, uploads only the screenshots that changed, such as a retaken 1-lock."
 lane :listing do |options|
   upload_screenshots = options[:screenshots].to_s != "false"
+  # changed:true uploads only the screenshots that differ from App Store Connect's (by checksum)
+  # instead of deleting and uploading them all. deliver's sync is a beta feature behind this variable.
+  only_changed = options[:changed].to_s == "true"
+  ENV["FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS"] = "true" if only_changed
   key = api_key
   collect_screenshots if upload_screenshots
   [%w[ios screenshots], %w[osx screenshots_mac]].each do |platform, screenshots|
@@ -238,7 +243,8 @@ lane :listing do |options|
       app_version: base_setting("MARKETING_VERSION"),
       metadata_path: File.expand_path("metadata", __dir__),
       screenshots_path: folder,
-      overwrite_screenshots: replace_screenshots,
+      overwrite_screenshots: replace_screenshots && !only_changed,
+      sync_screenshots: replace_screenshots && only_changed,
       skip_screenshots: !replace_screenshots,
       skip_binary_upload: true,
       submit_for_review: false,

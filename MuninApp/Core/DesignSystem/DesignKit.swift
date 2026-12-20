@@ -222,5 +222,9 @@ nonisolated enum DesignKit {
         /// The raven silhouette in the Mac menu bar: a template image, sized
         /// for the menu bar (18 pt high) in the asset itself.
         static let menuBarIcon = "munin-silouette"
+        /// The artwork at the top of the Mac menu bar's panel.
+        static let menuBarHeader = "header"
+        /// The menu bar header's dark variant.
+        static let menuBarHeaderDark = "header-dark"
     }
 }
