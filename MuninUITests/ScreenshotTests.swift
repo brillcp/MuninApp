@@ -15,12 +15,17 @@ final class ScreenshotTests: XCTestCase {
     /// requirement. What's typed isn't checked, so the keyboard's letters don't matter.
     private let newMasterPassword = "Raven-42-Hugin"
 
-    /// The lock screen, then the vault, 2FA, and cards, in one launch. On iPad,
-    /// the vault shows a password beside the list.
-    func testMainScreens() {
+    /// The lock screen, on its own so it can be retaken alone with `tests:testLock`.
+    func testLock() {
         let app = launch(demo: "vault")
         XCTAssertTrue(app.buttons["lock.useMasterPassword"].waitForExistence(timeout: 30))
         snapshot("1-lock")
+    }
+
+    /// The vault, 2FA, and cards, in one launch. On iPad, the vault shows a
+    /// password beside the list.
+    func testMainScreens() {
+        let app = launch(demo: "vault")
         unlock(app)
 
         let passwordRow = app.descendants(matching: .any)["vault.row"].firstMatch
