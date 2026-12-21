@@ -29,9 +29,8 @@ struct MenuBarPasswordList: View {
                 onCopyUsername: { copyUsername(item) },
                 onCopyPassword: { copyPassword(item) }
             )
-            .listRowSeparatorTint(.secondary)
         }
-        .listStyle(.sidebar)
+        .listStyle(.plain)
         .overlay {
             if !vaultModel.hasLoaded {
                 AccentSpinner(size: DesignKit.Spacing.Primitive.s24)

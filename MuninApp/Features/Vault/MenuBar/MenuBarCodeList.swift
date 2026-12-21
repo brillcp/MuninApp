@@ -17,9 +17,8 @@ struct MenuBarCodeList: View {
     var body: some View {
         List(filteredItems) { item in
             TwoFactorRow(account: item.account, clock: clock)
-                .listRowSeparatorTint(.secondary)
         }
-        .listStyle(.sidebar)
+        .listStyle(.plain)
         .overlay {
             if !codesModel.hasLoaded {
                 AccentSpinner(size: DesignKit.Spacing.Primitive.s24)

@@ -23,9 +23,8 @@ struct MenuBarCardList: View {
                 onCopyNumber: { copy(.number, of: item) },
                 onCopyCVV: { copy(.cvv, of: item) }
             )
-            .listRowSeparatorTint(.secondary)
         }
-        .listStyle(.sidebar)
+        .listStyle(.plain)
         .overlay {
             if !cardsModel.hasLoaded {
                 AccentSpinner(size: DesignKit.Spacing.Primitive.s24)

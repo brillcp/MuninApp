@@ -42,13 +42,13 @@ struct MenuBarContent: View {
                 case .cards: MenuBarCardList(query: query)
                 }
             } else {
-                ContentUnavailableView("lock.title", systemImage: DesignKit.Icon.lock)
-                    .frame(maxHeight: .infinity)
+                MenuBarLockedState()
             }
             Divider()
             footer
         }
         .frame(width: 360, height: 580)
+        .containerBackground(Color(nsColor: .windowBackgroundColor), for: .window)
         .tint(.primary)
     }
 }
