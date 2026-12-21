@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Λογαριασμοί 2FA Munin";
 "settings.locked" = "Ξεκλειδώστε το Munin για να αλλάξετε τις ρυθμίσεις ασφάλειας.";
 "settings.privacyPolicy" = "Πολιτική απορρήτου";
+"settings.rateApp" = "Βαθμολογήστε το Munin";
 "settings.security" = "Ασφάλεια";
 "settings.subscription" = "Συνδρομή";
 "settings.subscription.active" = "Ενεργή";

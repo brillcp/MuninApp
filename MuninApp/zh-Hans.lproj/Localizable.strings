@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Munin 2FA 账户";
 "settings.locked" = "请解锁 Munin 以更改安全设置。";
 "settings.privacyPolicy" = "隐私政策";
+"settings.rateApp" = "给 Munin 评分";
 "settings.security" = "安全";
 "settings.subscription" = "订阅";
 "settings.subscription.active" = "有效";

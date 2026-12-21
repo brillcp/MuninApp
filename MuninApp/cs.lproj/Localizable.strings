@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Účty 2FA Munin";
 "settings.locked" = "Chcete-li změnit nastavení zabezpečení, odemkněte Munin.";
 "settings.privacyPolicy" = "Zásady ochrany soukromí";
+"settings.rateApp" = "Ohodnotit Munin";
 "settings.security" = "Zabezpečení";
 "settings.subscription" = "Předplatné";
 "settings.subscription.active" = "Aktivní";

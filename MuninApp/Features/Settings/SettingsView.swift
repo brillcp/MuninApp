@@ -115,6 +115,9 @@ struct SettingsView: View {
             }
 
             Section("settings.about") {
+                Link(destination: AppLinks.writeReview) {
+                    Label("settings.rateApp", systemImage: DesignKit.Icon.rateApp)
+                }
                 Link(destination: AppLinks.privacyPolicy) {
                     Label("settings.privacyPolicy", systemImage: DesignKit.Icon.privacyPolicy)
                 }

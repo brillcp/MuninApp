@@ -190,6 +190,8 @@ nonisolated enum DesignKit {
         static let deleteAccount = "xmark.octagon.fill"
         /// The privacy policy.
         static let privacyPolicy = "hand.raised"
+        /// Rate the app on the App Store.
+        static let rateApp = "star.bubble"
         /// The terms of use.
         static let termsOfUse = "doc.text"
 

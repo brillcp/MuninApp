@@ -27,6 +27,10 @@ import SwiftUI
     @State private var autoFill = AutoFillSetup()
     /// The App Store update check, run once at launch.
     @State private var updateChecker = AppUpdateChecker()
+    /// When to ask for an App Store rating, counted from copies.
+    @State private var reviewPrompt: ReviewPrompt
+    /// The clipboard every copy goes through, counting uses for the rating prompt.
+    private let clipboard: any Clipboard
 
     /// Creates the shared models and, on macOS, applies the AppKit color
     /// overrides for table selection and accent.
@@ -41,11 +45,15 @@ import SwiftUI
         Self.startDemoVault(auth: auth)
         let session = VaultSession(api: api, user: auth, biometricsAvailable: Self.biometricsAvailable)
         let subscriptions = SubscriptionManager(api: api, user: auth)
+        let reviewPrompt = ReviewPrompt()
+        let clipboard = ReviewCountingClipboard(base: SystemClipboard(), reviewPrompt: reviewPrompt)
+        _reviewPrompt = State(initialValue: reviewPrompt)
+        self.clipboard = clipboard
         _auth = State(initialValue: auth)
         _session = State(initialValue: session)
-        _vaultModel = State(initialValue: VaultViewModel(session: session, api: api, user: auth))
+        _vaultModel = State(initialValue: VaultViewModel(session: session, api: api, user: auth, clipboard: clipboard))
         _twoFactorModel = State(initialValue: TwoFactorViewModel(session: session, api: api, user: auth))
-        _cardsModel = State(initialValue: CardsViewModel(session: session, api: api, user: auth))
+        _cardsModel = State(initialValue: CardsViewModel(session: session, api: api, user: auth, clipboard: clipboard))
         _subscriptions = State(initialValue: subscriptions)
         _gate = State(initialValue: ProAccessGate(user: auth, session: session, subscriptions: subscriptions))
         _settingsModel = State(initialValue: SettingsViewModel(api: api, auth: auth, session: session, subscriptions: subscriptions))
@@ -81,6 +89,7 @@ import SwiftUI
 
         MenuBarExtra("main.window.title", image: DesignKit.Asset.menuBarIcon) {
             MenuBarContent()
+                .environment(\.clipboard, clipboard)
                 .environment(auth)
                 .environment(session)
                 .environment(vaultModel)
@@ -111,6 +120,7 @@ import SwiftUI
     /// countdown gauge.
     private var root: some View {
         ContentView()
+            .requestsReview()
             .environment(auth)
             .environment(session)
             .environment(vaultModel)
@@ -123,6 +133,8 @@ import SwiftUI
             .environment(settingsModel)
             .environment(autoFill)
             .environment(updateChecker)
+            .environment(reviewPrompt)
+            .environment(\.clipboard, clipboard)
             .tint(.accent)
             .scrollEdgeEffectStyle(.soft, for: .top)
     }

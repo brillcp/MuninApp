@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Contas 2FA do Munin";
 "settings.locked" = "Desbloqueie o Munin para alterar os ajustes de segurança.";
 "settings.privacyPolicy" = "Política de Privacidade";
+"settings.rateApp" = "Avaliar o Munin";
 "settings.security" = "Segurança";
 "settings.subscription" = "Assinatura";
 "settings.subscription.active" = "Ativa";

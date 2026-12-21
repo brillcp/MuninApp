@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Munin 2FA アカウント";
 "settings.locked" = "セキュリティ設定を変更するには Munin のロックを解除してください。";
 "settings.privacyPolicy" = "プライバシーポリシー";
+"settings.rateApp" = "Muninを評価";
 "settings.security" = "セキュリティ";
 "settings.subscription" = "サブスクリプション";
 "settings.subscription.active" = "有効";

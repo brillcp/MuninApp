@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Облікові записи 2FA Munin";
 "settings.locked" = "Розблокуйте Munin, щоб змінити параметри безпеки.";
 "settings.privacyPolicy" = "Політика конфіденційності";
+"settings.rateApp" = "Оцінити Munin";
 "settings.security" = "Безпека";
 "settings.subscription" = "Підписка";
 "settings.subscription.active" = "Активна";

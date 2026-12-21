@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Munin 2FA-tilit";
 "settings.locked" = "Avaa Munin muuttaaksesi suojausasetuksia.";
 "settings.privacyPolicy" = "Tietosuojakäytäntö";
+"settings.rateApp" = "Arvioi Munin";
 "settings.security" = "Suojaus";
 "settings.subscription" = "Tilaus";
 "settings.subscription.active" = "Aktiivinen";

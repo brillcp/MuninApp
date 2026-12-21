@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Munin 2FA-aðgangar";
 "settings.locked" = "Taktu Munin úr lás til að breyta öryggisstillingum.";
 "settings.privacyPolicy" = "Persónuverndarstefna";
+"settings.rateApp" = "Gefa Munin einkunn";
 "settings.security" = "Öryggi";
 "settings.subscription" = "Áskrift";
 "settings.subscription.active" = "Virk";

@@ -224,6 +224,7 @@
 "settings.export.twoFactor.filename" = "Munin 2FA-kontoer";
 "settings.locked" = "Lås opp Munin for å endre sikkerhetsinnstillingene.";
 "settings.privacyPolicy" = "Personvernerklæring";
+"settings.rateApp" = "Vurder Munin";
 "settings.security" = "Sikkerhet";
 "settings.subscription" = "Abonnement";
 "settings.subscription.active" = "Aktivt";
