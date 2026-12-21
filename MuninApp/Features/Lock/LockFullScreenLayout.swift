@@ -24,6 +24,5 @@ struct LockFullScreenLayout: View {
                     .clipped()
                     .ignoresSafeArea()
             }
-//            .environment(\.colorScheme, .dark)
     }
 }
