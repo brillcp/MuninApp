@@ -13,13 +13,7 @@ struct MenuBarLockedState: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        ContentUnavailableView {
-            Label("lock.title", systemImage: DesignKit.Icon.lock)
-        } description: {
-            if let message = session.errorMessage {
-                Text(message)
-            }
-        } actions: {
+        Group {
             if session.offersBiometricUnlock {
                 PrimaryButton(
                     session.usesFaceID ? "settings.biometrics.face" : "settings.biometrics.touch",

@@ -48,7 +48,7 @@ struct MenuBarContent: View {
             footer
         }
         .frame(width: 360, height: 580)
-        .containerBackground(Color(nsColor: .windowBackgroundColor), for: .window)
+        .background(Color(nsColor: .windowBackgroundColor).ignoresSafeArea())
         .tint(.primary)
     }
 }
