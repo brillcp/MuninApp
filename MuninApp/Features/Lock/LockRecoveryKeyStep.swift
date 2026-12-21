@@ -31,7 +31,6 @@ struct LockRecoveryKeyStep: View {
                 .font(.body.monospaced())
                 .autocorrectionDisabled()
                 .textInput(.verbatim)
-                .environment(\.colorScheme, .light)
 
             PrimaryButton("lock.recovery.continue") { session.unlock(recoveryKey: recoveryKey) }
                 .disabled(recoveryKey.isEmpty)

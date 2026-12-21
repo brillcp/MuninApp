@@ -40,7 +40,6 @@ struct LockMasterPasswordStep: View {
                     .textFieldStyle(.roundedBorder)
                     .textInput(.password)
                     .onSubmit(unlock)
-                    .environment(\.colorScheme, .light)
                     .accessibilityIdentifier("lock.masterPassword")
 
                 if usesForgotPasswordIcon {
