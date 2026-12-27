@@ -3,7 +3,7 @@ import SwiftUI
 /// The root view of the unlocked app, with a sidebar on macOS and iPad and a
 /// tab bar on iPhone.
 ///
-/// The main section holds the vault, 2FA, and cards tabs, each with its own
+/// The main section holds the vault, 2FA, cards, and passkeys tabs, each with its own
 /// search field. On iOS, Settings is a tab too; on macOS, the sidebar is a
 /// fixed ``MainSidebar``, and Settings is a separate window opened from the
 /// user's initials at its bottom.
@@ -24,8 +24,10 @@ struct MainView: View {
     @Environment(TwoFactorViewModel.self) private var twoFactorModel
     /// The cards model, whose save failures show an alert here.
     @Environment(CardsViewModel.self) private var cardsModel
+    /// The passkeys model, whose delete failures show an alert here.
+    @Environment(PasskeysViewModel.self) private var passkeysModel
 
-    /// The selected section, which ⌘1, ⌘2, and ⌘3 also change on macOS.
+    /// The selected section, which ⌘1 to ⌘4 also change on macOS.
     @State private var selection: Section = .vault
     /// Accounts from a 2FA setup link, awaiting confirmation.
     @State private var linkedAccounts: LinkedAccounts?
@@ -39,10 +41,12 @@ struct MainView: View {
         @Bindable var subscriptions = subscriptions
         @Bindable var vaultModel = vaultModel
         @Bindable var cardsModel = cardsModel
+        @Bindable var passkeysModel = passkeysModel
         @Bindable var autoFill = autoFill
         @Bindable var gate = gate
         sections
             .task(id: session.state == .unlocked, startSubscriptions)
+            .task(id: session.state == .unlocked, loadPasskeys)
             .sheet(isPresented: $subscriptions.isPaywallPresented) {
                 PaywallView()
             }
@@ -59,6 +63,11 @@ struct MainView: View {
                 Text(message)
             }
             .alert("vault.saveFailed.title", item: $cardsModel.failureMessage) { _ in
+                Button("global.done") {}
+            } message: { message in
+                Text(message)
+            }
+            .alert("vault.saveFailed.title", item: $passkeysModel.failureMessage) { _ in
                 Button("global.done") {}
             } message: { message in
                 Text(message)
@@ -92,6 +101,8 @@ extension MainView {
         case twoFactor
         /// The stored cards.
         case cards
+        /// The passkeys.
+        case passkeys
         /// Settings, on iOS.
         case settings
     }
@@ -128,6 +139,12 @@ private extension MainView {
                     SidebarTabLabel(title: "main.tab.codes", systemImage: DesignKit.Icon.twoFactor, isSelected: selection == .twoFactor)
                         .accessibilityIdentifier("section.twoFactor")
                 }
+                Tab(value: Section.passkeys) {
+                    PasskeysView(viewModel: passkeysModel)
+                } label: {
+                    SidebarTabLabel(title: "main.tab.passkeys", systemImage: DesignKit.Icon.passkeys, isSelected: selection == .passkeys)
+                        .accessibilityIdentifier("section.passkeys")
+                }
                 Tab(value: Section.cards) {
                     CardsView(viewModel: cardsModel)
                 } label: {
@@ -155,6 +172,8 @@ private extension MainView {
             TwoFactorView(viewModel: twoFactorModel)
         case .cards:
             CardsView(viewModel: cardsModel)
+        case .passkeys:
+            PasskeysView(viewModel: passkeysModel)
         default:
             VaultView(viewModel: vaultModel, twoFactorModel: twoFactorModel)
         }
@@ -166,6 +185,13 @@ private extension MainView {
     func startSubscriptions() async {
         guard session.state == .unlocked else { return }
         await subscriptions.start()
+    }
+
+    /// Loads the passkeys once the vault is unlocked, so their AutoFill
+    /// suggestions are kept with the passwords' before the Passkeys tab opens.
+    func loadPasskeys() async {
+        guard session.state == .unlocked else { return }
+        await passkeysModel.refresh()
     }
 
     /// A Boolean value that indicates whether the AutoFill guide can open by

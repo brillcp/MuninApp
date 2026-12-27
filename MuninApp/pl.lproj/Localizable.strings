@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Włącz autouzupełnianie";
 "autofill.decryptFailed" = "Nie można odszyfrować tego hasła.";
 "autofill.locked" = "Munin jest zablokowany";
+"autofill.passkeys" = "Klucze dostępu";
 "autofill.search" = "Szukaj";
 "autofill.signIn" = "Otwórz Munin i zaloguj się, aby używać autouzupełniania.";
 "autofill.suggested" = "Sugerowane";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Zaloguj się przez Apple, aby zapisać sejf i używać go na wszystkich swoich urządzeniach.";
 "onboarding.vaultExists" = "To konto Apple ma już sejf. Odblokuj go jego hasłem głównym.";
 "onboarding.saveFailed" = "Nie udało się zapisać sejfu na tym urządzeniu. Spróbuj ponownie.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Klucze dostępu";
+"passkeys.title" = "Klucze dostępu";
+"passkeys.search.prompt" = "Szukaj kluczy dostępu";
+"passkeys.empty.title" = "Brak kluczy dostępu";
+"passkeys.empty.message" = "Tutaj pojawiają się klucze dostępu zapisane w Munin na stronach i w aplikacjach.";
+"passkeys.delete.title" = "Usunąć klucz dostępu?";
+"passkeys.delete.message" = "Nie zalogujesz się już do %@ za pomocą tego klucza dostępu. Strona nadal pokazuje go w ustawieniach Twojego konta, dopóki go tam nie usuniesz.";
+"passkeys.field.created" = "Utworzono";
+"passkeys.field.lastUsed" = "Ostatnio używany";

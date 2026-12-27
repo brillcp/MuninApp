@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Ativar Preenchimento Automático";
 "autofill.decryptFailed" = "Não foi possível descriptografar esta senha.";
 "autofill.locked" = "O Munin está bloqueado";
+"autofill.passkeys" = "Chaves-senha";
 "autofill.search" = "Buscar";
 "autofill.signIn" = "Abra o Munin e inicie sessão para usar o Preenchimento Automático.";
 "autofill.suggested" = "Sugestões";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Inicie sessão com a Apple para salvar seu cofre e usá-lo em todos os seus dispositivos.";
 "onboarding.vaultExists" = "Esta Conta Apple já tem um cofre. Desbloqueie-o com a senha mestra dele.";
 "onboarding.saveFailed" = "Não foi possível salvar o cofre neste dispositivo. Tente novamente.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Chaves-senha";
+"passkeys.title" = "Chaves-senha";
+"passkeys.search.prompt" = "Buscar chaves-senha";
+"passkeys.empty.title" = "Nenhuma chave-senha";
+"passkeys.empty.message" = "As chaves-senha que você salva com o Munin em sites e apps aparecem aqui.";
+"passkeys.delete.title" = "Apagar chave-senha?";
+"passkeys.delete.message" = "Você não poderá mais iniciar sessão em %@ com esta chave-senha. O site continua mostrando-a nos ajustes da sua conta até você removê-la lá.";
+"passkeys.field.created" = "Criada";
+"passkeys.field.lastUsed" = "Último uso";

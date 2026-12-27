@@ -27,6 +27,38 @@ final class CredentialProviderViewController: ASCredentialProviderViewController
         show(AutoFillModel(mode: .passwords, serviceIdentifiers: serviceIdentifiers, api: api, handler: self))
     }
 
+    /// Shows the site's passkeys and the password list, for a login field on a
+    /// site that also accepts passkeys.
+    override func prepareCredentialList(
+        for serviceIdentifiers: [ASCredentialServiceIdentifier],
+        requestParameters: ASPasskeyCredentialRequestParameters
+    ) {
+        let request = AutoFillModel.PasskeySignInRequest(
+            relyingParty: requestParameters.relyingPartyIdentifier,
+            clientDataHash: requestParameters.clientDataHash,
+            allowedCredentials: requestParameters.allowedCredentials
+        )
+        show(AutoFillModel(mode: .passwordsAndPasskeys(request), serviceIdentifiers: serviceIdentifiers, api: api, handler: self))
+    }
+
+    /// Creates a passkey for a site, after unlocking. Munin's passkeys use
+    /// ES256, so a site that doesn't accept it is turned down.
+    override func prepareInterface(forPasskeyRegistration registrationRequest: any ASCredentialRequest) {
+        guard let request = registrationRequest as? ASPasskeyCredentialRequest,
+              let identity = request.credentialIdentity as? ASPasskeyCredentialIdentity,
+              request.supportedAlgorithms.contains(.ES256) else {
+            extensionContext.cancelRequest(withError: Self.error(.failed))
+            return
+        }
+        let registration = AutoFillModel.PasskeyRegistrationRequest(
+            relyingParty: identity.relyingPartyIdentifier,
+            userName: identity.userName,
+            userHandle: identity.userHandle,
+            clientDataHash: request.clientDataHash
+        )
+        show(AutoFillModel(mode: .passkeyRegistration(registration), serviceIdentifiers: [], api: api, handler: self))
+    }
+
     /// Shows the one-time code list, with matches for the service first.
     override func prepareOneTimeCodeCredentialList(for serviceIdentifiers: [ASCredentialServiceIdentifier]) {
         show(AutoFillModel(mode: .oneTimeCodes, serviceIdentifiers: serviceIdentifiers, api: api, handler: self))
@@ -39,8 +71,22 @@ final class CredentialProviderViewController: ASCredentialProviderViewController
     }
 
     /// Shows the interface for a selected keyboard suggestion, which unlocks
-    /// the vault and fills that item immediately.
+    /// the vault and fills that item, or signs in with that passkey, immediately.
     override func prepareInterfaceToProvideCredential(for credentialRequest: any ASCredentialRequest) {
+        if let request = credentialRequest as? ASPasskeyCredentialRequest {
+            guard let identity = request.credentialIdentity as? ASPasskeyCredentialIdentity,
+                  let id = identity.recordIdentifier.flatMap(UUID.init(uuidString:)) else {
+                extensionContext.cancelRequest(withError: Self.error(.credentialIdentityNotFound))
+                return
+            }
+            let signIn = AutoFillModel.PasskeySignInRequest(
+                relyingParty: identity.relyingPartyIdentifier,
+                clientDataHash: request.clientDataHash,
+                allowedCredentials: [identity.credentialID]
+            )
+            show(AutoFillModel(mode: .passwordsAndPasskeys(signIn), serviceIdentifiers: [], requestedItemID: id, api: api, handler: self))
+            return
+        }
         guard let identity = credentialRequest.credentialIdentity as? ASPasswordCredentialIdentity,
               let id = identity.recordIdentifier.flatMap(UUID.init(uuidString:)) else {
             extensionContext.cancelRequest(withError: Self.error(.credentialIdentityNotFound))
@@ -66,6 +112,20 @@ extension CredentialProviderViewController: AutoFillHandler {
     /// - Parameter code: The one-time code to fill.
     func fill(code: String) {
         extensionContext.completeOneTimeCodeRequest(using: ASOneTimeCodeCredential(code: code), completionHandler: nil)
+    }
+
+    /// Completes a passkey registration.
+    ///
+    /// - Parameter credential: The new passkey's credential and attestation object.
+    func complete(_ credential: ASPasskeyRegistrationCredential) {
+        extensionContext.completeRegistrationRequest(using: credential, completionHandler: nil)
+    }
+
+    /// Completes a passkey sign-in.
+    ///
+    /// - Parameter credential: The signed assertion.
+    func complete(_ credential: ASPasskeyAssertionCredential) {
+        extensionContext.completeAssertionRequest(using: credential, completionHandler: nil)
     }
 
     /// Cancels the request because the user dismissed the interface.

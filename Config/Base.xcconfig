@@ -13,7 +13,7 @@ DEVELOPMENT_TEAM = V39999UVRP
 APP_BUNDLE_ID = dev.gidlof.Munin
 
 // The host of the Munin API.
-MUNIN_API_HOST = munin-baemyjv7oq-ew.a.run.app
+MUNIN_API_HOST = localhost:8080
 
 // The host of the Supabase authentication project.
 SUPABASE_HOST = sdmkixehvwtqxmcudrxv.supabase.co

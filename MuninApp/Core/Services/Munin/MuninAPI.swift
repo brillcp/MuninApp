@@ -10,7 +10,7 @@ import Foundation
 // of the unlocked vault, which the server checks.
 
 /// The whole Munin API: every area together.
-typealias MuninAPI = CodesAPI & PasswordsAPI & CardsAPI & VaultKeyAPI & SubscriptionAPI & AccountAPI
+typealias MuninAPI = CodesAPI & PasswordsAPI & CardsAPI & PasskeysAPI & VaultKeyAPI & SubscriptionAPI & AccountAPI
 
 /// The API for the user's 2FA accounts.
 protocol CodesAPI: AnyObject, Sendable {
@@ -46,6 +46,18 @@ protocol CardsAPI: AnyObject, Sendable {
     func updateCard(id: UUID, _ body: CardFieldsBody, proof: String) async throws -> EncryptedCard
     /// Deletes a card.
     func deleteCard(id: UUID, proof: String) async throws
+}
+
+/// The API for the user's passkeys.
+protocol PasskeysAPI: AnyObject, Sendable {
+    /// Fetches the user's encrypted passkeys.
+    func passkeys() async throws -> [EncryptedPasskey]
+    /// Stores a new passkey.
+    func createPasskey(_ body: PasskeyFieldsBody) async throws -> EncryptedPasskey
+    /// Updates a passkey's last-used date after a sign-in.
+    func touchPasskey(id: UUID) async throws -> EncryptedPasskey
+    /// Deletes a passkey.
+    func deletePasskey(id: UUID, proof: String) async throws
 }
 
 /// The API for the user's wrapped vault key.

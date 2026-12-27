@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Slå på autoutfylling";
 "autofill.decryptFailed" = "Kunne ikke dekryptere dette passordet.";
 "autofill.locked" = "Munin er låst";
+"autofill.passkeys" = "Passnøkler";
 "autofill.search" = "Søk";
 "autofill.signIn" = "Åpne Munin og logg på for å bruke autoutfylling.";
 "autofill.suggested" = "Forslag";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Logg på med Apple for å lagre hvelvet ditt og bruke det på alle enhetene dine.";
 "onboarding.vaultExists" = "Denne Apple-kontoen har allerede et hvelv. Lås det opp med hovedpassordet.";
 "onboarding.saveFailed" = "Hvelvet kunne ikke lagres på denne enheten. Prøv igjen.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Passnøkler";
+"passkeys.title" = "Passnøkler";
+"passkeys.search.prompt" = "Søk i passnøkler";
+"passkeys.empty.title" = "Ingen passnøkler";
+"passkeys.empty.message" = "Passnøkler du lagrer med Munin på nettsteder og i apper, vises her.";
+"passkeys.delete.title" = "Slette passnøkkel?";
+"passkeys.delete.message" = "Du kan ikke logge på %@ med denne passnøkkelen. Nettstedet viser den fortsatt i kontoinnstillingene dine til du fjerner den der.";
+"passkeys.field.created" = "Opprettet";
+"passkeys.field.lastUsed" = "Sist brukt";

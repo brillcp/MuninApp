@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Увімкнути автозаповнення";
 "autofill.decryptFailed" = "Не вдалося розшифрувати цей пароль.";
 "autofill.locked" = "Munin заблоковано";
+"autofill.passkeys" = "Ключі входу";
 "autofill.search" = "Пошук";
 "autofill.signIn" = "Відкрийте Munin і увійдіть, щоб користуватися автозаповненням.";
 "autofill.suggested" = "Пропозиції";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Увійдіть з Apple, щоб зберегти сховище й користуватися ним на всіх своїх пристроях.";
 "onboarding.vaultExists" = "Цей обліковий запис Apple уже має сховище. Розблокуйте його головним паролем.";
 "onboarding.saveFailed" = "Не вдалося зберегти сховище на цьому пристрої. Спробуйте ще раз.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Ключі входу";
+"passkeys.title" = "Ключі входу";
+"passkeys.search.prompt" = "Пошук ключів входу";
+"passkeys.empty.title" = "Немає ключів входу";
+"passkeys.empty.message" = "Тут з’являються ключі входу, які ви зберігаєте за допомогою Munin на сайтах і в програмах.";
+"passkeys.delete.title" = "Видалити ключ входу?";
+"passkeys.delete.message" = "Ви більше не зможете ввійти на %@ за допомогою цього ключа входу. Сайт і далі показуватиме його в налаштуваннях вашого облікового запису, доки ви не видалите його там.";
+"passkeys.field.created" = "Створено";
+"passkeys.field.lastUsed" = "Останнє використання";

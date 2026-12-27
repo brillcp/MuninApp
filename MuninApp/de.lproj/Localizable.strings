@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Automatisch ausfüllen aktivieren";
 "autofill.decryptFailed" = "Dieses Passwort konnte nicht entschlüsselt werden.";
 "autofill.locked" = "Munin ist gesperrt";
+"autofill.passkeys" = "Passkeys";
 "autofill.search" = "Suchen";
 "autofill.signIn" = "Öffne Munin und melde dich an, um „Automatisch ausfüllen“ zu verwenden.";
 "autofill.suggested" = "Vorschläge";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Melde dich mit Apple an, um deinen Tresor zu sichern und auf all deinen Geräten zu nutzen.";
 "onboarding.vaultExists" = "Dieser Apple Account hat bereits einen Tresor. Entsperre ihn mit seinem Master-Passwort.";
 "onboarding.saveFailed" = "Dein Tresor konnte auf diesem Gerät nicht gesichert werden. Versuche es erneut.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Passkeys";
+"passkeys.title" = "Passkeys";
+"passkeys.search.prompt" = "Passkeys durchsuchen";
+"passkeys.empty.title" = "Keine Passkeys";
+"passkeys.empty.message" = "Passkeys, die du mit Munin auf Websites und in Apps sicherst, erscheinen hier.";
+"passkeys.delete.title" = "Passkey löschen?";
+"passkeys.delete.message" = "Du kannst dich mit diesem Passkey nicht mehr bei %@ anmelden. Die Website zeigt ihn weiterhin in deinen Kontoeinstellungen, bis du ihn dort entfernst.";
+"passkeys.field.created" = "Erstellt";
+"passkeys.field.lastUsed" = "Zuletzt verwendet";

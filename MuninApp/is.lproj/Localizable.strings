@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Kveikja á sjálfvirkri útfyllingu";
 "autofill.decryptFailed" = "Ekki tókst að afkóða þetta aðgangsorð.";
 "autofill.locked" = "Munin er læst";
+"autofill.passkeys" = "Aðgangslyklar";
 "autofill.search" = "Leita";
 "autofill.signIn" = "Opnaðu Munin og skráðu þig inn til að nota sjálfvirka útfyllingu.";
 "autofill.suggested" = "Tillögur";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Skráðu þig inn með Apple til að vista hvelfinguna og nota hana í öllum tækjunum þínum.";
 "onboarding.vaultExists" = "Þessi Apple-aðgangur er þegar með hvelfingu. Opnaðu hana með aðalaðgangsorði hennar.";
 "onboarding.saveFailed" = "Ekki tókst að vista hvelfinguna í þessu tæki. Reyndu aftur.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Aðgangslyklar";
+"passkeys.title" = "Aðgangslyklar";
+"passkeys.search.prompt" = "Leita í aðgangslyklum";
+"passkeys.empty.title" = "Engir aðgangslyklar";
+"passkeys.empty.message" = "Aðgangslyklar sem þú vistar með Munin á vefsvæðum og í forritum birtast hér.";
+"passkeys.delete.title" = "Eyða aðgangslykli?";
+"passkeys.delete.message" = "Þú getur ekki skráð þig inn á %@ með þessum aðgangslykli. Vefsvæðið sýnir hann áfram í reikningsstillingunum þínum þar til þú fjarlægir hann þar.";
+"passkeys.field.created" = "Búinn til";
+"passkeys.field.lastUsed" = "Síðast notaður";

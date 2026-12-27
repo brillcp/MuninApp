@@ -28,6 +28,14 @@ enum MuninRequest: Requestable {
     case updateCard(UUID, CardFieldsBody)
     /// Deletes a card.
     case deleteCard(UUID)
+    /// Fetches the signed-in user's encrypted passkeys.
+    case passkeys
+    /// Creates a passkey with every field encrypted.
+    case createPasskey(PasskeyFieldsBody)
+    /// Updates a passkey's last-used date after a sign-in.
+    case touchPasskey(UUID)
+    /// Deletes a passkey.
+    case deletePasskey(UUID)
     /// Fetches the user's wrapped vault key and key derivation settings.
     case vaultKey
     /// Stores the wrapped vault key when the user first sets a master password.
@@ -48,9 +56,9 @@ enum MuninRequest: Requestable {
     /// The HTTP method for the request.
     var httpMethod: HTTP.Method {
         switch self {
-        case .entries, .passwords, .cards, .vaultKey, .subscription: return .get
-        case .createEntry, .createPassword, .touchPassword, .createCard, .createVaultKey, .linkSubscription: return .post
-        case .deleteEntry, .deletePassword, .deleteCard, .deleteAccount: return .delete
+        case .entries, .passwords, .cards, .passkeys, .vaultKey, .subscription: return .get
+        case .createEntry, .createPassword, .touchPassword, .createCard, .createPasskey, .touchPasskey, .createVaultKey, .linkSubscription: return .post
+        case .deleteEntry, .deletePassword, .deleteCard, .deletePasskey, .deleteAccount: return .delete
         case .updatePassword, .updateCard, .replaceVaultKey: return .put
         }
     }
@@ -58,8 +66,8 @@ enum MuninRequest: Requestable {
     /// How the request's parameters and body are encoded.
     var encoding: Request.Encoding {
         switch self {
-        case .entries, .deleteEntry, .passwords, .touchPassword, .deletePassword, .cards, .deleteCard, .vaultKey, .subscription: return .query
-        case .createEntry, .createPassword, .updatePassword, .createCard, .updateCard, .createVaultKey, .replaceVaultKey, .linkSubscription, .deleteAccount: return .json
+        case .entries, .deleteEntry, .passwords, .touchPassword, .deletePassword, .cards, .deleteCard, .passkeys, .touchPasskey, .deletePasskey, .vaultKey, .subscription: return .query
+        case .createEntry, .createPassword, .updatePassword, .createCard, .updateCard, .createPasskey, .createVaultKey, .replaceVaultKey, .linkSubscription, .deleteAccount: return .json
         }
     }
 
@@ -76,10 +84,11 @@ enum MuninRequest: Requestable {
         case .updatePassword(_, let body): return body
         case .createCard(let body):     return body
         case .updateCard(_, let body):  return body
+        case .createPasskey(let body):  return body
         case .createVaultKey(let body), .replaceVaultKey(let body): return body
         case .linkSubscription(let body): return body
         case .deleteAccount(let body): return body
-        case .entries, .deleteEntry, .passwords, .touchPassword, .deletePassword, .cards, .deleteCard, .vaultKey, .subscription: return nil
+        case .entries, .deleteEntry, .passwords, .touchPassword, .deletePassword, .cards, .deleteCard, .passkeys, .touchPasskey, .deletePasskey, .vaultKey, .subscription: return nil
         }
     }
 
@@ -95,6 +104,9 @@ enum MuninRequest: Requestable {
         case .cards, .createCard:        return MuninEndpoint.cards
         case .updateCard(let id, _):     return MuninEndpoint.card(id)
         case .deleteCard(let id):        return MuninEndpoint.card(id)
+        case .passkeys, .createPasskey:  return MuninEndpoint.passkeys
+        case .touchPasskey(let id):      return MuninEndpoint.passkeyTouch(id)
+        case .deletePasskey(let id):     return MuninEndpoint.passkey(id)
         case .vaultKey, .createVaultKey, .replaceVaultKey: return MuninEndpoint.vaultKey
         case .subscription, .linkSubscription: return MuninEndpoint.subscription
         case .deleteAccount:             return MuninEndpoint.account
@@ -214,6 +226,52 @@ nonisolated struct EncryptedCard: Sendable, Decodable {
     /// The encrypted note.
     let note: String
     /// The date the card was last modified.
+    let updatedAt: Date
+}
+
+// MARK: - Passkeys
+
+/// The body of `POST /v1/passkeys`.
+///
+/// Every field is ciphertext.
+nonisolated struct PasskeyFieldsBody: Encodable, Sendable {
+    /// The encrypted site identifier, such as `github.com`.
+    let relyingParty: String
+    /// The encrypted user name the site gave the passkey.
+    let userName: String
+    /// The encrypted user handle, the site's identifier for the account.
+    let userHandle: String
+    /// The encrypted credential identifier.
+    let credentialID: String
+    /// The encrypted private key.
+    let privateKey: String
+}
+
+/// The response from `GET /v1/passkeys`.
+nonisolated struct PasskeysResponse: Sendable, Decodable {
+    /// The user's encrypted passkeys.
+    let passkeys: [EncryptedPasskey]
+}
+
+/// A passkey as the server stores it.
+///
+/// Every field except `id`, `createdAt` and `updatedAt` is ciphertext.
+nonisolated struct EncryptedPasskey: Sendable, Decodable {
+    /// The passkey's server identifier.
+    let id: UUID
+    /// The encrypted site identifier.
+    let relyingParty: String
+    /// The encrypted user name.
+    let userName: String
+    /// The encrypted user handle.
+    let userHandle: String
+    /// The encrypted credential identifier.
+    let credentialID: String
+    /// The encrypted private key.
+    let privateKey: String
+    /// The date the passkey was created.
+    let createdAt: Date
+    /// The date the passkey was last used to sign in.
     let updatedAt: Date
 }
 

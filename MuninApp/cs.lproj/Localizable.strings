@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Zapnout automatické vyplňování";
 "autofill.decryptFailed" = "Toto heslo nelze dešifrovat.";
 "autofill.locked" = "Munin je zamčený";
+"autofill.passkeys" = "Přístupové klíče";
 "autofill.search" = "Hledat";
 "autofill.signIn" = "Chcete-li používat automatické vyplňování, otevřete Munin a přihlaste se.";
 "autofill.suggested" = "Návrhy";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Přihlaste se přes Apple, abyste trezor uložili a mohli ho používat na všech svých zařízeních.";
 "onboarding.vaultExists" = "Tento účet Apple už trezor má. Odemkněte ho jeho hlavním heslem.";
 "onboarding.saveFailed" = "Trezor se v tomto zařízení nepodařilo uložit. Zkuste to znovu.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Přístupové klíče";
+"passkeys.title" = "Přístupové klíče";
+"passkeys.search.prompt" = "Hledat přístupové klíče";
+"passkeys.empty.title" = "Žádné přístupové klíče";
+"passkeys.empty.message" = "Zde se zobrazí přístupové klíče, které uložíte pomocí Muninu na webech a v aplikacích.";
+"passkeys.delete.title" = "Smazat přístupový klíč?";
+"passkeys.delete.message" = "Pomocí tohoto přístupového klíče se už k %@ nepřihlásíte. Web ho bude dál zobrazovat v nastavení vašeho účtu, dokud ho tam neodstraníte.";
+"passkeys.field.created" = "Vytvořeno";
+"passkeys.field.lastUsed" = "Naposledy použito";

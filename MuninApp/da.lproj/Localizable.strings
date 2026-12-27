@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Slå autoudfyld til";
 "autofill.decryptFailed" = "Denne adgangskode kunne ikke dekrypteres.";
 "autofill.locked" = "Munin er låst";
+"autofill.passkeys" = "Adgangsnøgler";
 "autofill.search" = "Søg";
 "autofill.signIn" = "Åbn Munin, og log ind for at bruge autoudfyld.";
 "autofill.suggested" = "Forslag";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Log ind med Apple for at gemme din boks og bruge den på alle dine enheder.";
 "onboarding.vaultExists" = "Denne Apple-konto har allerede en boks. Lås den op med dens hovedadgangskode.";
 "onboarding.saveFailed" = "Din boks kunne ikke gemmes på denne enhed. Prøv igen.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Adgangsnøgler";
+"passkeys.title" = "Adgangsnøgler";
+"passkeys.search.prompt" = "Søg i adgangsnøgler";
+"passkeys.empty.title" = "Ingen adgangsnøgler";
+"passkeys.empty.message" = "Adgangsnøgler, du gemmer med Munin på websteder og i apps, vises her.";
+"passkeys.delete.title" = "Slet adgangsnøgle?";
+"passkeys.delete.message" = "Du kan ikke logge ind på %@ med denne adgangsnøgle. Webstedet viser den stadig i dine kontoindstillinger, indtil du fjerner den der.";
+"passkeys.field.created" = "Oprettet";
+"passkeys.field.lastUsed" = "Sidst brugt";

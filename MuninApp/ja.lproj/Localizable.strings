@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "自動入力をオンにする";
 "autofill.decryptFailed" = "このパスワードを復号できませんでした。";
 "autofill.locked" = "Munin はロックされています";
+"autofill.passkeys" = "パスキー";
 "autofill.search" = "検索";
 "autofill.signIn" = "自動入力を使うには、Munin を開いてサインインしてください。";
 "autofill.suggested" = "候補";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Appleでサインインすると、保管庫を保存してすべてのデバイスで使えるようになります。";
 "onboarding.vaultExists" = "このApple Accountにはすでに保管庫があります。その保管庫のマスターパスワードでロックを解除してください。";
 "onboarding.saveFailed" = "このデバイスに保管庫を保存できませんでした。もう一度お試しください。";
+
+/** Passkeys **/
+"main.tab.passkeys" = "パスキー";
+"passkeys.title" = "パスキー";
+"passkeys.search.prompt" = "パスキーを検索";
+"passkeys.empty.title" = "パスキーはありません";
+"passkeys.empty.message" = "Muninを使ってWebサイトやアプリで保存したパスキーがここに表示されます。";
+"passkeys.delete.title" = "パスキーを削除しますか?";
+"passkeys.delete.message" = "このパスキーで%@にサインインできなくなります。サイト側で削除するまで、アカウント設定には引き続き表示されます。";
+"passkeys.field.created" = "作成日";
+"passkeys.field.lastUsed" = "最終使用日";

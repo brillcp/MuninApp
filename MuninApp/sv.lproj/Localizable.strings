@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Slå på autofyll";
 "autofill.decryptFailed" = "Lösenordet kunde inte dekrypteras.";
 "autofill.locked" = "Munin är låst";
+"autofill.passkeys" = "Lösennycklar";
 "autofill.search" = "Sök";
 "autofill.signIn" = "Öppna Munin och logga in för att använda autofyll.";
 "autofill.suggested" = "Förslag";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Logga in med Apple för att spara ditt valv och använda det på alla dina enheter.";
 "onboarding.vaultExists" = "Det här Apple-kontot har redan ett valv. Lås upp det med dess huvudlösenord.";
 "onboarding.saveFailed" = "Valvet kunde inte sparas på den här enheten. Försök igen.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Lösennycklar";
+"passkeys.title" = "Lösennycklar";
+"passkeys.search.prompt" = "Sök lösennycklar";
+"passkeys.empty.title" = "Inga lösennycklar";
+"passkeys.empty.message" = "Lösennycklar som du sparar med Munin på webbplatser och i appar visas här.";
+"passkeys.delete.title" = "Radera lösennyckel?";
+"passkeys.delete.message" = "Du kommer inte att kunna logga in på %@ med den här lösennyckeln. Webbplatsen visar den fortfarande i dina kontoinställningar tills du tar bort den där.";
+"passkeys.field.created" = "Skapad";
+"passkeys.field.lastUsed" = "Senast använd";

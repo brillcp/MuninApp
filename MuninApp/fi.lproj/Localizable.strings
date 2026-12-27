@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Ota automaattinen täyttö käyttöön";
 "autofill.decryptFailed" = "Tätä salasanaa ei voitu purkaa.";
 "autofill.locked" = "Munin on lukittu";
+"autofill.passkeys" = "Pääsyavaimet";
 "autofill.search" = "Hae";
 "autofill.signIn" = "Avaa Munin ja kirjaudu sisään käyttääksesi automaattista täyttöä.";
 "autofill.suggested" = "Ehdotetut";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Kirjaudu sisään Applella tallentaaksesi holvisi ja käyttääksesi sitä kaikilla laitteillasi.";
 "onboarding.vaultExists" = "Tällä Apple-tilillä on jo holvi. Avaa se sen pääsalasanalla.";
 "onboarding.saveFailed" = "Holvia ei voitu tallentaa tälle laitteelle. Yritä uudelleen.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Pääsyavaimet";
+"passkeys.title" = "Pääsyavaimet";
+"passkeys.search.prompt" = "Hae pääsyavaimia";
+"passkeys.empty.title" = "Ei pääsyavaimia";
+"passkeys.empty.message" = "Täällä näkyvät pääsyavaimet, jotka tallennat Muninilla verkkosivuilla ja apeissa.";
+"passkeys.delete.title" = "Poistetaanko pääsyavain?";
+"passkeys.delete.message" = "Et voi enää kirjautua palveluun %@ tällä pääsyavaimella. Sivusto näyttää sen tiliasetuksissasi, kunnes poistat sen sieltä.";
+"passkeys.field.created" = "Luotu";
+"passkeys.field.lastUsed" = "Käytetty viimeksi";

@@ -70,4 +70,24 @@ struct ViewModelTests {
         #expect(model.items.map(\.name) == ["GitHub"])
         #expect(model.hasLoaded)
     }
+
+    @Test("Passkeys load into the list and AutoFill, and a delete removes them from both")
+    func passkeys() async throws {
+        let (session, api, user) = try await makeUnlockedSession()
+        let vault = try #require(session.vault)
+        let registration = PasskeyAuthenticator.register(relyingPartyID: "github.com")
+        let body = try PasskeyDecoder.seal(registration, relyingParty: "github.com", userName: "me@example.com", userHandle: Data([1]), vault: vault)
+        _ = try await api.createPasskey(body)
+        let autoFill = FakeAutoFillSuggestions()
+        let model = PasskeysViewModel(session: session, api: api, user: user, autoFill: autoFill)
+
+        await model.refresh()
+        #expect(model.items.map(\.relyingParty) == ["github.com"])
+        #expect(autoFill.replacedPasskeys == model.items)
+
+        let item = try #require(model.items.first)
+        model.delete(item)
+        #expect(model.items.isEmpty)
+        #expect(autoFill.removedPasskeys == [item])
+    }
 }

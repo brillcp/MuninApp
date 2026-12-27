@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Activar autorrelleno";
 "autofill.decryptFailed" = "No se pudo descifrar esta contraseña.";
 "autofill.locked" = "Munin está bloqueado";
+"autofill.passkeys" = "Llaves de acceso";
 "autofill.search" = "Buscar";
 "autofill.signIn" = "Abre Munin e inicia sesión para usar el autorrelleno.";
 "autofill.suggested" = "Sugerencias";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Inicia sesión con Apple para guardar tu bóveda y usarla en todos tus dispositivos.";
 "onboarding.vaultExists" = "Esta cuenta de Apple ya tiene una bóveda. Desbloquéala con su contraseña maestra.";
 "onboarding.saveFailed" = "No se ha podido guardar la bóveda en este dispositivo. Inténtalo de nuevo.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Llaves de acceso";
+"passkeys.title" = "Llaves de acceso";
+"passkeys.search.prompt" = "Buscar llaves de acceso";
+"passkeys.empty.title" = "No hay llaves de acceso";
+"passkeys.empty.message" = "Aquí aparecen las llaves de acceso que guardas con Munin en sitios web y apps.";
+"passkeys.delete.title" = "¿Eliminar llave de acceso?";
+"passkeys.delete.message" = "Ya no podrás iniciar sesión en %@ con esta llave de acceso. El sitio la seguirá mostrando en los ajustes de tu cuenta hasta que la elimines allí.";
+"passkeys.field.created" = "Creada";
+"passkeys.field.lastUsed" = "Último uso";

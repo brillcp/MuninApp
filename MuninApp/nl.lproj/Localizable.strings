@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Zet automatisch invullen aan";
 "autofill.decryptFailed" = "Kan dit wachtwoord niet ontsleutelen.";
 "autofill.locked" = "Munin is vergrendeld";
+"autofill.passkeys" = "Toegangssleutels";
 "autofill.search" = "Zoek";
 "autofill.signIn" = "Open Munin en log in om automatisch invullen te gebruiken.";
 "autofill.suggested" = "Voorgesteld";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Log in met Apple om je kluis te bewaren en op al je apparaten te gebruiken.";
 "onboarding.vaultExists" = "Dit Apple-account heeft al een kluis. Ontgrendel die met het bijbehorende hoofdwachtwoord.";
 "onboarding.saveFailed" = "Je kluis kon niet op dit apparaat worden bewaard. Probeer het opnieuw.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Toegangssleutels";
+"passkeys.title" = "Toegangssleutels";
+"passkeys.search.prompt" = "Zoek toegangssleutels";
+"passkeys.empty.title" = "Geen toegangssleutels";
+"passkeys.empty.message" = "Toegangssleutels die je met Munin op websites en in apps bewaart, verschijnen hier.";
+"passkeys.delete.title" = "Toegangssleutel verwijderen?";
+"passkeys.delete.message" = "Je kunt met deze toegangssleutel niet meer inloggen bij %@. De website toont hem nog in je accountinstellingen tot je hem daar verwijdert.";
+"passkeys.field.created" = "Aangemaakt";
+"passkeys.field.lastUsed" = "Laatst gebruikt";

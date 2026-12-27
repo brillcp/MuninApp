@@ -97,6 +97,31 @@ extension MuninService {
         _ = try await authorizedService(proof: proof).response(MuninRequest.deleteCard(id))
     }
 
+    /// Fetches the user's encrypted passkeys.
+    func passkeys() async throws -> [EncryptedPasskey] {
+        try await tokenProvider.ensureFresh()
+        let response: PasskeysResponse = try await service.request(MuninRequest.passkeys)
+        return response.passkeys
+    }
+
+    /// Stores a new passkey.
+    func createPasskey(_ body: PasskeyFieldsBody) async throws -> EncryptedPasskey {
+        try await tokenProvider.ensureFresh()
+        return try await service.request(MuninRequest.createPasskey(body))
+    }
+
+    /// Updates a passkey's last-used date after a sign-in.
+    func touchPasskey(id: UUID) async throws -> EncryptedPasskey {
+        try await tokenProvider.ensureFresh()
+        return try await service.request(MuninRequest.touchPasskey(id))
+    }
+
+    /// Deletes a passkey.
+    func deletePasskey(id: UUID, proof: String) async throws {
+        try await tokenProvider.ensureFresh()
+        _ = try await authorizedService(proof: proof).response(MuninRequest.deletePasskey(id))
+    }
+
     /// Fetches the wrapped vault key.
     ///
     /// - Returns: The key record, or `nil` if the user hasn't set up a master password.

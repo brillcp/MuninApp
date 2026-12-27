@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "자동 완성 켜기";
 "autofill.decryptFailed" = "이 암호를 복호화할 수 없습니다.";
 "autofill.locked" = "Munin이 잠겨 있음";
+"autofill.passkeys" = "패스키";
 "autofill.search" = "검색";
 "autofill.signIn" = "자동 완성을 사용하려면 Munin을 열고 로그인하십시오.";
 "autofill.suggested" = "제안";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Apple로 로그인하여 보관함을 저장하고 모든 기기에서 사용하세요.";
 "onboarding.vaultExists" = "이 Apple 계정에는 이미 보관함이 있습니다. 해당 보관함의 마스터 암호로 잠금 해제하세요.";
 "onboarding.saveFailed" = "이 기기에 보관함을 저장할 수 없습니다. 다시 시도하세요.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "패스키";
+"passkeys.title" = "패스키";
+"passkeys.search.prompt" = "패스키 검색";
+"passkeys.empty.title" = "패스키 없음";
+"passkeys.empty.message" = "Munin으로 웹사이트와 앱에서 저장한 패스키가 여기에 표시됩니다.";
+"passkeys.delete.title" = "패스키를 삭제하겠습니까?";
+"passkeys.delete.message" = "이 패스키로 더 이상 %@에 로그인할 수 없습니다. 사이트에서 제거하기 전까지는 계정 설정에 계속 표시됩니다.";
+"passkeys.field.created" = "생성일";
+"passkeys.field.lastUsed" = "마지막 사용";

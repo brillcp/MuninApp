@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "打开自动填充";
 "autofill.decryptFailed" = "无法解密此密码。";
 "autofill.locked" = "Munin 已锁定";
+"autofill.passkeys" = "通行密钥";
 "autofill.search" = "搜索";
 "autofill.signIn" = "请打开 Munin 并登录以使用自动填充。";
 "autofill.suggested" = "建议";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "通过 Apple 登录以保存你的保险库，并在你的所有设备上使用。";
 "onboarding.vaultExists" = "此 Apple 账户已有保险库。请使用其主密码解锁。";
 "onboarding.saveFailed" = "无法在此设备上保存保险库。请重试。";
+
+/** Passkeys **/
+"main.tab.passkeys" = "通行密钥";
+"passkeys.title" = "通行密钥";
+"passkeys.search.prompt" = "搜索通行密钥";
+"passkeys.empty.title" = "没有通行密钥";
+"passkeys.empty.message" = "你通过 Munin 在网站和 App 中存储的通行密钥会显示在这里。";
+"passkeys.delete.title" = "删除通行密钥？";
+"passkeys.delete.message" = "你将无法再使用此通行密钥登录 %@。在你从该网站移除之前，它仍会显示在你的账户设置中。";
+"passkeys.field.created" = "创建时间";
+"passkeys.field.lastUsed" = "上次使用";

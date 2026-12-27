@@ -16,20 +16,28 @@ protocol AutoFillHandler: AnyObject {
     ///
     /// - Parameter code: The code to fill.
     func fill(code: String)
+    /// Completes a passkey registration with the new passkey.
+    ///
+    /// - Parameter credential: The new passkey's credential and attestation object.
+    func complete(_ credential: ASPasskeyRegistrationCredential)
+    /// Completes a passkey sign-in.
+    ///
+    /// - Parameter credential: The signed assertion.
+    func complete(_ credential: ASPasskeyAssertionCredential)
     /// Closes AutoFill without filling anything.
     func cancel()
 }
 
 /// The model behind the AutoFill extension: unlocking with Face ID, Touch ID,
-/// or the master password, vault loading, and the passwords or 2FA codes to
-/// choose from.
+/// or the master password, vault loading, and the passwords, passkeys or 2FA
+/// codes to choose from. It also creates passkeys when a site asks for one.
 ///
 /// Decrypted data lives only in memory and is discarded when AutoFill closes.
-/// Passwords stay encrypted until the user chooses one.
+/// Passwords and passkeys' private keys stay encrypted until the user chooses one.
 @Observable
 final class AutoFillModel {
     /// The API that loads the vault key and items.
-    private let api: any VaultKeyAPI & PasswordsAPI & CodesAPI
+    private let api: any VaultKeyAPI & PasswordsAPI & CodesAPI & PasskeysAPI
     /// The object that unlocks the vault, shared with the app.
     private let unlocker: VaultUnlocker
     /// The unlocked vault key, held while AutoFill is open.
@@ -51,6 +59,8 @@ final class AutoFillModel {
     private(set) var passwords: [PasswordItem] = []
     /// The user's 2FA accounts, decrypted.
     private(set) var codes: [VaultItem] = []
+    /// The user's passkeys for the requesting site, with their private keys encrypted.
+    private(set) var passkeys: [PasskeyItem] = []
     /// The search field's text.
     var searchText = ""
     /// The master password the user is typing.
@@ -77,7 +87,7 @@ final class AutoFillModel {
         mode: Mode,
         serviceIdentifiers: [ASCredentialServiceIdentifier],
         requestedItemID: UUID? = nil,
-        api: any VaultKeyAPI & PasswordsAPI & CodesAPI,
+        api: any VaultKeyAPI & PasswordsAPI & CodesAPI & PasskeysAPI,
         unlocker: VaultUnlocker = VaultUnlocker(),
         sessionStore: any SessionStore = KeychainSessionStore(),
         handler: AutoFillHandler
@@ -99,8 +109,35 @@ extension AutoFillModel {
     enum Mode {
         /// A login field, which offers passwords.
         case passwords
+        /// A login field on a site that also accepts passkeys, which offers
+        /// passkeys for the site and passwords.
+        case passwordsAndPasskeys(PasskeySignInRequest)
         /// A one-time code field, which offers 2FA codes.
         case oneTimeCodes
+        /// A site asking to create a passkey.
+        case passkeyRegistration(PasskeyRegistrationRequest)
+    }
+
+    /// A site's request to sign in with a passkey.
+    struct PasskeySignInRequest {
+        /// The site's identifier, such as `github.com`.
+        let relyingParty: String
+        /// The hash of the client data to sign.
+        let clientDataHash: Data
+        /// The credential identifiers the site accepts, or empty for any of the site's passkeys.
+        let allowedCredentials: [Data]
+    }
+
+    /// A site's request to create a passkey.
+    struct PasskeyRegistrationRequest {
+        /// The site's identifier, such as `github.com`.
+        let relyingParty: String
+        /// The user name the site gives the passkey.
+        let userName: String
+        /// The site's identifier for the account.
+        let userHandle: Data
+        /// The hash of the client data.
+        let clientDataHash: Data
     }
 
     /// The stages of an AutoFill session.
@@ -224,6 +261,28 @@ extension AutoFillModel {
         handler?.fill(code: item.account.code(at: .now))
     }
 
+    /// Signs in with the chosen passkey, and records the sign-in as its last use.
+    func choose(_ item: PasskeyItem) async {
+        guard case .passwordsAndPasskeys(let request) = mode, let vault else { return }
+        do {
+            let privateKey = try PasskeyDecoder.privateKey(of: item, vault: vault)
+            let assertion = try PasskeyAuthenticator.assert(
+                relyingPartyID: request.relyingParty, clientDataHash: request.clientDataHash, privateKey: privateKey
+            )
+            _ = try? await api.touchPasskey(id: item.id)
+            handler?.complete(ASPasskeyAssertionCredential(
+                userHandle: item.userHandle,
+                relyingParty: request.relyingParty,
+                signature: assertion.signature,
+                clientDataHash: request.clientDataHash,
+                authenticatorData: assertion.authenticatorData,
+                credentialID: item.credentialID
+            ))
+        } catch {
+            state = .unavailable(Localized("autofill.decryptFailed"))
+        }
+    }
+
     /// Closes AutoFill without filling anything.
     func cancel() {
         handler?.cancel()
@@ -240,20 +299,71 @@ private extension AutoFillModel {
         do {
             switch mode {
             case .passwords:
-                let records = try await api.passwords()
-                passwords = await VaultDecoder.passwordItems(from: records, vault: vault).items
+                try await loadPasswords(vault: vault)
                 if let requestedItemID, let item = passwords.first(where: { $0.id == requestedItemID }) {
                     choose(item)
                     return
                 }
+            case .passwordsAndPasskeys(let request):
+                let records = try await api.passkeys()
+                passkeys = await PasskeyDecoder.items(from: records, vault: vault).items
+                    .filter { Self.matches($0, request) }
+                    .sorted { $0.lastUsed > $1.lastUsed }
+                if let requestedItemID, let item = passkeys.first(where: { $0.id == requestedItemID }) {
+                    await choose(item)
+                    return
+                }
+                try await loadPasswords(vault: vault)
             case .oneTimeCodes:
                 let records = try await api.entries()
                 codes = await VaultDecoder.twoFactorItems(from: records, vault: vault).items
+            case .passkeyRegistration(let request):
+                try await register(request, vault: vault)
+                return
             }
             state = .ready
         } catch {
             state = .unavailable(error.muninDescription)
         }
+    }
+
+    /// Loads and decrypts the passwords.
+    func loadPasswords(vault: UnlockedVault) async throws {
+        let records = try await api.passwords()
+        passwords = await VaultDecoder.passwordItems(from: records, vault: vault).items
+    }
+
+    /// Creates a passkey for the site, saves it to the vault, offers it in
+    /// AutoFill suggestions, and completes the registration.
+    func register(_ request: PasskeyRegistrationRequest, vault: UnlockedVault) async throws {
+        let registration = PasskeyAuthenticator.register(relyingPartyID: request.relyingParty)
+        let body = try PasskeyDecoder.seal(
+            registration, relyingParty: request.relyingParty, userName: request.userName,
+            userHandle: request.userHandle, vault: vault
+        )
+        let saved = try await api.createPasskey(body)
+        try? await ASCredentialIdentityStore.shared.saveCredentialIdentities([
+            ASPasskeyCredentialIdentity(
+                relyingPartyIdentifier: request.relyingParty,
+                userName: request.userName,
+                credentialID: registration.credentialID,
+                userHandle: request.userHandle,
+                recordIdentifier: saved.id.uuidString
+            ),
+        ])
+        handler?.complete(ASPasskeyRegistrationCredential(
+            relyingParty: request.relyingParty,
+            clientDataHash: request.clientDataHash,
+            credentialID: registration.credentialID,
+            attestationObject: registration.attestationObject
+        ))
+    }
+
+    /// Returns a Boolean value that indicates whether a passkey belongs to the
+    /// requesting site and is one the site accepts.
+    static func matches(_ passkey: PasskeyItem, _ request: PasskeySignInRequest) -> Bool {
+        passkey.relyingParty == request.relyingParty
+            && (request.allowedCredentials.isEmpty || request.allowedCredentials.contains(passkey.credentialID))
     }
 
     /// Returns a Boolean value that indicates whether a domain matches a

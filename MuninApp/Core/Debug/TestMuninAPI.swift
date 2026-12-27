@@ -23,6 +23,8 @@ final class TestMuninAPI: MuninAPI {
     private var storedPasswords: [EncryptedPassword] = []
     /// The cards.
     private var storedCards: [EncryptedCard] = []
+    /// The passkeys.
+    private var storedPasskeys: [EncryptedPasskey] = []
     /// A Boolean value that indicates whether a purchase was linked.
     private var isSubscribed = false
 
@@ -117,6 +119,39 @@ extension TestMuninAPI {
         storedCards.removeAll { $0.id == id }
     }
 
+    // MARK: - Passkeys
+
+    /// Returns the stored passkeys.
+    func passkeys() async throws -> [EncryptedPasskey] {
+        try await seedDemoIfNeeded()
+        return storedPasskeys
+    }
+
+    /// Stores a passkey.
+    func createPasskey(_ body: PasskeyFieldsBody) async throws -> EncryptedPasskey {
+        let saved = passkey(id: UUID(), body, createdAt: .now)
+        storedPasskeys.append(saved)
+        return saved
+    }
+
+    /// Updates a passkey's last-used date.
+    func touchPasskey(id: UUID) async throws -> EncryptedPasskey {
+        guard let stored = storedPasskeys.first(where: { $0.id == id }) else { throw URLError(.fileDoesNotExist) }
+        let body = PasskeyFieldsBody(
+            relyingParty: stored.relyingParty, userName: stored.userName, userHandle: stored.userHandle,
+            credentialID: stored.credentialID, privateKey: stored.privateKey
+        )
+        let touched = passkey(id: id, body, createdAt: stored.createdAt)
+        storedPasskeys.removeAll { $0.id == id }
+        storedPasskeys.append(touched)
+        return touched
+    }
+
+    /// Deletes a passkey.
+    func deletePasskey(id: UUID, proof: String) async throws {
+        storedPasskeys.removeAll { $0.id == id }
+    }
+
     // MARK: - Vault key
 
     /// Returns the wrapped vault key, or `nil` before one is saved.
@@ -203,6 +238,14 @@ private extension TestMuninAPI {
         EncryptedCard(
             id: id, name: body.name, holder: body.holder, number: body.number,
             expiry: body.expiry, cvv: body.cvv, note: body.note, updatedAt: .now
+        )
+    }
+
+    /// Returns a stored passkey with its fields, last used now.
+    func passkey(id: UUID, _ body: PasskeyFieldsBody, createdAt: Date) -> EncryptedPasskey {
+        EncryptedPasskey(
+            id: id, relyingParty: body.relyingParty, userName: body.userName, userHandle: body.userHandle,
+            credentialID: body.credentialID, privateKey: body.privateKey, createdAt: createdAt, updatedAt: .now
         )
     }
 }

@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Turn On AutoFill";
 "autofill.decryptFailed" = "This password couldn't be decrypted.";
 "autofill.locked" = "Munin Is Locked";
+"autofill.passkeys" = "Passkeys";
 "autofill.search" = "Search";
 "autofill.signIn" = "Open Munin and sign in to use AutoFill.";
 "autofill.suggested" = "Suggested";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Sign in with Apple to save your vault and use it on all your devices.";
 "onboarding.vaultExists" = "This Apple Account already has a vault. Unlock it with its master password.";
 "onboarding.saveFailed" = "Your vault couldn't be saved on this device. Try again.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Passkeys";
+"passkeys.title" = "Passkeys";
+"passkeys.search.prompt" = "Search passkeys";
+"passkeys.empty.title" = "No passkeys";
+"passkeys.empty.message" = "Passkeys you save with Munin on websites and in apps appear here.";
+"passkeys.delete.title" = "Delete Passkey?";
+"passkeys.delete.message" = "You won't be able to sign in to %@ with this passkey. The site still lists it in your account settings until you remove it there.";
+"passkeys.field.created" = "Created";
+"passkeys.field.lastUsed" = "Last Used";

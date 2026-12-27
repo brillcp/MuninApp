@@ -25,6 +25,7 @@ final class FakeMuninAPI: MuninAPI {
     var storedEntries: [EncryptedEntry] = []
     var storedPasswords: [EncryptedPassword] = []
     var storedCards: [EncryptedCard] = []
+    var storedPasskeys: [EncryptedPasskey] = []
     /// The proofs sent with each call that requires one.
     private(set) var receivedProofs: [String] = []
     /// The error every write throws, if set.
@@ -111,6 +112,29 @@ final class FakeMuninAPI: MuninAPI {
         storedCards.removeAll { $0.id == id }
     }
 
+    func passkeys() async throws -> [EncryptedPasskey] { storedPasskeys }
+
+    func createPasskey(_ body: PasskeyFieldsBody) async throws -> EncryptedPasskey {
+        if let writeError { throw writeError }
+        let saved = EncryptedPasskey(
+            id: UUID(), relyingParty: body.relyingParty, userName: body.userName, userHandle: body.userHandle,
+            credentialID: body.credentialID, privateKey: body.privateKey, createdAt: .now, updatedAt: .now
+        )
+        storedPasskeys.append(saved)
+        return saved
+    }
+
+    func touchPasskey(id: UUID) async throws -> EncryptedPasskey {
+        guard let stored = storedPasskeys.first(where: { $0.id == id }) else { throw URLError(.fileDoesNotExist) }
+        return stored
+    }
+
+    func deletePasskey(id: UUID, proof: String) async throws {
+        receivedProofs.append(proof)
+        if let writeError { throw writeError }
+        storedPasskeys.removeAll { $0.id == id }
+    }
+
     func vaultKey() async throws -> VaultKeyRecord? { record }
 
     func createVaultKey(_ body: VaultKeyRequestBody) async throws -> Bool {
@@ -182,9 +206,16 @@ final class FakeAutoFillSuggestions: AutoFillSuggestions {
     /// The number of times every suggestion was removed.
     private(set) var removeAllCount = 0
 
+    /// The passkeys of the last replace.
+    private(set) var replacedPasskeys: [PasskeyItem] = []
+    /// The passkeys removed so far.
+    private(set) var removedPasskeys: [PasskeyItem] = []
+
     func replaceAll(with items: [PasswordItem]) {}
+    func replaceAll(with passkeys: [PasskeyItem]) { replacedPasskeys = passkeys }
     func save(_ items: [PasswordItem]) {}
     func replace(_ original: PasswordItem, with updated: PasswordItem) {}
     func remove(_ items: [PasswordItem]) {}
+    func remove(_ passkeys: [PasskeyItem]) { removedPasskeys += passkeys }
     func removeAll() { removeAllCount += 1 }
 }

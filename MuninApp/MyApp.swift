@@ -17,6 +17,8 @@ import SwiftUI
     @State private var twoFactorModel: TwoFactorViewModel
     /// The stored cards.
     @State private var cardsModel: CardsViewModel
+    /// The passkeys.
+    @State private var passkeysModel: PasskeysViewModel
     /// The App Store subscription, shared by the main window and Settings.
     @State private var subscriptions: SubscriptionManager
     /// The gate for actions that need an account and a subscription.
@@ -54,6 +56,7 @@ import SwiftUI
         _vaultModel = State(initialValue: VaultViewModel(session: session, api: api, user: auth, clipboard: clipboard))
         _twoFactorModel = State(initialValue: TwoFactorViewModel(session: session, api: api, user: auth))
         _cardsModel = State(initialValue: CardsViewModel(session: session, api: api, user: auth, clipboard: clipboard))
+        _passkeysModel = State(initialValue: PasskeysViewModel(session: session, api: api, user: auth))
         _subscriptions = State(initialValue: subscriptions)
         _gate = State(initialValue: ProAccessGate(user: auth, session: session, subscriptions: subscriptions))
         _settingsModel = State(initialValue: SettingsViewModel(api: api, auth: auth, session: session, subscriptions: subscriptions))
@@ -128,6 +131,7 @@ import SwiftUI
             .environment(\.vaultLock, session)
             .environment(twoFactorModel)
             .environment(cardsModel)
+            .environment(passkeysModel)
             .environment(subscriptions)
             .environment(gate)
             .environment(settingsModel)

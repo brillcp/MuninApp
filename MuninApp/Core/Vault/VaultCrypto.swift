@@ -26,6 +26,18 @@ nonisolated enum CardField: String, Sendable, CaseIterable {
     case note
 }
 
+/// An encrypted field of a passkey.
+///
+/// The raw value is bound into each field's ciphertext, so a value can't be
+/// moved to another field. Don't change the raw values.
+nonisolated enum PasskeyField: String, Sendable, CaseIterable {
+    case relyingParty
+    case userName
+    case userHandle
+    case credentialID
+    case privateKey
+}
+
 /// End-to-end encryption for vault entries.
 ///
 /// Entries are sealed with AES-256-GCM using a key that exists only on the
@@ -120,6 +132,37 @@ nonisolated enum VaultCrypto {
         let box = try AES.GCM.SealedBox(combined: data)
         let plaintext = try AES.GCM.open(box, using: key, authenticating: cardAssociatedData(field: cardField, userID: userID))
         return String(decoding: plaintext, as: UTF8.self)
+    }
+
+    // MARK: - Passkey fields
+
+    /// Returns associated data that binds a passkey field's ciphertext to its
+    /// owner and column, so ciphertext can't move between users or fields.
+    private static func passkeyAssociatedData(field: PasskeyField, userID: String) -> Data {
+        Data("munin.passkey.v1:\(userID.lowercased()):\(field.rawValue)".utf8)
+    }
+
+    /// Encrypts a passkey field.
+    ///
+    /// - Parameters:
+    ///   - value: The plaintext value.
+    ///   - passkeyField: The field the value belongs to.
+    ///   - key: The vault key.
+    ///   - userID: The owner's user ID.
+    /// - Returns: The sealed box, base64-encoded.
+    static func seal(_ value: Data, passkeyField: PasskeyField, key: SymmetricKey, userID: String) throws -> String {
+        let box = try AES.GCM.seal(value, using: key, authenticating: passkeyAssociatedData(field: passkeyField, userID: userID))
+        guard let combined = box.combined else { throw CryptoError.invalidCiphertext }
+        return combined.base64EncodedString()
+    }
+
+    /// Decrypts a passkey field.
+    ///
+    /// - Throws: An error if the key, user, or field doesn't match.
+    static func open(_ ciphertext: String, passkeyField: PasskeyField, key: SymmetricKey, userID: String) throws -> Data {
+        guard let data = Data(base64Encoded: ciphertext) else { throw CryptoError.invalidCiphertext }
+        let box = try AES.GCM.SealedBox(combined: data)
+        return try AES.GCM.open(box, using: key, authenticating: passkeyAssociatedData(field: passkeyField, userID: userID))
     }
 
     // MARK: - Code entries

@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Attiva inserimento automatico";
 "autofill.decryptFailed" = "Impossibile decodificare questa password.";
 "autofill.locked" = "Munin è bloccato";
+"autofill.passkeys" = "Passkey";
 "autofill.search" = "Cerca";
 "autofill.signIn" = "Apri Munin e accedi per usare l’inserimento automatico.";
 "autofill.suggested" = "Suggeriti";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Accedi con Apple per salvare la tua cassaforte e usarla su tutti i tuoi dispositivi.";
 "onboarding.vaultExists" = "Questo Account Apple ha già una cassaforte. Sbloccala con la sua password principale.";
 "onboarding.saveFailed" = "Impossibile salvare la cassaforte su questo dispositivo. Riprova.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Passkey";
+"passkeys.title" = "Passkey";
+"passkeys.search.prompt" = "Cerca passkey";
+"passkeys.empty.title" = "Nessuna passkey";
+"passkeys.empty.message" = "Qui appaiono le passkey che salvi con Munin su siti web e app.";
+"passkeys.delete.title" = "Eliminare la passkey?";
+"passkeys.delete.message" = "Non potrai più accedere a %@ con questa passkey. Il sito continuerà a mostrarla nelle impostazioni del tuo account finché non la rimuovi da lì.";
+"passkeys.field.created" = "Creata";
+"passkeys.field.lastUsed" = "Ultimo utilizzo";

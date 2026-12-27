@@ -78,6 +78,8 @@ nonisolated enum DesignKit {
         static let twoFactor = "key.viewfinder"
         /// Stored cards.
         static let cards = "creditcard"
+        /// Passkeys.
+        static let passkeys = "person.badge.key"
         /// Settings.
         static let settings = "gearshape"
 

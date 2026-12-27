@@ -291,6 +291,7 @@
 "autofill.setup.turnOn" = "Activer le remplissage automatique";
 "autofill.decryptFailed" = "Ce mot de passe n’a pas pu être déchiffré.";
 "autofill.locked" = "Munin est verrouillé";
+"autofill.passkeys" = "Clés d’identification";
 "autofill.search" = "Rechercher";
 "autofill.signIn" = "Ouvrez Munin et connectez-vous pour utiliser le remplissage automatique.";
 "autofill.suggested" = "Suggestions";
@@ -337,3 +338,14 @@
 "gate.signIn.message" = "Connectez-vous avec Apple pour enregistrer votre coffre et l’utiliser sur tous vos appareils.";
 "onboarding.vaultExists" = "Ce compte Apple a déjà un coffre. Déverrouillez-le avec son mot de passe principal.";
 "onboarding.saveFailed" = "Votre coffre n’a pas pu être enregistré sur cet appareil. Réessayez.";
+
+/** Passkeys **/
+"main.tab.passkeys" = "Clés d’identification";
+"passkeys.title" = "Clés d’identification";
+"passkeys.search.prompt" = "Rechercher des clés d’identification";
+"passkeys.empty.title" = "Aucune clé d’identification";
+"passkeys.empty.message" = "Les clés d’identification que vous enregistrez avec Munin sur des sites web et dans des apps apparaissent ici.";
+"passkeys.delete.title" = "Supprimer la clé d’identification ?";
+"passkeys.delete.message" = "Vous ne pourrez plus vous connecter à %@ avec cette clé d’identification. Le site continue de l’afficher dans les réglages de votre compte jusqu’à ce que vous l’y supprimiez.";
+"passkeys.field.created" = "Créée";
+"passkeys.field.lastUsed" = "Dernière utilisation";
