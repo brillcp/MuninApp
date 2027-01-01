@@ -61,9 +61,9 @@ private extension CardsView {
     /// The list and the detail.
     ///
     /// On macOS, the detail floats over the list's trailing edge as a glass
-    /// panel, the same way as the password panel; see ``VaultView``. On iOS,
+    /// panel, the same way as the password panel; see ``PasswordsView``. On iOS,
     /// the detail opens in a sheet in the compact layout and in a
-    /// `NavigationSplitView` column in the regular layout, as in ``VaultView``.
+    /// `NavigationSplitView` column in the regular layout, as in ``PasswordsView``.
     @ViewBuilder
     var columns: some View {
         #if os(macOS)

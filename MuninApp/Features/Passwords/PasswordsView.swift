@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 
 /// A view that shows the password list and the selected password's detail,
 /// and handles creating, editing, deleting, and importing passwords.
-struct VaultView: View {
+struct PasswordsView: View {
     /// The app's layout. In the compact layout, the detail opens in a sheet
     /// instead of a column.
     @Environment(\.appLayout) private var appLayout
@@ -17,7 +17,7 @@ struct VaultView: View {
     @Environment(\.sidebarWidth) private var sidebarWidth
     @State private var isCreating = false
     /// The item being edited, with its password and note decrypted for the editor.
-    @State private var editing: VaultViewModel.EditDraft?
+    @State private var editing: PasswordsViewModel.EditDraft?
     @State private var pendingDeletion: PasswordItem?
     @State private var isPickingImportFile = false
     /// A Boolean value that indicates whether the search field has focus on macOS.
@@ -38,7 +38,7 @@ struct VaultView: View {
     @State private var sheetItem: PasswordItem?
 
     /// The passwords and their selection.
-    @Bindable var viewModel: VaultViewModel
+    @Bindable var viewModel: PasswordsViewModel
     /// The 2FA accounts, which receive 2FA secrets from an imported CSV.
     let twoFactorModel: any TwoFactorAccountImporting
 
@@ -47,7 +47,7 @@ struct VaultView: View {
     /// - Parameters:
     ///   - viewModel: The passwords and their selection.
     ///   - twoFactorModel: The 2FA accounts, which receive 2FA secrets from an imported CSV.
-    init(viewModel: VaultViewModel, twoFactorModel: any TwoFactorAccountImporting) {
+    init(viewModel: PasswordsViewModel, twoFactorModel: any TwoFactorAccountImporting) {
         _viewModel = Bindable(viewModel)
         self.twoFactorModel = twoFactorModel
     }
@@ -107,7 +107,7 @@ struct VaultView: View {
     }
 }
 
-private extension VaultView {
+private extension PasswordsView {
     #if os(macOS)
     /// A Boolean value that indicates whether the search field has been
     /// focused since the app launched.
@@ -184,15 +184,15 @@ private extension VaultView {
     /// search field and CSV drop target.
     ///
     /// The search field gains focus when the vault unlocks, and ⌘F focuses it
-    /// again. The list itself is ``VaultPasswordList``.
+    /// again. The list itself is ``PasswordList``.
     var listColumn: some View {
-        VaultPasswordList(
+        PasswordList(
             viewModel: viewModel,
             pendingDeletion: $pendingDeletion,
             onEdit: startEditing,
             onOpen: openSheet
         )
-        .leadingNavigationTitle("vault.title", subtitle: Text(LocalizedKey("vault.subtitle", viewModel.items.count)), showsLockButton: true)
+        .leadingNavigationTitle("passwords.title", subtitle: Text(LocalizedKey("vault.subtitle", viewModel.items.count)), showsLockButton: true)
         .toolbar { toolbarContent }
         .safeAreaInset(edge: .bottom) {
             SubscriptionBanners {
@@ -246,9 +246,9 @@ private extension VaultView {
         Menu("vault.sort", systemImage: DesignKit.Icon.sort) {
             Picker("vault.sort", selection: $viewModel.sortColumn) {
                 Label("vault.sort.title", systemImage: DesignKit.Icon.sortByTitle)
-                    .tag(VaultViewModel.SortColumn.title)
+                    .tag(PasswordsViewModel.SortColumn.title)
                 Label("vault.sort.dateEdited", systemImage: DesignKit.Icon.sortByDateEdited)
-                    .tag(VaultViewModel.SortColumn.dateEdited)
+                    .tag(PasswordsViewModel.SortColumn.dateEdited)
             }
             .pickerStyle(.inline)
             Picker("vault.sort.direction", selection: $viewModel.sortDirection) {
@@ -291,7 +291,7 @@ private extension VaultView {
 
     /// Reads a CSV file and asks the user to confirm the import.
     func prepareImport(from url: URL) {
-        Task { await importer.prepare(from: url, vaultModel: viewModel, twoFactorModel: twoFactorModel) }
+        Task { await importer.prepare(from: url, passwordsModel: viewModel, twoFactorModel: twoFactorModel) }
     }
 
     #if DEBUG
@@ -303,8 +303,8 @@ private extension VaultView {
     #endif
 
     /// Imports the confirmed plan.
-    func runImport(_ plan: VaultViewModel.ImportPlan) {
-        Task { await importer.run(plan, vaultModel: viewModel, twoFactorModel: twoFactorModel) }
+    func runImport(_ plan: PasswordsViewModel.ImportPlan) {
+        Task { await importer.run(plan, passwordsModel: viewModel, twoFactorModel: twoFactorModel) }
     }
 
     /// Offers the vault's passwords to AutoFill once AutoFill is turned on.

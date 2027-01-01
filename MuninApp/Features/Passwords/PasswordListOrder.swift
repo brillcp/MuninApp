@@ -3,7 +3,7 @@ import Foundation
 /// How the password list is sorted and split into letter sections, and how
 /// the sort order is saved between launches.
 ///
-/// Pure functions of the items and the order, so ``VaultViewModel`` only
+/// Pure functions of the items and the order, so ``PasswordsViewModel`` only
 /// decides when to apply them.
 enum PasswordListOrder {
     /// The user defaults key for the sort order.

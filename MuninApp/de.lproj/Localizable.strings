@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "Tresor";
+"main.tab.passwords" = "Passwörter";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "Absteigend";
 "vault.sort.direction" = "Reihenfolge";
 "vault.sort.title" = "Titel";
-"vault.title" = "Tresor";
+"passwords.title" = "Passwörter";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "Das ist kein gültiger Wiederherstellungsschlüssel.";

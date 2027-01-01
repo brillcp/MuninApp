@@ -15,7 +15,7 @@ extension EnvironmentValues {
 /// The main window's sidebar on macOS: a fixed glass panel, like the password
 /// panel, that's always shown and can't be resized or collapsed.
 ///
-/// It lists the vault, 2FA, cards, and passkeys sections. At the bottom, the user's initials
+/// It lists the passwords, 2FA, cards, and passkeys sections. At the bottom, the user's initials
 /// open the Settings window.
 struct MainSidebar: View {
     /// The sign-in state, which provides the email the initials come from.
@@ -32,8 +32,8 @@ struct MainSidebar: View {
     var body: some View {
         List(selection: $selection) {
             Section("main.section.munin") {
-                SidebarTabLabel(title: "main.tab.vault", systemImage: DesignKit.Icon.vault, isSelected: selection == .vault)
-                    .tag(MainView.Section.vault)
+                SidebarTabLabel(title: "main.tab.passwords", systemImage: DesignKit.Icon.passwords, isSelected: selection == .passwords)
+                    .tag(MainView.Section.passwords)
                 SidebarTabLabel(title: "main.tab.codes", systemImage: DesignKit.Icon.twoFactor, isSelected: selection == .twoFactor)
                     .tag(MainView.Section.twoFactor)
                 SidebarTabLabel(title: "main.tab.passkeys", systemImage: DesignKit.Icon.passkeys, isSelected: selection == .passkeys)

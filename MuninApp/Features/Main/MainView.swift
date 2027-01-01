@@ -3,7 +3,7 @@ import SwiftUI
 /// The root view of the unlocked app, with a sidebar on macOS and iPad and a
 /// tab bar on iPhone.
 ///
-/// The main section holds the vault, 2FA, cards, and passkeys tabs, each with its own
+/// The main section holds the passwords, 2FA, cards, and passkeys tabs, each with its own
 /// search field. On iOS, Settings is a tab too; on macOS, the sidebar is a
 /// fixed ``MainSidebar``, and Settings is a separate window opened from the
 /// user's initials at its bottom.
@@ -11,8 +11,8 @@ struct MainView: View {
     /// The vault session, used to load the subscription once the vault unlocks
     /// and to hold the AutoFill guide while a new recovery key is shown.
     @Environment(VaultSession.self) private var session
-    /// The vault model shared by the vault and the macOS menu bar.
-    @Environment(VaultViewModel.self) private var vaultModel
+    /// The passwords model shared by the vault and the macOS menu bar.
+    @Environment(PasswordsViewModel.self) private var passwordsModel
     /// The subscription state, loaded once the vault unlocks.
     @Environment(SubscriptionManager.self) private var subscriptions
     /// The gate for actions that need an account and a subscription, which
@@ -28,7 +28,7 @@ struct MainView: View {
     @Environment(PasskeysViewModel.self) private var passkeysModel
 
     /// The selected section, which ⌘1 to ⌘4 also change on macOS.
-    @State private var selection: Section = .vault
+    @State private var selection: Section = .passwords
     /// Accounts from a 2FA setup link, awaiting confirmation.
     @State private var linkedAccounts: LinkedAccounts?
     /// The reason a 2FA setup link couldn't be added, shown in an alert.
@@ -43,7 +43,7 @@ struct MainView: View {
 
     var body: some View {
         @Bindable var subscriptions = subscriptions
-        @Bindable var vaultModel = vaultModel
+        @Bindable var passwordsModel = passwordsModel
         @Bindable var cardsModel = cardsModel
         @Bindable var passkeysModel = passkeysModel
         @Bindable var autoFill = autoFill
@@ -62,7 +62,7 @@ struct MainView: View {
             .sheet(isPresented: $autoFill.isGuidePresented) {
                 AutoFillSetupView()
             }
-            .alert("vault.saveFailed.title", item: $vaultModel.failureMessage) { _ in
+            .alert("vault.saveFailed.title", item: $passwordsModel.failureMessage) { _ in
                 Button("global.done") {}
             } message: { message in
                 Text(message)
@@ -120,7 +120,7 @@ extension MainView {
     /// The app's top-level tabs.
     enum Section: Hashable {
         /// The passwords.
-        case vault
+        case passwords
         /// The 2FA accounts.
         case twoFactor
         /// The stored cards.
@@ -151,11 +151,11 @@ private extension MainView {
         #else
         TabView(selection: $selection) {
             TabSection("main.section.munin") {
-                Tab(value: Section.vault) {
-                    VaultView(viewModel: vaultModel, twoFactorModel: twoFactorModel)
+                Tab(value: Section.passwords) {
+                    PasswordsView(viewModel: passwordsModel, twoFactorModel: twoFactorModel)
                 } label: {
-                    SidebarTabLabel(title: "main.tab.vault", systemImage: DesignKit.Icon.vault, isSelected: selection == .vault)
-                        .accessibilityIdentifier("section.vault")
+                    SidebarTabLabel(title: "main.tab.passwords", systemImage: DesignKit.Icon.passwords, isSelected: selection == .passwords)
+                        .accessibilityIdentifier("section.passwords")
                 }
                 Tab(value: Section.twoFactor) {
                     TwoFactorView(viewModel: twoFactorModel)
@@ -199,7 +199,7 @@ private extension MainView {
         case .passkeys:
             PasskeysView(viewModel: passkeysModel)
         default:
-            VaultView(viewModel: vaultModel, twoFactorModel: twoFactorModel)
+            PasswordsView(viewModel: passwordsModel, twoFactorModel: twoFactorModel)
         }
     }
     #endif
@@ -243,7 +243,7 @@ private extension MainView {
     func openPendingImport() {
         guard let token = pendingImportToken else { return }
         pendingImportToken = nil
-        selection = .vault
+        selection = .passwords
         gate.perform {
             Task { await exchangeImporter.prepare(token: token, models: exchangeModels) }
         }
@@ -256,7 +256,7 @@ private extension MainView {
 
     /// The models a credential exchange import compares with and stores into.
     var exchangeModels: CredentialExchangeImporter.Models {
-        CredentialExchangeImporter.Models(vault: vaultModel, twoFactor: twoFactorModel, cards: cardsModel, passkeys: passkeysModel)
+        CredentialExchangeImporter.Models(vault: passwordsModel, twoFactor: twoFactorModel, cards: cardsModel, passkeys: passkeysModel)
     }
 
     /// Handles a pending 2FA setup link by switching to the 2FA tab and asking

@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "保管庫";
+"main.tab.passwords" = "パスワード";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "降順";
 "vault.sort.direction" = "順序";
 "vault.sort.title" = "タイトル";
-"vault.title" = "保管庫";
+"passwords.title" = "パスワード";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "有効な復旧キーではありません。";

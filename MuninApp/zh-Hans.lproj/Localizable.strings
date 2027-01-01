@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "保险库";
+"main.tab.passwords" = "密码";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "降序";
 "vault.sort.direction" = "顺序";
 "vault.sort.title" = "标题";
-"vault.title" = "保险库";
+"passwords.title" = "密码";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "这不是有效的恢复密钥。";

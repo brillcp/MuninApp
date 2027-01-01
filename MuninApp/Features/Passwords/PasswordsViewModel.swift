@@ -12,7 +12,7 @@ import Observation
 /// letter sections come from ``PasswordListOrder``, and imports upload through
 /// ``PasswordUploader``.
 @Observable
-final class VaultViewModel {
+final class PasswordsViewModel {
     /// The session that provides the vault key, such as ``VaultSession``.
     ///
     /// Read on each use, so a lock or a changed master password takes effect immediately.
@@ -104,10 +104,10 @@ final class VaultViewModel {
     }
 }
 
-extension VaultViewModel: UnlockPrefetching {}
+extension PasswordsViewModel: UnlockPrefetching {}
 
 // MARK: - Public functions
-extension VaultViewModel {
+extension PasswordsViewModel {
     /// A column the list can be sorted by.
     typealias SortColumn = PasswordListOrder.Column
 
@@ -404,7 +404,7 @@ extension VaultViewModel {
 }
 
 // MARK: - Private functions
-private extension VaultViewModel {
+private extension PasswordsViewModel {
     /// Recomputes ``visibleItems`` and ``sections``.
     ///
     /// They're stored rather than computed, so observers update only when the inputs change.

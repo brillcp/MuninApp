@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "Trezor";
+"main.tab.passwords" = "Hesla";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "Sestupně";
 "vault.sort.direction" = "Pořadí";
 "vault.sort.title" = "Název";
-"vault.title" = "Trezor";
+"passwords.title" = "Hesla";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "Toto není platný klíč pro obnovení.";

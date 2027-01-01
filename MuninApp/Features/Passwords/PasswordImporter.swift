@@ -8,7 +8,7 @@ import Observation
 @Observable
 final class PasswordImporter {
     /// A parsed file waiting for confirmation.
-    var plan: VaultViewModel.ImportPlan?
+    var plan: PasswordsViewModel.ImportPlan?
     /// The result: how many items were added, or why the file couldn't be read.
     var message: String?
 }
@@ -22,9 +22,9 @@ extension PasswordImporter {
     ///
     /// - Parameters:
     ///   - url: The CSV file.
-    ///   - vaultModel: The vault model that compares the passwords.
+    ///   - passwordsModel: The passwords model that compares the passwords.
     ///   - twoFactorModel: The 2FA model that compares the accounts.
-    func prepare(from url: URL, vaultModel: VaultViewModel, twoFactorModel: any TwoFactorAccountImporting) async {
+    func prepare(from url: URL, passwordsModel: PasswordsViewModel, twoFactorModel: any TwoFactorAccountImporting) async {
         let parsed: PasswordCSVParser.Import
         do {
             parsed = try Self.parse(url)
@@ -36,7 +36,7 @@ extension PasswordImporter {
             await twoFactorModel.refresh()
         }
         let newAccounts = twoFactorModel.newAccounts(in: parsed.twoFactorAccounts)
-        plan = vaultModel.planImport(parsed.passwords, twoFactorAccounts: newAccounts)
+        plan = passwordsModel.planImport(parsed.passwords, twoFactorAccounts: newAccounts)
     }
 
     /// Imports the plan's passwords, then its 2FA accounts, and reports how
@@ -44,10 +44,10 @@ extension PasswordImporter {
     ///
     /// - Parameters:
     ///   - plan: The confirmed plan.
-    ///   - vaultModel: The vault model that uploads the passwords.
+    ///   - passwordsModel: The passwords model that uploads the passwords.
     ///   - twoFactorModel: The 2FA model that uploads the accounts.
-    func run(_ plan: VaultViewModel.ImportPlan, vaultModel: VaultViewModel, twoFactorModel: any TwoFactorAccountImporting) async {
-        let saved = await vaultModel.runImport(plan)
+    func run(_ plan: PasswordsViewModel.ImportPlan, passwordsModel: PasswordsViewModel, twoFactorModel: any TwoFactorAccountImporting) async {
+        let saved = await passwordsModel.runImport(plan)
         guard !plan.twoFactorAccounts.isEmpty else {
             message = Localized("import.done.message", saved)
             return

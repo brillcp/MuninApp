@@ -22,7 +22,7 @@ extension CredentialExchangeImporter {
         /// The plan's unique identifier.
         let id = UUID()
         /// The new passwords and 2FA accounts.
-        let passwords: VaultViewModel.ImportPlan
+        let passwords: PasswordsViewModel.ImportPlan
         /// The new cards.
         let cards: [CardFields]
         /// The new passkeys.
@@ -102,7 +102,7 @@ extension CredentialExchangeImporter {
     /// The models an import compares with and stores into.
     struct Models {
         /// The passwords.
-        let vault: VaultViewModel
+        let vault: PasswordsViewModel
         /// The 2FA accounts.
         let twoFactor: any TwoFactorAccountImporting
         /// The cards.

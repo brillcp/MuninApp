@@ -16,7 +16,7 @@ struct PasswordDetail: View {
     @Environment(ProAccessGate.self) private var gate
     @Environment(\.dismiss) private var dismiss
     /// The item being edited, with its password and note decrypted.
-    @State private var editing: VaultViewModel.EditDraft?
+    @State private var editing: PasswordsViewModel.EditDraft?
     /// The item awaiting delete confirmation.
     @State private var pendingDeletion: PasswordItem?
     /// A counter incremented by Edit to trigger a light haptic.
@@ -25,7 +25,7 @@ struct PasswordDetail: View {
     /// The item to show, or `nil` to show nothing.
     let item: PasswordItem?
     /// The view model that decrypts, copies, edits, and deletes the item.
-    let viewModel: VaultViewModel
+    let viewModel: PasswordsViewModel
     /// A Boolean value that indicates whether the view is presented in a sheet,
     /// with its own navigation bar and Close button. It closes itself when the
     /// item is deleted.

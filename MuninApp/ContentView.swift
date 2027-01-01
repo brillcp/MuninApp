@@ -21,8 +21,8 @@ struct ContentView: View {
     /// The vault session, which is prepared after sign-in and decides whether
     /// the vault is locked.
     @Environment(VaultSession.self) private var session
-    /// The vault model, cleared when the vault locks.
-    @Environment(VaultViewModel.self) private var vaultModel
+    /// The passwords model, cleared when the vault locks.
+    @Environment(PasswordsViewModel.self) private var passwordsModel
     /// The 2FA model, cleared when the vault locks.
     @Environment(TwoFactorViewModel.self) private var twoFactorModel
     /// The cards model, cleared when the vault locks.
@@ -137,7 +137,7 @@ private extension ContentView {
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) {
-            vaultModel.clear()
+            passwordsModel.clear()
             twoFactorModel.clear()
             cardsModel.clear()
             passkeysModel.clear()

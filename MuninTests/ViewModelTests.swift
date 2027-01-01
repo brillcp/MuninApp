@@ -33,7 +33,7 @@ struct ViewModelTests {
     @Test("An import uploads every new row and skips duplicates")
     func importPasswords() async throws {
         let (session, api, user) = try await makeUnlockedSession()
-        let model = VaultViewModel(session: session, api: api, user: user, defaults: UserDefaults(suiteName: UUID().uuidString)!)
+        let model = PasswordsViewModel(session: session, api: api, user: user, defaults: UserDefaults(suiteName: UUID().uuidString)!)
         let rows = (0..<10).map { PasswordFields(name: "Site \($0)", url: "site\($0).example", username: "me", password: "p\($0)") }
 
         let plan = model.planImport(rows + [rows[0]], twoFactorAccounts: [])
@@ -50,7 +50,7 @@ struct ViewModelTests {
     @Test("A failed import keeps the items saved before the error")
     func failedImport() async throws {
         let (session, api, user) = try await makeUnlockedSession()
-        let model = VaultViewModel(session: session, api: api, user: user, defaults: UserDefaults(suiteName: UUID().uuidString)!)
+        let model = PasswordsViewModel(session: session, api: api, user: user, defaults: UserDefaults(suiteName: UUID().uuidString)!)
         api.writeError = URLError(.notConnectedToInternet)
         let plan = model.planImport([PasswordFields(name: "A"), PasswordFields(name: "B")], twoFactorAccounts: [])
 
@@ -64,7 +64,7 @@ struct ViewModelTests {
         let vault = try #require(session.vault)
         let body = try VaultDecoder.seal(PasswordFields(name: "GitHub", url: "github.com", username: "me"), vault: vault)
         _ = try await api.createPassword(body)
-        let model = VaultViewModel(session: session, api: api, user: user, defaults: UserDefaults(suiteName: UUID().uuidString)!)
+        let model = PasswordsViewModel(session: session, api: api, user: user, defaults: UserDefaults(suiteName: UUID().uuidString)!)
 
         await model.refresh()
         #expect(model.items.map(\.name) == ["GitHub"])

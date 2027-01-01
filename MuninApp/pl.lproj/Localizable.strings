@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "Sejf";
+"main.tab.passwords" = "Hasła";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "Malejąco";
 "vault.sort.direction" = "Kolejność";
 "vault.sort.title" = "Tytuł";
-"vault.title" = "Sejf";
+"passwords.title" = "Hasła";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "To nie jest prawidłowy klucz odzyskiwania.";

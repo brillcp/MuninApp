@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "Θησαυροφυλάκιο";
+"main.tab.passwords" = "Κωδικοί";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "Φθίνουσα";
 "vault.sort.direction" = "Σειρά";
 "vault.sort.title" = "Τίτλος";
-"vault.title" = "Θησαυροφυλάκιο";
+"passwords.title" = "Κωδικοί";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "Αυτό δεν είναι έγκυρο κλειδί ανάκτησης.";

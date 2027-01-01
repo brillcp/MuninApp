@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "보관함";
+"main.tab.passwords" = "암호";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "내림차순";
 "vault.sort.direction" = "순서";
 "vault.sort.title" = "제목";
-"vault.title" = "보관함";
+"passwords.title" = "암호";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "유효한 복구 키가 아닙니다.";

@@ -72,8 +72,8 @@ nonisolated enum DesignKit {
     /// Use with `systemImage:` parameters and `Image(systemName:)`.
     enum Icon {
         // MARK: Sections
-        /// The Vault: passwords.
-        static let vault = "lock.rectangle.stack"
+        /// Passwords.
+        static let passwords = "lock.rectangle.stack"
         /// 2FA accounts.
         static let twoFactor = "key.viewfinder"
         /// Stored cards.

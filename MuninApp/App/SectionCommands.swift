@@ -7,7 +7,7 @@ extension FocusedValues {
 
 /// Menu commands that switch the main window's section.
 ///
-/// Adds View ▸ Vault (⌘1), View ▸ 2FA (⌘2), View ▸ Cards (⌘3), and View ▸ Passkeys (⌘4). The
+/// Adds View ▸ Passwords (⌘1), View ▸ 2FA (⌘2), View ▸ Cards (⌘3), and View ▸ Passkeys (⌘4). The
 /// commands are disabled while the main window isn't focused or the vault is
 /// locked.
 struct SectionCommands: Commands {
@@ -16,7 +16,7 @@ struct SectionCommands: Commands {
 
     var body: some Commands {
         CommandGroup(before: .sidebar) {
-            Button("main.tab.vault") { section?.wrappedValue = .vault }
+            Button("main.tab.passwords") { section?.wrappedValue = .passwords }
                 .keyboardShortcut("1")
                 .disabled(section == nil)
             Button("main.tab.codes") { section?.wrappedValue = .twoFactor }

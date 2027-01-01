@@ -69,7 +69,7 @@ private extension MenuBarContent {
         /// The section's name, as in the main window's sidebar.
         var title: LocalizedStringKey {
             switch self {
-            case .vault: "main.tab.vault"
+            case .vault: "main.tab.passwords"
             case .codes: "main.tab.codes"
             case .cards: "main.tab.cards"
             }

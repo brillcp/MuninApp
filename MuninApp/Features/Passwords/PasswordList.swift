@@ -4,7 +4,7 @@ import SwiftUI
 ///
 /// On macOS, it's a sortable table, and Escape deselects the password to close
 /// its detail. On iOS, it's a list whose rows open the password's detail.
-struct VaultPasswordList: View {
+struct PasswordList: View {
     /// The gate that Edit and Delete go through, which asks to subscribe
     /// first when needed.
     @Environment(ProAccessGate.self) private var gate
@@ -17,7 +17,7 @@ struct VaultPasswordList: View {
     @Environment(\.appLayout) private var appLayout
 
     /// The passwords, selection and sort order.
-    @Bindable var viewModel: VaultViewModel
+    @Bindable var viewModel: PasswordsViewModel
     /// The item to delete, set by the context menu to request confirmation.
     @Binding var pendingDeletion: PasswordItem?
     /// The action that the context menu's Edit item performs.
@@ -52,7 +52,7 @@ struct VaultPasswordList: View {
                 open(ids)
             }
             .overlay {
-                VaultEmptyState(
+                PasswordsEmptyState(
                     errorMessage: viewModel.items.isEmpty ? viewModel.errorMessage : nil,
                     isEmpty: viewModel.items.isEmpty,
                     hasLoaded: viewModel.hasLoaded,
@@ -64,7 +64,7 @@ struct VaultPasswordList: View {
     }
 }
 
-private extension VaultPasswordList {
+private extension PasswordList {
     /// The table or list.
     ///
     /// Rows animate when items are added, deleted, imported, or filtered.

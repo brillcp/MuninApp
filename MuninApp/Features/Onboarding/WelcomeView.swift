@@ -45,7 +45,7 @@ private extension WelcomeView {
                         .multilineTextAlignment(.center)
                 }
                 VStack(alignment: .leading, spacing: DesignKit.Spacing.Primitive.s24) {
-                    WelcomeFeature(systemImage: DesignKit.Icon.vault, title: "welcome.passwords.title", subtitle: "welcome.passwords.subtitle")
+                    WelcomeFeature(systemImage: DesignKit.Icon.passwords, title: "welcome.passwords.title", subtitle: "welcome.passwords.subtitle")
                     WelcomeFeature(systemImage: DesignKit.Icon.twoFactor, title: "welcome.codes.title", subtitle: "welcome.codes.subtitle")
                     WelcomeFeature(systemImage: DesignKit.Icon.cards, title: "welcome.cards.title", subtitle: "welcome.cards.subtitle")
                     WelcomeFeature(systemImage: DesignKit.Icon.locked, title: "welcome.encrypted.title", subtitle: "welcome.encrypted.subtitle")

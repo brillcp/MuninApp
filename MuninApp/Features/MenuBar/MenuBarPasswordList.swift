@@ -6,8 +6,8 @@ import SwiftUI
 ///
 /// A copied password is cleared from the clipboard after a minute.
 struct MenuBarPasswordList: View {
-    /// The vault model that provides and copies the passwords.
-    @Environment(VaultViewModel.self) private var vaultModel
+    /// The passwords model that provides and copies the passwords.
+    @Environment(PasswordsViewModel.self) private var passwordsModel
     /// The clipboard that copy actions use.
     @Environment(\.clipboard) private var clipboard
 
@@ -32,14 +32,14 @@ struct MenuBarPasswordList: View {
         }
         .listStyle(.plain)
         .overlay {
-            if !vaultModel.hasLoaded {
+            if !passwordsModel.hasLoaded {
                 AccentSpinner(size: DesignKit.Spacing.Primitive.s24)
             } else if filteredItems.isEmpty {
                 ContentUnavailableView.search(text: query)
             }
         }
         .onChange(of: query, initial: true, updateFilteredItems)
-        .onChange(of: vaultModel.items, updateFilteredItems)
+        .onChange(of: passwordsModel.items, updateFilteredItems)
         .task(loadIfNeeded)
     }
 }
@@ -55,8 +55,8 @@ private extension MenuBarPasswordList {
 
     /// Loads the passwords the first time the list appears after unlocking.
     func loadIfNeeded() async {
-        guard !vaultModel.hasLoaded else { return }
-        await vaultModel.refresh()
+        guard !passwordsModel.hasLoaded else { return }
+        await passwordsModel.refresh()
     }
 
     /// Sorts the vault's items by when they were last used, most recent first,
@@ -65,7 +65,7 @@ private extension MenuBarPasswordList {
     /// An item counts as used when it's edited or its password is copied. Items
     /// used at the same time are sorted by name.
     func updateFilteredItems() {
-        let sorted = vaultModel.items.sorted {
+        let sorted = passwordsModel.items.sorted {
             $0.lastUpdated != $1.lastUpdated
                 ? $0.lastUpdated > $1.lastUpdated
                 : $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
@@ -92,7 +92,7 @@ private extension MenuBarPasswordList {
     ///
     /// The password is cleared from the clipboard after a minute.
     func copyPassword(_ item: PasswordItem) {
-        Task { await vaultModel.copyPassword(item) }
+        Task { await passwordsModel.copyPassword(item) }
         showCopied(CopiedField(id: item.id, field: .password))
     }
 

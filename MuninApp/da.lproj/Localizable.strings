@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "Boks";
+"main.tab.passwords" = "Adgangskoder";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "Faldende";
 "vault.sort.direction" = "Rækkefølge";
 "vault.sort.title" = "Titel";
-"vault.title" = "Boks";
+"passwords.title" = "Adgangskoder";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "Det er ikke en gyldig gendannelsesnøgle.";

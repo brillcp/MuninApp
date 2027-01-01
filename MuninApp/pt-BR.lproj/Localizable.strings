@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "Cofre";
+"main.tab.passwords" = "Senhas";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "Decrescente";
 "vault.sort.direction" = "Ordem";
 "vault.sort.title" = "Título";
-"vault.title" = "Cofre";
+"passwords.title" = "Senhas";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "Essa não é uma chave de recuperação válida.";

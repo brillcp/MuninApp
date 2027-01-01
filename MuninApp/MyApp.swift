@@ -16,7 +16,7 @@ import SwiftUI
     @State private var auth: AuthManager
     @State private var session: VaultSession
     /// The password list, shared by the main window and the Mac menu bar.
-    @State private var vaultModel: VaultViewModel
+    @State private var passwordsModel: PasswordsViewModel
     /// The 2FA accounts, shared by the 2FA tab and imports.
     @State private var twoFactorModel: TwoFactorViewModel
     /// The stored cards.
@@ -57,7 +57,7 @@ import SwiftUI
         self.clipboard = clipboard
         _auth = State(initialValue: auth)
         _session = State(initialValue: session)
-        _vaultModel = State(initialValue: VaultViewModel(session: session, api: api, user: auth, clipboard: clipboard))
+        _passwordsModel = State(initialValue: PasswordsViewModel(session: session, api: api, user: auth, clipboard: clipboard))
         _twoFactorModel = State(initialValue: TwoFactorViewModel(session: session, api: api, user: auth))
         _cardsModel = State(initialValue: CardsViewModel(session: session, api: api, user: auth, clipboard: clipboard))
         _passkeysModel = State(initialValue: PasskeysViewModel(session: session, api: api, user: auth))
@@ -99,7 +99,7 @@ import SwiftUI
                 .environment(\.clipboard, clipboard)
                 .environment(auth)
                 .environment(session)
-                .environment(vaultModel)
+                .environment(passwordsModel)
                 .environment(twoFactorModel)
                 .environment(cardsModel)
                 .tint(.accent)
@@ -130,8 +130,8 @@ import SwiftUI
             .requestsReview()
             .environment(auth)
             .environment(session)
-            .environment(vaultModel)
-            .environment(\.unlockPrefetcher, vaultModel)
+            .environment(passwordsModel)
+            .environment(\.unlockPrefetcher, passwordsModel)
             .environment(\.vaultLock, session)
             .environment(twoFactorModel)
             .environment(cardsModel)

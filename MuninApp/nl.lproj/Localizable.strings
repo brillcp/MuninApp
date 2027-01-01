@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "Kluis";
+"main.tab.passwords" = "Wachtwoorden";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "Aflopend";
 "vault.sort.direction" = "Volgorde";
 "vault.sort.title" = "Titel";
-"vault.title" = "Kluis";
+"passwords.title" = "Wachtwoorden";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "Dat is geen geldige herstelsleutel.";

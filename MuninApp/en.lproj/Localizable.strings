@@ -114,7 +114,7 @@
 /** Main **/
 "main.section.munin" = "Munin";
 "main.tab.codes" = "2FA";
-"main.tab.vault" = "Vault";
+"main.tab.passwords" = "Passwords";
 "main.window.title" = "Munin";
 
 /** Menu Bar **/
@@ -175,7 +175,7 @@
 "vault.sort.descending" = "Descending";
 "vault.sort.direction" = "Order";
 "vault.sort.title" = "Title";
-"vault.title" = "Vault";
+"passwords.title" = "Passwords";
 
 /** Vault Key **/
 "lock.recovery.invalid" = "That isn't a valid recovery key.";

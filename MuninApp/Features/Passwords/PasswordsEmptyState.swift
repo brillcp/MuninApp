@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A view that shows the vault's error, empty, loading, and no-results states.
-struct VaultEmptyState: View {
+struct PasswordsEmptyState: View {
     /// The error to show when loading failed.
     let errorMessage: String?
     /// A Boolean value that indicates whether the vault has no passwords.
@@ -18,7 +18,7 @@ struct VaultEmptyState: View {
             LoadErrorView(message: errorMessage, systemImage: DesignKit.Icon.warning, onRetry: onRetry)
         } else if isEmpty {
             if hasLoaded {
-                ContentUnavailableView("vault.empty.title", systemImage: DesignKit.Icon.vault)
+                ContentUnavailableView("vault.empty.title", systemImage: DesignKit.Icon.passwords)
             } else {
                 AccentSpinner(size: DesignKit.Spacing.Primitive.s24)
             }
