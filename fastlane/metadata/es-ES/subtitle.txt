@@ -1,1 +1,1 @@
-Cifrado de extremo a extremo
+Gestor y autenticador cifrado

@@ -1,1 +1,1 @@
-autenticador,totp,otp,autorrelleno,llavero,gestor,generador,doble factor,mfa,seguro,bóveda,código
+administrador,contraseña,verificación,dos pasos,doble,factores,otp,totp,mfa,bóveda,autorrelleno
