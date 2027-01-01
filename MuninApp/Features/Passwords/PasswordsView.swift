@@ -4,9 +4,6 @@ import UniformTypeIdentifiers
 /// A view that shows the password list and the selected password's detail,
 /// and handles creating, editing, deleting, and importing passwords.
 struct PasswordsView: View {
-    /// The app's layout. In the compact layout, the detail opens in a sheet
-    /// instead of a column.
-    @Environment(\.appLayout) private var appLayout
     /// The gate that Create and Import go through, which asks to sign in or
     /// subscribe first when needed.
     @Environment(ProAccessGate.self) private var gate
@@ -15,6 +12,8 @@ struct PasswordsView: View {
     /// The width the macOS sidebar covers, which the import progress starts
     /// after.
     @Environment(\.sidebarWidth) private var sidebarWidth
+    /// The import that reads a picked or dropped CSV file.
+    @Environment(Importer.self) private var importer
     @State private var isCreating = false
     /// The item being edited, with its password and note decrypted for the editor.
     @State private var editing: PasswordsViewModel.EditDraft?
@@ -24,36 +23,13 @@ struct PasswordsView: View {
     @FocusState private var isSearchFocused: Bool
     /// The trigger that lets ⌘F focus the search field on macOS.
     @State private var searchFocusRequest = SearchFocusRequest()
-    /// The CSV import in progress.
-    @State private var importer = PasswordImporter()
     /// A counter that toolbar buttons increment to play a light haptic.
     @State private var hapticTaps = 0
-    /// A Boolean value that indicates whether the detail panel is visible on
-    /// macOS. It follows the selection one update later; see `columns`.
-    @State private var isDetailVisible = false
-    /// The item shown in the detail panel on macOS. It persists after
-    /// deselection so the panel animates out with its content.
-    @State private var panelItem: PasswordItem?
-    /// The password open in a sheet in the compact layout, such as on iPhone.
-    @State private var sheetItem: PasswordItem?
 
     /// The passwords and their selection.
     @Bindable var viewModel: PasswordsViewModel
-    /// The 2FA accounts, which receive 2FA secrets from an imported CSV.
-    let twoFactorModel: any TwoFactorAccountImporting
-
-    /// Creates the vault view.
-    ///
-    /// - Parameters:
-    ///   - viewModel: The passwords and their selection.
-    ///   - twoFactorModel: The 2FA accounts, which receive 2FA secrets from an imported CSV.
-    init(viewModel: PasswordsViewModel, twoFactorModel: any TwoFactorAccountImporting) {
-        _viewModel = Bindable(viewModel)
-        self.twoFactorModel = twoFactorModel
-    }
 
     var body: some View {
-        @Bindable var importer = importer
         columns
             .sensoryFeedback(.impact(weight: .light), trigger: hapticTaps)
             .task(viewModel.refresh)
@@ -77,21 +53,6 @@ struct PasswordsView: View {
             }
             .fileImporter(isPresented: $isPickingImportFile, allowedContentTypes: [.commaSeparatedText]) { result in
                 if case .success(let url) = result { prepareImport(from: url) }
-            }
-            .confirmationDialog("import.confirm.title", item: $importer.plan, titleVisibility: .visible) { plan in
-                Button(plan.twoFactorAccounts.isEmpty
-                       ? LocalizedKey("import.confirm.button", plan.newItems.count)
-                       : LocalizedKey("import.confirm.buttonAll")) { runImport(plan) }
-                    .disabled(plan.newItems.isEmpty && plan.twoFactorAccounts.isEmpty)
-            } message: { plan in
-                Text(plan.twoFactorAccounts.isEmpty
-                     ? LocalizedKey("import.confirm.message", plan.newItems.count, plan.duplicateCount)
-                     : LocalizedKey("import.confirm.messageWithCodes", plan.newItems.count, plan.twoFactorAccounts.count, plan.duplicateCount))
-            }
-            .alert("import.title", item: $importer.message) { _ in
-                Button("global.done") {}
-            } message: { message in
-                Text(message)
             }
             .overlay(alignment: .bottom) {
                 if let progress = viewModel.importProgress {
@@ -122,62 +83,16 @@ private extension PasswordsView {
     }
     #endif
 
-    /// The list and the detail.
-    ///
-    /// On macOS, the detail floats over the list's trailing edge as a glass
-    /// panel with Close and Edit (⌘E) buttons. Selecting a password fills the
-    /// panel without animation; one update later, the panel slides and fades
-    /// in. Switching between passwords doesn't animate. While the
-    /// panel closes, `panelItem` keeps the last item so its content animates
-    /// out with it.
-    ///
-    /// In the compact layout, such as on iPhone, tapping a row opens the
-    /// detail in a sheet at half height, which can be pulled up to full height.
-    /// In the regular layout, such as on iPad, the detail is a
-    /// `NavigationSplitView` column. See ``AppLayout``.
-    @ViewBuilder
+    /// The list and the selected password's detail; see ``ListDetailContainer``.
     var columns: some View {
-        #if os(macOS)
-        NavigationStack {
-            listColumn
-                .overlay(alignment: .trailing) {
-                    if isDetailVisible {
-                        PasswordDetail(item: panelItem, viewModel: viewModel)
-                    }
-                }
-                .onChange(of: viewModel.selectedItem) { _, newItem in
-                    if let newItem { panelItem = newItem }
-                    isDetailVisible = newItem != nil
-                }
-                .animation(DesignKit.Motion.quickBouncy, value: isDetailVisible)
+        ListDetailContainer(selectedItem: viewModel.selectedItem, currentItem: item(withID:), list: listColumn(openSheet:)) { item, isInSheet in
+            PasswordDetail(item: item, viewModel: viewModel, isInSheet: isInSheet)
         }
-        #else
-        if opensInSheet {
-            NavigationStack {
-                listColumn
-            }
-            .sheet(item: $sheetItem) { item in
-                PasswordDetail(item: viewModel.items.first { $0.id == item.id }, viewModel: viewModel, isInSheet: true)
-            }
-        } else {
-            NavigationSplitView {
-                listColumn
-            } detail: {
-                PasswordDetail(item: viewModel.selectedItem, viewModel: viewModel)
-            }
-        }
-        #endif
     }
 
-    /// Opens a password in the sheet, in the compact layout.
-    func openSheet(_ item: PasswordItem) {
-        sheetItem = item
-    }
-
-    /// A Boolean value that indicates whether the detail opens in a sheet, in
-    /// the compact layout. Otherwise it shows in its own column.
-    var opensInSheet: Bool {
-        appLayout == .compact
+    /// Returns the password with an identifier, or `nil` once it's deleted.
+    func item(withID id: PasswordItem.ID) -> PasswordItem? {
+        viewModel.items.first { $0.id == id }
     }
 
     /// The list's navigation chrome: the title, the toolbar, and on macOS, the
@@ -185,7 +100,7 @@ private extension PasswordsView {
     ///
     /// The search field gains focus when the vault unlocks, and ⌘F focuses it
     /// again. The list itself is ``PasswordList``.
-    var listColumn: some View {
+    func listColumn(openSheet: @escaping (PasswordItem) -> Void) -> some View {
         PasswordList(
             viewModel: viewModel,
             pendingDeletion: $pendingDeletion,
@@ -291,7 +206,7 @@ private extension PasswordsView {
 
     /// Reads a CSV file and asks the user to confirm the import.
     func prepareImport(from url: URL) {
-        Task { await importer.prepare(from: url, passwordsModel: viewModel, twoFactorModel: twoFactorModel) }
+        Task { await importer.prepare(fileAt: url) }
     }
 
     #if DEBUG
@@ -301,11 +216,6 @@ private extension PasswordsView {
         prepareImport(from: url)
     }
     #endif
-
-    /// Imports the confirmed plan.
-    func runImport(_ plan: PasswordsViewModel.ImportPlan) {
-        Task { await importer.run(plan, passwordsModel: viewModel, twoFactorModel: twoFactorModel) }
-    }
 
     /// Offers the vault's passwords to AutoFill once AutoFill is turned on.
     func autoFillChanged() {

@@ -23,6 +23,8 @@ import SwiftUI
     @State private var cardsModel: CardsViewModel
     /// The passkeys.
     @State private var passkeysModel: PasskeysViewModel
+    /// The import from a CSV file or another app, into all of the above.
+    @State private var importer: Importer
     /// The App Store subscription, shared by the main window and Settings.
     @State private var subscriptions: SubscriptionManager
     /// The gate for actions that need an account and a subscription.
@@ -47,7 +49,8 @@ import SwiftUI
     /// App Store screenshots; see ``DemoVault``.
     init() {
         let api = Self.makeAPI()
-        let auth = AuthManager(tokenProvider: .shared, api: api)
+        let autoFillSuggestions = AutoFillIdentityStore()
+        let auth = AuthManager(tokenProvider: .shared, api: api, autoFill: autoFillSuggestions)
         Self.startDemoVault(auth: auth)
         let session = VaultSession(api: api, user: auth, biometricsAvailable: Self.biometricsAvailable)
         let subscriptions = SubscriptionManager(api: api, user: auth)
@@ -57,10 +60,20 @@ import SwiftUI
         self.clipboard = clipboard
         _auth = State(initialValue: auth)
         _session = State(initialValue: session)
-        _passwordsModel = State(initialValue: PasswordsViewModel(session: session, api: api, user: auth, clipboard: clipboard))
-        _twoFactorModel = State(initialValue: TwoFactorViewModel(session: session, api: api, user: auth))
-        _cardsModel = State(initialValue: CardsViewModel(session: session, api: api, user: auth, clipboard: clipboard))
-        _passkeysModel = State(initialValue: PasskeysViewModel(session: session, api: api, user: auth))
+        let passwordsModel = PasswordsViewModel(session: session, api: api, user: auth, autoFill: autoFillSuggestions, clipboard: clipboard)
+        let twoFactorModel = TwoFactorViewModel(session: session, api: api, user: auth)
+        let cardsModel = CardsViewModel(session: session, api: api, user: auth, clipboard: clipboard)
+        let passkeysModel = PasskeysViewModel(session: session, api: api, user: auth, autoFill: autoFillSuggestions)
+        _passwordsModel = State(initialValue: passwordsModel)
+        _twoFactorModel = State(initialValue: twoFactorModel)
+        _cardsModel = State(initialValue: cardsModel)
+        _passkeysModel = State(initialValue: passkeysModel)
+        _importer = State(initialValue: Importer(models: Importer.Models(
+            passwords: passwordsModel,
+            twoFactor: twoFactorModel,
+            cards: cardsModel,
+            passkeys: passkeysModel
+        )))
         _subscriptions = State(initialValue: subscriptions)
         _gate = State(initialValue: ProAccessGate(user: auth, session: session, subscriptions: subscriptions))
         _settingsModel = State(initialValue: SettingsViewModel(api: api, auth: auth, session: session, subscriptions: subscriptions))
@@ -136,6 +149,7 @@ import SwiftUI
             .environment(twoFactorModel)
             .environment(cardsModel)
             .environment(passkeysModel)
+            .environment(importer)
             .environment(subscriptions)
             .environment(gate)
             .environment(settingsModel)

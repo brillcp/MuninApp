@@ -9,24 +9,10 @@ import Foundation
 /// networks, notes on their own, and passkeys that don't use P-256 keys, are
 /// counted as skipped.
 nonisolated enum CredentialExchangeParser {
-    /// The items read from an export.
-    struct Import: Sendable {
-        /// The logins.
-        var passwords: [PasswordFields] = []
-        /// The 2FA accounts.
-        var twoFactorAccounts: [OTPAccount] = []
-        /// The payment cards.
-        var cards: [CardFields] = []
-        /// The passkeys.
-        var passkeys: [ImportedPasskey] = []
-        /// The number of items and credentials that Munin can't store.
-        var skipped = 0
-    }
-
     /// Reads an export encoded as CXF JSON.
-    static func parse(_ data: Data) throws -> Import {
+    static func parse(_ data: Data) throws -> ImportedItems {
         let header = try JSONDecoder().decode(Header.self, from: data)
-        var result = Import()
+        var result = ImportedItems()
         for item in header.accounts.flatMap(\.items) {
             read(item, into: &result)
         }
@@ -143,7 +129,7 @@ nonisolated private extension CredentialExchangeParser {
     }
 
     /// Adds an item's credentials to the result.
-    static func read(_ item: Item, into result: inout Import) {
+    static func read(_ item: Item, into result: inout ImportedItems) {
         let title = item.title ?? ""
         let url = item.scope?.urls?.first ?? ""
         let note = item.credentials.first { $0.type == "note" }?.content?.value ?? ""

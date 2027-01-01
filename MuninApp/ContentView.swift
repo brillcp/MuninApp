@@ -29,6 +29,8 @@ struct ContentView: View {
     @Environment(CardsViewModel.self) private var cardsModel
     /// The passkeys model, cleared when the vault locks.
     @Environment(PasskeysViewModel.self) private var passkeysModel
+    /// The import, whose read items are forgotten when the vault locks.
+    @Environment(Importer.self) private var importer
     /// The subscription state, stopped when the vault locks.
     @Environment(SubscriptionManager.self) private var subscriptions
     /// The app's AutoFill status, refreshed whenever the app becomes active.
@@ -129,7 +131,7 @@ private extension ContentView {
         session.pendingRecoveryKey = nil
     }
 
-    /// Clears the decrypted passwords, 2FA accounts, cards, passkeys, and subscription
+    /// Clears the decrypted passwords, 2FA accounts, cards, passkeys, pending import, and subscription
     /// state on lock or sign-out, and closes the gate.
     ///
     /// Animations are disabled so the list's rows don't animate away during the lock transition.
@@ -141,6 +143,7 @@ private extension ContentView {
             twoFactorModel.clear()
             cardsModel.clear()
             passkeysModel.clear()
+            importer.clear()
             subscriptions.stop()
             gate.cancel()
         }

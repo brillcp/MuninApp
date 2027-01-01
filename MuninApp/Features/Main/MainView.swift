@@ -11,7 +11,7 @@ struct MainView: View {
     /// The vault session, used to load the subscription once the vault unlocks
     /// and to hold the AutoFill guide while a new recovery key is shown.
     @Environment(VaultSession.self) private var session
-    /// The passwords model shared by the vault and the macOS menu bar.
+    /// The passwords model shared by the password list and the macOS menu bar.
     @Environment(PasswordsViewModel.self) private var passwordsModel
     /// The subscription state, loaded once the vault unlocks.
     @Environment(SubscriptionManager.self) private var subscriptions
@@ -20,21 +20,18 @@ struct MainView: View {
     @Environment(ProAccessGate.self) private var gate
     /// The AutoFill setup state, used to present the setup guide.
     @Environment(AutoFillSetup.self) private var autoFill
-    /// The 2FA model, which receives accounts from `otpauth` links.
+    /// The 2FA model, shown in the 2FA tab.
     @Environment(TwoFactorViewModel.self) private var twoFactorModel
-    /// The cards model, whose save failures show an alert here.
+    /// The cards model, shown in the cards tab.
     @Environment(CardsViewModel.self) private var cardsModel
-    /// The passkeys model, whose delete failures show an alert here.
+    /// The passkeys model, shown in the passkeys tab and loaded at unlock.
     @Environment(PasskeysViewModel.self) private var passkeysModel
 
     /// The selected section, which ⌘1 to ⌘4 also change on macOS.
     @State private var selection: Section = .passwords
-    /// Accounts from a 2FA setup link, awaiting confirmation.
-    @State private var linkedAccounts: LinkedAccounts?
-    /// The reason a 2FA setup link couldn't be added, shown in an alert.
-    @State private var linkError: String?
-    /// The import of items that another app sent through credential exchange.
-    @State private var exchangeImporter = CredentialExchangeImporter()
+    /// A Boolean value that indicates whether a 2FA setup link's confirmation
+    /// is showing, so the AutoFill guide waits for it.
+    @State private var isConfirmingCodeLink = false
 
     /// A 2FA setup link that opened the app, cleared once handled.
     @Binding var pendingCodeLink: URL?
@@ -43,12 +40,8 @@ struct MainView: View {
 
     var body: some View {
         @Bindable var subscriptions = subscriptions
-        @Bindable var passwordsModel = passwordsModel
-        @Bindable var cardsModel = cardsModel
-        @Bindable var passkeysModel = passkeysModel
         @Bindable var autoFill = autoFill
         @Bindable var gate = gate
-        @Bindable var exchangeImporter = exchangeImporter
         sections
             .task(id: session.state == .unlocked, startSubscriptions)
             .task(id: session.state == .unlocked, loadPasskeys)
@@ -62,52 +55,11 @@ struct MainView: View {
             .sheet(isPresented: $autoFill.isGuidePresented) {
                 AutoFillSetupView()
             }
-            .alert("vault.saveFailed.title", item: $passwordsModel.failureMessage) { _ in
-                Button("global.done") {}
-            } message: { message in
-                Text(message)
-            }
-            .alert("vault.saveFailed.title", item: $cardsModel.failureMessage) { _ in
-                Button("global.done") {}
-            } message: { message in
-                Text(message)
-            }
-            .alert("vault.saveFailed.title", item: $passkeysModel.failureMessage) { _ in
-                Button("global.done") {}
-            } message: { message in
-                Text(message)
-            }
-            .onChange(of: pendingCodeLink, initial: true, openPendingCodeLink)
-            .onChange(of: pendingImportToken, initial: true, openPendingImport)
-            .confirmationDialog("exchange.confirm.title", item: $exchangeImporter.plan, titleVisibility: .visible) { plan in
-                Button("import.confirm.buttonAll") { runExchangeImport(plan) }
-                    .disabled(plan.isEmpty)
-            } message: { plan in
-                Text(LocalizedKey(
-                    "exchange.confirm.message",
-                    plan.passwords.newItems.count,
-                    plan.passwords.twoFactorAccounts.count,
-                    plan.cards.count,
-                    plan.passkeys.count,
-                    plan.skippedCount
-                ))
-            }
-            .alert("import.title", item: $exchangeImporter.message) { _ in
-                Button("global.done") {}
-            } message: { message in
-                Text(message)
-            }
             .onChange(of: canPresentAutoFillGuide, initial: true, presentAutoFillGuide)
-            .confirmationDialog("codes.link.title", item: $linkedAccounts, titleVisibility: .visible) { linked in
-                Button("codes.link.add") { addLinkedAccounts(linked.accounts) }
-            } message: { linked in
-                Text(LocalizedKey("codes.link.message", linked.accounts.map(\.title).joined(separator: ", ")))
-            }
-            .alert("codes.link.failed", item: $linkError) { _ in
-                Button("global.done") {}
-            } message: { message in
-                Text(message)
-            }
+            .saveFailureAlerts()
+            .importDialogs()
+            .credentialExchangeImport(pendingToken: $pendingImportToken, onOpen: showPasswords)
+            .twoFactorLinkImport(pendingLink: $pendingCodeLink, isConfirming: $isConfirmingCodeLink, onOpen: showTwoFactor)
             #if os(iOS)
             .scrollIndicators(.never)
             #else
@@ -152,7 +104,7 @@ private extension MainView {
         TabView(selection: $selection) {
             TabSection("main.section.munin") {
                 Tab(value: Section.passwords) {
-                    PasswordsView(viewModel: passwordsModel, twoFactorModel: twoFactorModel)
+                    PasswordsView(viewModel: passwordsModel)
                 } label: {
                     SidebarTabLabel(title: "main.tab.passwords", systemImage: DesignKit.Icon.passwords, isSelected: selection == .passwords)
                         .accessibilityIdentifier("section.passwords")
@@ -199,7 +151,7 @@ private extension MainView {
         case .passkeys:
             PasskeysView(viewModel: passkeysModel)
         default:
-            PasswordsView(viewModel: passwordsModel, twoFactorModel: twoFactorModel)
+            PasswordsView(viewModel: passwordsModel)
         }
     }
     #endif
@@ -228,7 +180,7 @@ private extension MainView {
             && !subscriptions.isPaywallPresented
             && !gate.hasOpened
             && session.newRecoveryKey == nil
-            && linkedAccounts == nil
+            && !isConfirmingCodeLink
     }
 
     /// Opens the AutoFill setup guide once, the first time it can.
@@ -237,63 +189,13 @@ private extension MainView {
         autoFill.presentGuideIfNeeded()
     }
 
-    /// Handles a pending credential exchange by switching to the vault and
-    /// receiving its items, after the gate when the user can't make changes
-    /// yet, the same as an import from a file.
-    func openPendingImport() {
-        guard let token = pendingImportToken else { return }
-        pendingImportToken = nil
+    /// Shows the password list.
+    func showPasswords() {
         selection = .passwords
-        gate.perform {
-            Task { await exchangeImporter.prepare(token: token, models: exchangeModels) }
-        }
     }
 
-    /// Imports the confirmed items from another app.
-    func runExchangeImport(_ plan: CredentialExchangeImporter.Plan) {
-        Task { await exchangeImporter.run(plan, models: exchangeModels) }
-    }
-
-    /// The models a credential exchange import compares with and stores into.
-    var exchangeModels: CredentialExchangeImporter.Models {
-        CredentialExchangeImporter.Models(vault: passwordsModel, twoFactor: twoFactorModel, cards: cardsModel, passkeys: passkeysModel)
-    }
-
-    /// Handles a pending 2FA setup link by switching to the 2FA tab and asking
-    /// to add its accounts, after the gate when the user can't make changes yet.
-    func openPendingCodeLink() {
-        guard let url = pendingCodeLink else { return }
-        pendingCodeLink = nil
+    /// Shows the 2FA list.
+    func showTwoFactor() {
         selection = .twoFactor
-        gate.perform { confirmLinkedAccounts(in: url) }
     }
-
-    /// Asks to add the accounts in a 2FA setup link, or explains why it can't be read.
-    func confirmLinkedAccounts(in url: URL) {
-        do {
-            linkedAccounts = LinkedAccounts(accounts: try OTPAuthParser.parse(url.absoluteString))
-        } catch {
-            linkError = error.localizedDescription
-        }
-    }
-
-    /// Adds the confirmed accounts, skipping any that already exist.
-    func addLinkedAccounts(_ accounts: [OTPAccount]) {
-        Task {
-            if !twoFactorModel.hasLoaded { await twoFactorModel.refresh() }
-            do {
-                try await twoFactorModel.add(accounts)
-            } catch {
-                linkError = error.muninDescription
-            }
-        }
-    }
-}
-
-/// Accounts from a 2FA setup link, presented as a dialog item.
-private struct LinkedAccounts: Identifiable {
-    /// A unique identifier, so each link presents a new dialog.
-    let id = UUID()
-    /// The accounts in the link.
-    let accounts: [OTPAccount]
 }

@@ -3,9 +3,6 @@ import SwiftUI
 /// A view that shows the card list and the selected card's detail, and
 /// handles creating, editing, and deleting cards.
 struct CardsView: View {
-    /// The app's layout. In the compact layout, the detail opens in a sheet
-    /// instead of a column.
-    @Environment(\.appLayout) private var appLayout
     /// The gate that New Card goes through, which asks to sign in or
     /// subscribe first when needed.
     @Environment(ProAccessGate.self) private var gate
@@ -21,14 +18,6 @@ struct CardsView: View {
     @State private var searchFocusRequest = SearchFocusRequest()
     /// A counter that toolbar buttons increment to play a light haptic.
     @State private var hapticTaps = 0
-    /// A Boolean value that indicates whether the detail panel is visible on
-    /// macOS. It follows the selection one update later; see `columns`.
-    @State private var isDetailVisible = false
-    /// The card shown in the detail panel on macOS. It persists after
-    /// deselection so the panel animates out with its content.
-    @State private var panelItem: CardItem?
-    /// The card open in a sheet in the compact layout, such as on iPhone.
-    @State private var sheetItem: CardItem?
 
     /// The cards and their selection.
     @Bindable var viewModel: CardsViewModel
@@ -58,60 +47,21 @@ struct CardsView: View {
 }
 
 private extension CardsView {
-    /// The list and the detail.
-    ///
-    /// On macOS, the detail floats over the list's trailing edge as a glass
-    /// panel, the same way as the password panel; see ``PasswordsView``. On iOS,
-    /// the detail opens in a sheet in the compact layout and in a
-    /// `NavigationSplitView` column in the regular layout, as in ``PasswordsView``.
-    @ViewBuilder
+    /// The list and the selected card's detail; see ``ListDetailContainer``.
     var columns: some View {
-        #if os(macOS)
-        NavigationStack {
-            listColumn
-                .overlay(alignment: .trailing) {
-                    if isDetailVisible {
-                        CardDetail(item: panelItem, viewModel: viewModel)
-                    }
-                }
-                .onChange(of: viewModel.selectedItem) { _, newItem in
-                    if let newItem { panelItem = newItem }
-                    isDetailVisible = newItem != nil
-                }
-                .animation(DesignKit.Motion.quickBouncy, value: isDetailVisible)
+        ListDetailContainer(selectedItem: viewModel.selectedItem, currentItem: item(withID:), list: listColumn(openSheet:)) { item, isInSheet in
+            CardDetail(item: item, viewModel: viewModel, isInSheet: isInSheet)
         }
-        #else
-        if opensInSheet {
-            NavigationStack {
-                listColumn
-            }
-            .sheet(item: $sheetItem) { item in
-                CardDetail(item: viewModel.items.first { $0.id == item.id }, viewModel: viewModel, isInSheet: true)
-            }
-        } else {
-            NavigationSplitView {
-                listColumn
-            } detail: {
-                CardDetail(item: viewModel.selectedItem, viewModel: viewModel)
-            }
-        }
-        #endif
     }
 
-    /// Opens a card in the sheet, in the compact layout.
-    func openSheet(_ item: CardItem) {
-        sheetItem = item
-    }
-
-    /// A Boolean value that indicates whether the detail opens in a sheet, in
-    /// the compact layout. Otherwise it shows in its own column.
-    var opensInSheet: Bool {
-        appLayout == .compact
+    /// Returns the card with an identifier, or `nil` once it's deleted.
+    func item(withID id: CardItem.ID) -> CardItem? {
+        viewModel.items.first { $0.id == id }
     }
 
     /// The list's navigation chrome: the title, the toolbar, the subscription
     /// banners, and on macOS, the search field.
-    var listColumn: some View {
+    func listColumn(openSheet: @escaping (CardItem) -> Void) -> some View {
         CardList(viewModel: viewModel, pendingDeletion: $pendingDeletion, onEdit: startEditing, onOpen: openSheet)
             .leadingNavigationTitle("cards.title", subtitle: Text(LocalizedKey("vault.subtitle", viewModel.items.count)), showsLockButton: true)
             .toolbar { toolbarContent }

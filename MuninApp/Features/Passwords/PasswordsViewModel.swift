@@ -83,16 +83,16 @@ final class PasswordsViewModel {
     ///   - session: The session that provides the vault key.
     ///   - api: The API that stores the encrypted items.
     ///   - user: The signed-in user.
+    ///   - autoFill: The AutoFill suggestions, shared with the other models that change them.
     ///   - defaults: The user defaults that store the sort order.
     ///   - clipboard: The clipboard passwords are copied to.
-    ///   - autoFill: The AutoFill keyboard suggestions.
     init(
         session: any VaultKeyProvider,
         api: any PasswordsAPI,
         user: any UserSession,
+        autoFill: any AutoFillSuggestions,
         defaults: UserDefaults = .standard,
-        clipboard: any Clipboard = SystemClipboard(),
-        autoFill: any AutoFillSuggestions = SystemAutoFillSuggestions()
+        clipboard: any Clipboard = SystemClipboard()
     ) {
         self.session = session
         self.api = api
@@ -106,22 +106,12 @@ final class PasswordsViewModel {
 
 extension PasswordsViewModel: UnlockPrefetching {}
 
+extension PasswordsViewModel: PasswordImporting {}
+
 // MARK: - Public functions
 extension PasswordsViewModel {
     /// A column the list can be sorted by.
     typealias SortColumn = PasswordListOrder.Column
-
-    /// The result of comparing imported CSV rows against the vault.
-    struct ImportPlan: Identifiable {
-        /// The plan's unique identifier.
-        let id = UUID()
-        /// The rows that aren't in the vault yet.
-        let newItems: [PasswordFields]
-        /// The number of rows skipped as duplicates.
-        let duplicateCount: Int
-        /// The two-factor accounts from the file that aren't stored yet.
-        let twoFactorAccounts: [OTPAccount]
-    }
 
     /// The progress of a running import.
     struct ImportProgress: Equatable {
@@ -260,17 +250,11 @@ extension PasswordsViewModel {
         }
     }
 
-    /// Determines which imported rows are new.
+    /// Returns the imported rows that are new.
     ///
     /// A row is a duplicate when its name, username, and website match an
     /// existing item or an earlier row, ignoring case and surrounding whitespace.
-    ///
-    /// - Parameters:
-    ///   - rows: The rows parsed from the imported file.
-    ///   - twoFactorAccounts: New two-factor accounts from the file, already
-    ///     filtered against stored accounts. They're passed through unchanged.
-    /// - Returns: The rows to import and the number of duplicates skipped.
-    func planImport(_ rows: [PasswordFields], twoFactorAccounts: [OTPAccount]) -> ImportPlan {
+    func newItems(in rows: [PasswordFields]) -> [PasswordFields] {
         /// A case- and whitespace-insensitive key for duplicate checks.
         func key(_ name: String, _ username: String, _ url: String) -> String {
             [name, username, url].map { $0.trimmingCharacters(in: .whitespaces).lowercased() }.joined(separator: "\u{1F}")
@@ -280,24 +264,24 @@ extension PasswordsViewModel {
         for row in rows where seen.insert(key(row.name, row.username, row.url)).inserted {
             newItems.append(row)
         }
-        return ImportPlan(newItems: newItems, duplicateCount: rows.count - newItems.count, twoFactorAccounts: twoFactorAccounts)
+        return newItems
     }
 
-    /// Encrypts and uploads each new row in the plan, a few at a time.
+    /// Encrypts and uploads imported rows, a few at a time.
     ///
     /// Saved items join the list together when the import ends, so the list
     /// is sorted once rather than after every item. Stops at the first
     /// failure and reports it in ``errorMessage``.
     ///
     /// - Returns: The number of items saved.
-    func runImport(_ plan: ImportPlan) async -> Int {
-        let total = plan.newItems.count
+    func add(_ rows: [PasswordFields]) async -> Int {
+        let total = rows.count
         importProgress = ImportProgress(done: 0, total: total)
         defer { importProgress = nil }
         let saved: [PasswordItem]
         do {
             let uploader = PasswordUploader(api: api)
-            saved = try await uploader.upload(plan.newItems, vault: try session.unlockedVault()) { done in
+            saved = try await uploader.upload(rows, vault: try session.unlockedVault()) { done in
                 importProgress = ImportProgress(done: done, total: total)
             }
         } catch let failure as PasswordUploader.Failure {

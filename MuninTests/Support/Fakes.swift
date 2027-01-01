@@ -1,3 +1,4 @@
+import AuthenticationServices
 import CryptoKit
 import Foundation
 @testable import MuninApp
@@ -218,4 +219,98 @@ final class FakeAutoFillSuggestions: AutoFillSuggestions {
     func remove(_ items: [PasswordItem]) {}
     func remove(_ passkeys: [PasskeyItem]) { removedPasskeys += passkeys }
     func removeAll() { removeAllCount += 1 }
+}
+
+/// A credential identity store that records changes instead of touching the system's.
+final class FakeCredentialIdentityStore: CredentialIdentityStoring {
+    /// A change, with the record identifiers of the suggestions involved, sorted.
+    enum Change: Equatable {
+        case save([String])
+        case replace([String])
+        case remove([String])
+        case removeAll
+    }
+
+    /// The changes so far, in order.
+    private(set) var changes: [Change] = []
+    /// Whether the app counts as an enabled AutoFill provider.
+    var isProviderEnabled = true
+
+    func isEnabled() async -> Bool { isProviderEnabled }
+    func save(_ identities: [any ASCredentialIdentity]) async { changes.append(.save(Self.ids(identities))) }
+    func replace(with identities: [any ASCredentialIdentity]) async { changes.append(.replace(Self.ids(identities))) }
+    func remove(_ identities: [any ASCredentialIdentity]) async { changes.append(.remove(Self.ids(identities))) }
+    func removeAll() async { changes.append(.removeAll) }
+
+    /// Returns the sorted record identifiers of suggestions.
+    private static func ids(_ identities: [any ASCredentialIdentity]) -> [String] {
+        identities.compactMap(\.recordIdentifier).sorted()
+    }
+}
+
+/// Passwords for import tests, compared by name only.
+final class FakePasswords: PasswordImporting {
+    /// The stored rows.
+    var stored: [PasswordFields] = []
+    private(set) var hasLoaded = false
+
+    func refresh() async { hasLoaded = true }
+    func newItems(in rows: [PasswordFields]) -> [PasswordFields] {
+        rows.filter { row in !stored.contains { $0.name == row.name } }
+    }
+    func add(_ rows: [PasswordFields]) async -> Int {
+        stored += rows
+        return rows.count
+    }
+}
+
+/// 2FA accounts for import tests.
+final class FakeTwoFactorAccounts: TwoFactorAccountImporting {
+    /// The stored accounts.
+    var stored: [OTPAccount] = []
+    private(set) var hasLoaded = false
+
+    func refresh() async { hasLoaded = true }
+    func newAccounts(in accounts: [OTPAccount]) -> [OTPAccount] {
+        accounts.filter { !stored.contains($0) }
+    }
+    func add(_ accounts: [OTPAccount]) async throws -> Int {
+        stored += accounts
+        return accounts.count
+    }
+}
+
+/// Cards for import tests, compared by number only.
+final class FakeCards: CardImporting {
+    /// The stored cards.
+    var stored: [CardFields] = []
+    private(set) var hasLoaded = false
+
+    func refresh() async { hasLoaded = true }
+    func newCards(in cards: [CardFields]) -> [CardFields] {
+        cards.filter { card in !stored.contains { $0.number == card.number } }
+    }
+    func add(_ cards: [CardFields]) throws -> Int {
+        stored += cards
+        return cards.count
+    }
+}
+
+/// Passkeys for import tests, compared by credential identifier.
+final class FakePasskeys: PasskeyImporting {
+    /// The stored passkeys.
+    var stored: [ImportedPasskey] = []
+    /// The error that adding throws, if any.
+    var addError: (any Error)?
+    private(set) var hasLoaded = false
+
+    func refresh() async { hasLoaded = true }
+    func newPasskeys(in passkeys: [ImportedPasskey]) -> [ImportedPasskey] {
+        passkeys.filter { passkey in !stored.contains { $0.credentialID == passkey.credentialID } }
+    }
+    func add(_ passkeys: [ImportedPasskey]) async throws -> Int {
+        if let addError { throw addError }
+        stored += passkeys
+        return passkeys.count
+    }
 }

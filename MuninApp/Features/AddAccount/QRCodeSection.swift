@@ -14,6 +14,12 @@ struct QRCodeSection: View {
     /// The image selected from Photos (iOS).
     @Binding var photoItem: PhotosPickerItem?
 
+    init(isScanning: Binding<Bool>, isImportingFile: Binding<Bool>, photoItem: Binding<PhotosPickerItem?>) {
+        self._isScanning = isScanning
+        self._isImportingFile = isImportingFile
+        self._photoItem = photoItem
+    }
+
     var body: some View {
         Section {
             #if os(iOS)

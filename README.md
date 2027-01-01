@@ -23,12 +23,17 @@ for iPhone, iPad, and Mac.
   a QR code, opening an `otpauth://` link, or entering the setup key. Google
   Authenticator exports (`otpauth-migration://`) import several accounts at
   once.
-- **AutoFill.** A credential provider extension fills passwords and one-time
-  codes in Safari and other apps.
-- **Import and export.** Import CSV exports from other password managers,
-  including Chrome, Apple Passwords, 1Password, Bitwarden, LastPass, Proton
-  Pass, NordPass, and Firefox. Export passwords as CSV and 2FA accounts as
-  `otpauth://` links.
+- **Passkeys.** Create passkeys when a site offers them and sign in with them,
+  on iPhone, iPad, and Mac. They're stored in the encrypted vault, so they're
+  available on every device you sign in on.
+- **AutoFill.** A credential provider extension fills passwords, passkeys,
+  and one-time codes in Safari and other apps.
+- **Import and export.** Import passwords, 2FA codes, cards, and passkeys
+  straight from Apple Passwords and other apps that support credential
+  exchange (*Export All Items to App*), without a file. Import CSV exports
+  from other password managers, including Chrome, Apple Passwords, 1Password,
+  Bitwarden, LastPass, Proton Pass, NordPass, and Firefox. Export passwords as
+  CSV and 2FA accounts as `otpauth://` links.
 - **Sign in with Apple.** No separate account or password to create.
 - **Localization.** 20 languages: Chinese (Simplified), Czech, Danish, Dutch,
   English, Finnish, French, German, Greek, Icelandic, Italian, Japanese, Korean,
@@ -45,35 +50,63 @@ design and how to report a vulnerability.
 ## Project structure
 
 ```
-MuninApp/              The app target
-├── App/               Menu bar commands (Find, Lock, sections)
+MuninApp/                 The app target
+├── App/                  The macOS app delegate and menu bar commands (Find, Lock, sections)
 ├── Core/
-│   ├── DesignSystem/  Design tokens, shared components, layout and platform helpers, and AppKit color overrides
-│   ├── Domain/        Password items, the password generator, and vault errors
-│   ├── Security/      The vault session's lock states, unlocking (shared with AutoFill), saving the vault key, master password rules, settings, and auto-lock
-│   ├── Services/      The API protocol and client, sign-in, subscription, AutoFill, icons, updates
-│   ├── Utilities/     Keychain, clipboard, localization helpers
-│   └── Vault/         Encryption, key wrapping, decoding, TOTP, and import/export
+│   ├── CredentialExchange/ Reading items that other apps send through credential exchange
+│   ├── Debug/            The test user and demo vault, in Debug builds only
+│   ├── DesignSystem/     Design tokens, shared components such as the list and detail layout, platform helpers, and AppKit color overrides
+│   ├── Domain/           Password, card, and passkey items, the password generator, import protocols, and vault errors
+│   ├── Passkeys/         Creating passkeys and signing in with them (WebAuthn, CBOR)
+│   ├── Security/         The vault session's lock states, unlocking (shared with AutoFill), saving the vault key, master password rules, settings, and auto-lock
+│   ├── Services/         The API protocol and client, sign-in, subscription, AutoFill suggestions, icons, updates
+│   ├── Utilities/        Keychain, clipboard, localization helpers
+│   └── Vault/            Encryption, key wrapping, decoding, TOTP, and CSV import/export
 └── Features/
-    ├── AddAccount/    Adding 2FA accounts by QR code, link, or setup key
-    ├── AutoFill/      AutoFill setup guide and banner
-    ├── Cards/         The card list, detail, and editor
-    ├── Lock/          Sign-in and lock screen
-    ├── Main/          The main window: sidebar, tabs, and the sheet for actions that need a subscription
-    ├── Onboarding/    The welcome screen and vault setup before sign-in
-    ├── Settings/      Settings and changing the master password
-    ├── Subscription/  Paywall and subscription banners
-    ├── TwoFactor/     The list of 2FA codes
-    ├── Vault/         The password list, detail, editor, generator, and the Mac menu bar extra
-    └── VaultKey/      Master password setup and the recovery key
-MuninAutoFill/         The AutoFill credential provider extension
-MuninTests/            Unit tests
-Config/                Build settings
+    ├── AddAccount/       Adding 2FA accounts by QR code, link, or setup key
+    ├── AutoFill/         AutoFill setup guide and banner
+    ├── Cards/            The card list, detail, and editor
+    ├── Import/           Importing from a CSV file or another app, with its confirmation
+    ├── Lock/             Sign-in and lock screen
+    ├── Main/             The main window: sidebar, tabs, 2FA setup links, and the sheet for actions that need a subscription
+    ├── MenuBar/          The Mac menu bar extra
+    ├── Onboarding/       The welcome screen and vault setup before sign-in
+    ├── Passkeys/         The passkey list and detail
+    ├── Passwords/        The password list, detail, editor, and generator
+    ├── Settings/         Settings and changing the master password
+    ├── Subscription/     Paywall and subscription banners
+    ├── TwoFactor/        The list of 2FA codes
+    └── VaultKey/         Master password setup and the recovery key
+MuninAutoFill/            The AutoFill credential provider extension: passwords, passkeys, and one-time codes
+MuninTests/               Unit tests
+MuninUITests/             App Store screenshots
+Config/                   Build settings
+fastlane/                 App Store screenshots and listing
 ```
 
 ## Requirements
 
 Xcode 27.1 or later.
+
+## Development
+
+- **Munin Beta.** Debug builds are a separate app, *Munin Beta*, with the
+  bundle identifier `dev.gidlof.Munin.debug` and a BETA icon, so they can be
+  installed next to the App Store version. They have their own keychain, so
+  you sign in and unlock them separately; the vault is the same.
+- **Sign in with Apple.** Add `dev.gidlof.Munin.debug` to the client IDs of
+  the Apple provider in Supabase, next to `dev.gidlof.Munin`.
+- **Purchases.** The `MuninApp` scheme uses `Store.storekit`, so purchases
+  work in Munin Beta without the App Store. The server can't verify those
+  purchases, so Pro features work fully only against a local server, where
+  `SUBSCRIPTION_REQUIRED` is off by default.
+- **Passkeys and AutoFill.** Turn Munin Beta on in Settings › General ›
+  AutoFill & Passwords. On the Mac, macOS can keep an Xcode build's old
+  AutoFill settings; if the provider doesn't list passkeys, archive and run
+  the app from `/Applications`. [webauthn.io](https://webauthn.io) is handy
+  for creating a passkey and signing in with it.
+- **Credential exchange.** In Apple Passwords, choose *File › Export All Items
+  to App* and pick Munin Beta.
 
 ## License
 

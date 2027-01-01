@@ -30,6 +30,7 @@ All encryption uses Apple [CryptoKit](https://developer.apple.com/documentation/
 | Encrypting vault data and wrapping the vault key | [AES-256](https://csrc.nist.gov/pubs/fips/197/final) in [GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final) mode |
 | Stretching the master password | [PBKDF2](https://www.rfc-editor.org/rfc/rfc8018) with [HMAC](https://www.rfc-editor.org/rfc/rfc2104)-[SHA-256](https://csrc.nist.gov/pubs/fips/180-4/upd1/final), 600,000 iterations, 16-byte random salt |
 | Splitting a secret into a wrapping key and a proof | [HKDF](https://www.rfc-editor.org/rfc/rfc5869) with [SHA-256](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) |
+| Passkeys | [ECDSA](https://csrc.nist.gov/pubs/fips/186-5/final) with P-256 and SHA-256 (ES256) |
 | Storing proofs on the server | [bcrypt](https://www.usenix.org/legacy/events/usenix99/provos/provos.pdf) |
 | Transport | HTTPS over [TLS](https://www.rfc-editor.org/rfc/rfc8446), enforced by [App Transport Security](https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity) |
 
@@ -122,12 +123,49 @@ returns only the wrapped keys and KDF parameters to the app, with
 - **2FA accounts.** Each account (issuer, name, secret, algorithm, digits,
   period) is encoded as JSON and encrypted as one item with AES-256-GCM,
   bound to the user ID. Codes are calculated on the device.
+- **Passkeys.** Each field (site, user name, user handle, credential ID,
+  private key) is encrypted separately with AES-256-GCM, bound to the user ID
+  and to its field (`munin.passkey.v1:<user ID>:<field>`), in the same way as
+  password fields.
 - **In memory.** While the vault is unlocked, names, websites, and usernames
   are decrypted for the list and search. Passwords and notes stay encrypted
   until they're shown, copied, or edited. For cards, the name, cardholder,
   and the last four digits of the number are decrypted; the full number,
   expiry date, security code, and note stay encrypted until they're shown,
-  copied, or edited.
+  copied, or edited. For passkeys, everything but the private key is
+  decrypted; the private key is decrypted only in the AutoFill extension,
+  for the moment it signs a sign-in.
+
+### Passkeys
+
+Munin is a passkey provider for the system's AutoFill.
+
+- **Keys.** A new passkey is an ECDSA P-256 key pair (ES256), created on the
+  device with CryptoKit. Sites that don't accept ES256 are turned down. The
+  private key is encrypted into the vault before it's saved, and the public
+  key goes only to the site.
+- **Registration.** Munin answers with "none" attestation and its AAGUID,
+  `66071211-E653-4E5D-91DA-21B9A096B6C8`. The flags say the user was present
+  and verified, and that the passkey is backed up and can sync: it's in the
+  vault, on every device you sign in on.
+- **Sign-in.** The AutoFill extension unlocks the vault with Face ID or
+  Touch ID, decrypts the private key, signs the authenticator data and the
+  browser's client data hash, and drops the key again. The signature counter
+  is always 0, as for other synced passkeys.
+- **Deleting** a passkey in Munin doesn't remove it from the site's account
+  settings; the site keeps the public key until you remove it there.
+
+### Import
+
+- **From another app.** Apple Passwords and other apps that support
+  credential exchange hand their items to the system, which verifies both
+  apps and transfers the data to Munin directly, without writing a file. Munin
+  receives it with a one-time token, encrypts each item as described above,
+  and uploads it. Passkeys keep their credential ID and private key, so sites
+  accept them without registering again; only P-256 keys are imported.
+- **From a CSV file.** The file is read in memory and isn't changed; Munin
+  reminds you to delete it afterward, since it holds passwords in plain
+  text.
 
 ### Authorization
 
@@ -135,8 +173,8 @@ Every request carries a Supabase access token from Sign in with Apple. The
 server verifies its signature, expiration, and audience, and scopes every
 query to the token's user.
 
-Editing or deleting a password or a card, deleting a 2FA account, replacing the vault
-key, and deleting the account also require a proof in the `X-Munin-Proof`
+Editing or deleting a password or a card, deleting a 2FA account or a
+passkey, replacing the vault key, and deleting the account also require a proof in the `X-Munin-Proof`
 header. The app sends the master password's proof, or the recovery key's
 proof when resetting a forgotten master password. The server accepts either
 proof for any of these requests, and checks it against the bcrypt hashes.
@@ -145,8 +183,8 @@ After five wrong proofs within an hour, the server rejects further proofs for
 that user with `429 Too Many Requests` until the hour has passed. A correct
 proof resets the count.
 
-Deleting the account removes the user's passwords, cards, 2FA accounts,
-subscription link, and wrapped vault key, then the user and their sign-in
+Deleting the account removes the user's passwords, cards, passkeys, 2FA
+accounts, subscription link, and wrapped vault key, then the user and their sign-in
 identities, in one database transaction. When the app provides a fresh Sign
 in with Apple authorization code, the server first revokes the user's Sign in
 with Apple tokens.
@@ -167,6 +205,12 @@ extension share one access group.
   KDF parameters, and the master password's wrapping key and proof are
   stored with `WhenUnlockedThisDeviceOnly`. They never sync and are deleted as
   soon as the vault key is saved to the server.
+
+- **AutoFill suggestions.** So they can appear above the keyboard and in the
+  passkey sheet, the system's credential identity store holds each password's
+  website and username, and each passkey's site, user name, user handle, and
+  credential ID. It never holds passwords or private keys. Signing out
+  removes all of them.
 
 Decrypted vault data isn't written to disk. Exports are built in memory and
 written only to the location the user picks in the save panel.
@@ -202,10 +246,11 @@ The server can't read vault data, but it does see:
 
 - the account from Sign in with Apple, including the email address you chose
   to share,
-- how many passwords, cards, and 2FA accounts you have, their sizes, and when
-  they were created and changed,
+- how many passwords, cards, passkeys, and 2FA accounts you have, their
+  sizes, and when they were created and changed,
 - when a password was last copied: copying a password in the app updates its
   timestamp on the server,
+- when a passkey was last used to sign in, for the same reason,
 - your subscription status.
 
 Website icons are downloaded by the app directly from each website, not

@@ -68,6 +68,8 @@ final class CardsViewModel {
     }
 }
 
+extension CardsViewModel: CardImporting {}
+
 // MARK: - Public functions
 extension CardsViewModel {
     /// A card being edited, paired with its decrypted fields.
@@ -201,6 +203,19 @@ extension CardsViewModel {
         }
         var seen = Set(items.map { key($0.name, $0.lastDigits) })
         return cards.filter { seen.insert(key($0.name, $0.lastDigits)).inserted }
+    }
+
+    /// Adds imported cards to the list immediately and saves them to the server
+    /// in the background, the same as ``create(_:)``.
+    ///
+    /// - Returns: The number of cards added.
+    /// - Throws: An error if the cards can't be encrypted, for example while
+    ///   the vault is locked.
+    func add(_ cards: [CardFields]) throws -> Int {
+        for card in cards {
+            try create(card)
+        }
+        return cards.count
     }
 
     /// Returns the card with every field decrypted for editing.

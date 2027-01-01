@@ -36,12 +36,12 @@ final class AuthManager: UserSession {
     /// - Parameters:
     ///   - tokenProvider: The provider that stores and refreshes session tokens.
     ///   - api: The API used to delete the account.
-    ///   - autoFill: The AutoFill keyboard suggestions, removed on sign-out.
+    ///   - autoFill: The AutoFill suggestions, removed on sign-out.
     ///   - store: The store that keeps the user's ID and email.
     init(
         tokenProvider: AuthTokenProvider = .shared,
         api: any AccountAPI,
-        autoFill: any AutoFillSuggestions = SystemAutoFillSuggestions(),
+        autoFill: any AutoFillSuggestions,
         store: any SessionStore = KeychainSessionStore()
     ) {
         self.tokenProvider = tokenProvider

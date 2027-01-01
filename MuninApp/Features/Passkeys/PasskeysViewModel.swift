@@ -61,12 +61,12 @@ final class PasskeysViewModel {
     ///   - session: The session that provides the vault key.
     ///   - api: The API that stores the encrypted passkeys.
     ///   - user: The signed-in user.
-    ///   - autoFill: The AutoFill suggestions.
+    ///   - autoFill: The AutoFill suggestions, shared with the other models that change them.
     init(
         session: any VaultKeyProvider,
         api: any PasskeysAPI,
         user: any UserSession,
-        autoFill: any AutoFillSuggestions = SystemAutoFillSuggestions()
+        autoFill: any AutoFillSuggestions
     ) {
         self.session = session
         self.api = api
@@ -74,6 +74,8 @@ final class PasskeysViewModel {
         self.autoFill = autoFill
     }
 }
+
+extension PasskeysViewModel: PasskeyImporting {}
 
 // MARK: - Public functions
 extension PasskeysViewModel {
