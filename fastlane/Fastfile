@@ -74,21 +74,27 @@ end
 # Creates the App Store version of the project's version on `platform` ("ios" or "osx") if it
 # doesn't exist, and attaches the build just uploaded. Changes no texts or screenshots, and never submits.
 #
-# Fails if that version can't be edited, such as while it's in review.
-def attach_to_app_store_version(key:, platform:)
-  deliver(
-    api_key: key,
-    app_identifier: APP_ID,
-    platform: platform,
-    app_version: base_setting("MARKETING_VERSION"),
-    build_number: base_setting("CURRENT_PROJECT_VERSION"),
-    skip_binary_upload: true,
-    skip_metadata: true,
-    skip_screenshots: true,
-    submit_for_review: false,
-    force: true,
-    run_precheck_before_submit: false
-  )
+# deliver only picks a build when it submits for review, so this selects it through App Store
+# Connect's API instead, with the token from `api_key`. Fails if the version can't be edited,
+# such as while it's in review, or if Apple hasn't finished processing the build.
+def attach_to_app_store_version(platform:)
+  version_string = base_setting("MARKETING_VERSION")
+  build_number = base_setting("CURRENT_PROJECT_VERSION")
+  api_platform = platform == "osx" ? Spaceship::ConnectAPI::Platform::MAC_OS : Spaceship::ConnectAPI::Platform::IOS
+  app = Spaceship::ConnectAPI::App.find(APP_ID) || UI.user_error!("#{APP_ID} not found in App Store Connect")
+
+  app.ensure_version!(version_string, platform: api_platform)
+  version = app.get_edit_app_store_version(platform: api_platform)
+  UI.user_error!("No editable #{platform} version #{version_string} in App Store Connect") unless version&.version_string == version_string
+
+  build = Spaceship::ConnectAPI::Build.all(
+    app_id: app.id, version: version_string, build_number: build_number, platform: api_platform
+  ).first
+  UI.user_error!("Build #{version_string} (#{build_number}) for #{platform} not found") unless build
+  UI.user_error!("Build #{version_string} (#{build_number}) is #{build.processing_state}, not processed yet") unless build.processing_state == "VALID"
+
+  version.select_build(build_id: build.id)
+  UI.success("Attached build #{version_string} (#{build_number}) to the #{platform} App Store version")
 end
 
 # AppScreens' input: <device>/<language>/ with the screenshots, captions and style.txt files.
@@ -282,7 +288,7 @@ platform :ios do
 
     # A build can only be attached to the App Store version once Apple has processed it.
     upload_to_testflight(api_key: key, skip_waiting_for_build_processing: !app_store)
-    attach_to_app_store_version(key: key, platform: "ios") if app_store
+    attach_to_app_store_version(platform: "ios") if app_store
   end
 end
 
@@ -311,6 +317,6 @@ platform :mac do
       pkg: lane_context[SharedValues::PKG_OUTPUT_PATH],
       skip_waiting_for_build_processing: !app_store
     )
-    attach_to_app_store_version(key: key, platform: "osx") if app_store
+    attach_to_app_store_version(platform: "osx") if app_store
   end
 end
