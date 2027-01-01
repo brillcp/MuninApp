@@ -1,1 +1,1 @@
-Salasanat, kaksivaiheisen tunnistuksen koodit ja kortit salataan laitteellasi ennen kuin ne lähtevät siltä. Täytä ne automaattisesti iPhonessa, iPadissa ja Macissa.
+Salasanat, pääsyavaimet, 2FA-koodit ja kortit salataan laitteellasi ennen kuin ne lähtevät siltä. Täytä ne automaattisesti iPhonessa, iPadissa ja Macissa.

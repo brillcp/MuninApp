@@ -14,8 +14,13 @@ TWEESTAPSCODES
 KAARTEN
 • Bewaar betaalkaarten met kaarthouder, nummer, vervaldatum, beveiligingscode en notities
 
+TOEGANGSSLEUTELS
+• Maak toegangssleutels aan als een website ze aanbiedt, en log in met Face ID of Touch ID
+• Toegangssleutels zijn end-to-end versleuteld in je kluis en staan op al je apparaten
+• Importeer je toegangssleutels uit Apple Wachtwoorden
+
 AUTOMATISCH INVULLEN
-• Vul wachtwoorden en eenmalige codes in Safari en andere apps in
+• Vul wachtwoorden, toegangssleutels en eenmalige codes in Safari en andere apps in
 
 END-TO-END VERSLEUTELD
 • Je kluis wordt versleuteld met AES-256-GCM met een sleutel die je apparaten nooit onversleuteld verlaat
@@ -25,6 +30,7 @@ END-TO-END VERSLEUTELD
 • Open source, zodat iedereen kan nagaan hoe je gegevens worden beschermd
 
 ERIN EN ERUIT
+• Importeer wachtwoorden, tweestapscodes, kaarten en toegangssleutels rechtstreeks uit Apple Wachtwoorden
 • Importeer uit Apple Wachtwoorden, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox en andere CSV-exports
 • Exporteer je wachtwoorden als CSV en je 2FA-accounts als otpauth-links wanneer je wilt
 

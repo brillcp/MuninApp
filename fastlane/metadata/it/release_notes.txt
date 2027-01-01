@@ -1,3 +1,4 @@
-• Nuovo piano annuale: risparmia il 50% rispetto al mensile
-• La schermata dell’abbonamento ora mostra il prezzo mensile di ogni piano
-• Piccoli miglioramenti a design e testi
+• Passkey: creale e accedi con esse su iPhone, iPad e Mac
+• Importa tutto direttamente da Password di Apple, passkey incluse
+• La scheda Cassaforte ora si chiama Password
+• Piccole correzioni e miglioramenti

@@ -1,3 +1,4 @@
-• Novo plano anual: economize 50% em relação ao mensal
-• A tela de assinatura agora mostra o preço mensal de cada plano
-• Pequenas melhorias de design e textos
+• Chaves-senha: crie e inicie sessão com elas no iPhone, iPad e Mac
+• Importe tudo direto do app Senhas da Apple, incluindo chaves-senha
+• A aba Cofre agora se chama Senhas
+• Pequenas correções e melhorias

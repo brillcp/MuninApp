@@ -1,3 +1,4 @@
-• New yearly plan: save 50% compared with paying monthly
-• The subscription screen now shows each plan's price per month
-• Smaller design and text fixes
+• Passkeys: create them and sign in with them on iPhone, iPad, and Mac
+• Import everything straight from Apple Passwords, including passkeys
+• The Vault tab is now called Passwords
+• Smaller fixes and improvements

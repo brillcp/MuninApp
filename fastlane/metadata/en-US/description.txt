@@ -14,8 +14,13 @@ TWO-FACTOR CODES
 CARDS
 • Store payment cards with cardholder, number, expiry date, security code, and notes
 
+PASSKEYS
+• Create passkeys when a site offers them, and sign in with Face ID or Touch ID
+• Passkeys are end-to-end encrypted in your vault and available on all your devices
+• Import your passkeys from Apple Passwords
+
 AUTOFILL
-• Fill passwords and one-time codes in Safari and other apps
+• Fill passwords, passkeys, and one-time codes in Safari and other apps
 
 END-TO-END ENCRYPTED
 • Your vault is encrypted with AES-256-GCM using a key that never leaves your devices unencrypted
@@ -25,6 +30,7 @@ END-TO-END ENCRYPTED
 • Open source, so anyone can review how your data is protected
 
 MOVE IN, MOVE OUT
+• Import passwords, 2FA codes, cards, and passkeys straight from Apple Passwords
 • Import from Apple Passwords, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox, and other CSV exports
 • Export your passwords as CSV and your 2FA accounts as otpauth links at any time
 

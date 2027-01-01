@@ -14,8 +14,13 @@ KAKSIVAIHEISEN TUNNISTUKSEN KOODIT
 KORTIT
 • Tallenna maksukortit kortinhaltijan, numeron, voimassaolon, turvakoodin ja muistiinpanojen kanssa
 
+PÄÄSYAVAIMET
+• Luo pääsyavaimia, kun sivusto tarjoaa niitä, ja kirjaudu Face ID:llä tai Touch ID:llä
+• Pääsyavaimet on salattu päästä päähän holvissasi, ja ne ovat käytössä kaikilla laitteillasi
+• Tuo pääsyavaimesi Applen Salasanoista
+
 AUTOMAATTINEN TÄYTTÖ
-• Täytä salasanat ja kertakäyttökoodit Safarissa ja muissa apeissa
+• Täytä salasanat, pääsyavaimet ja kertakäyttökoodit Safarissa ja muissa apeissa
 
 PÄÄSTÄ PÄÄHÄN SALATTU
 • Holvisi salataan AES-256-GCM:llä avaimella, joka ei koskaan poistu laitteiltasi salaamattomana
@@ -25,6 +30,7 @@ PÄÄSTÄ PÄÄHÄN SALATTU
 • Avoin lähdekoodi, joten kuka tahansa voi tarkistaa, miten tietojasi suojataan
 
 MUUTA SISÄÄN, MUUTA POIS
+• Tuo salasanat, kaksivaiheisen tunnistuksen koodit, kortit ja pääsyavaimet suoraan Applen Salasanoista
 • Tuo Applen Salasanoista, Chromesta, 1Passwordista, Bitwardenista, LastPassista, Proton Passista, NordPassista, Firefoxista ja muista CSV-vienneistä
 • Vie salasanasi CSV-muodossa ja 2FA-tilisi otpauth-linkkeinä milloin tahansa
 

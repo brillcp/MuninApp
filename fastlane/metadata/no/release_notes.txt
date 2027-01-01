@@ -1,3 +1,4 @@
-• Nytt årsabonnement: spar 50 % sammenlignet med å betale månedlig
-• Abonnementsvisningen viser nå prisen per måned for hvert abonnement
-• Mindre forbedringer av design og tekst
+• Passnøkler: opprett dem og logg på med dem på iPhone, iPad og Mac
+• Importer alt rett fra Apple Passord, også passnøkler
+• Fanen Hvelv heter nå Passord
+• Mindre rettelser og forbedringer

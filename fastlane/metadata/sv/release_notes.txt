@@ -1,3 +1,4 @@
-• Nytt årsabonnemang: spara 50 % jämfört med att betala per månad
-• Prenumerationsvyn visar nu varje abonnemangs pris per månad
-• Mindre förbättringar av design och text
+• Lösennycklar: skapa dem och logga in med dem på iPhone, iPad och Mac
+• Importera allt direkt från Apple Lösenord, även lösennycklar
+• Fliken Valv heter nu Lösenord
+• Mindre rättningar och förbättringar

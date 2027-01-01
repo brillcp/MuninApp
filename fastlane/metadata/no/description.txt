@@ -14,8 +14,13 @@ TOFAKTORKODER
 KORT
 • Lagre betalingskort med kortinnehaver, nummer, utløpsdato, sikkerhetskode og notater
 
+PASSNØKLER
+• Opprett passnøkler når et nettsted tilbyr det, og logg på med Face ID eller Touch ID
+• Passnøklene er ende-til-ende-kryptert i hvelvet og finnes på alle enhetene dine
+• Importer passnøklene dine fra Apple Passord
+
 AUTOUTFYLLING
-• Fyll inn passord og engangskoder i Safari og andre apper
+• Fyll inn passord, passnøkler og engangskoder i Safari og andre apper
 
 ENDE-TIL-ENDE-KRYPTERT
 • Hvelvet krypteres med AES-256-GCM med en nøkkel som aldri forlater enhetene dine ukryptert
@@ -25,6 +30,7 @@ ENDE-TIL-ENDE-KRYPTERT
 • Åpen kildekode, så alle kan se hvordan dataene dine beskyttes
 
 FLYTT INN, FLYTT UT
+• Importer passord, tofaktorkoder, kort og passnøkler rett fra Apple Passord
 • Importer fra Apple Passord, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox og andre CSV-eksporter
 • Eksporter passordene som CSV og 2FA-kontoene som otpauth-lenker når som helst
 

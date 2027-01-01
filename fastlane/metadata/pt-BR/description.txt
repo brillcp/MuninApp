@@ -14,8 +14,13 @@ CÓDIGOS DE DOIS FATORES
 CARTÕES
 • Guarde cartões de pagamento com titular, número, validade, código de segurança e notas
 
+CHAVES-SENHA
+• Crie chaves-senha quando um site oferecer e inicie sessão com Face ID ou Touch ID
+• As chaves-senha ficam criptografadas de ponta a ponta no seu cofre e disponíveis em todos os seus dispositivos
+• Importe suas chaves-senha do app Senhas da Apple
+
 PREENCHIMENTO AUTOMÁTICO
-• Preencha senhas e códigos de uso único no Safari e em outros apps
+• Preencha senhas, chaves-senha e códigos de uso único no Safari e em outros apps
 
 CRIPTOGRAFIA DE PONTA A PONTA
 • Seu cofre é criptografado com AES-256-GCM usando uma chave que nunca sai dos seus dispositivos sem criptografia
@@ -25,6 +30,7 @@ CRIPTOGRAFIA DE PONTA A PONTA
 • Código aberto, para que qualquer pessoa possa verificar como seus dados são protegidos
 
 ENTRE E SAIA QUANDO QUISER
+• Importe senhas, códigos de dois fatores, cartões e chaves-senha direto do app Senhas da Apple
 • Importe do app Senhas da Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox e outras exportações CSV
 • Exporte suas senhas em CSV e suas contas 2FA como links otpauth a qualquer momento
 

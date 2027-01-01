@@ -1,3 +1,4 @@
-• Nové roční předplatné: ušetřete 50 % oproti měsíčnímu
-• Obrazovka předplatného nyní ukazuje měsíční cenu každého tarifu
-• Drobná vylepšení vzhledu a textů
+• Přístupové klíče: vytvářejte je a přihlašujte se s nimi na iPhonu, iPadu i Macu
+• Importujte vše přímo z Hesel od Applu, včetně přístupových klíčů
+• Karta Trezor se nyní jmenuje Hesla
+• Drobné opravy a vylepšení

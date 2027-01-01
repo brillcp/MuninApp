@@ -14,8 +14,13 @@ CODES À DEUX FACTEURS
 CARTES
 • Enregistrez vos cartes de paiement avec titulaire, numéro, date d’expiration, code de sécurité et notes
 
+CLÉS D’IDENTIFICATION
+• Créez des clés d’identification quand un site en propose, et connectez-vous avec Face ID ou Touch ID
+• Vos clés sont chiffrées de bout en bout dans votre coffre et disponibles sur tous vos appareils
+• Importez vos clés d’identification depuis Mots de passe d’Apple
+
 REMPLISSAGE AUTOMATIQUE
-• Remplissez mots de passe et codes à usage unique dans Safari et d’autres apps
+• Remplissez mots de passe, clés d’identification et codes à usage unique dans Safari et d’autres apps
 
 CHIFFRÉ DE BOUT EN BOUT
 • Votre coffre est chiffré avec AES-256-GCM à l’aide d’une clé qui ne quitte jamais vos appareils en clair
@@ -25,6 +30,7 @@ CHIFFRÉ DE BOUT EN BOUT
 • Open source, pour que chacun puisse vérifier comment vos données sont protégées
 
 ARRIVER ET PARTIR LIBREMENT
+• Importez mots de passe, codes à deux facteurs, cartes et clés d’identification directement depuis Mots de passe d’Apple
 • Importez depuis Mots de passe d’Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox et d’autres exports CSV
 • Exportez vos mots de passe en CSV et vos comptes 2FA en liens otpauth à tout moment
 

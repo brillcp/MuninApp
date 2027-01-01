@@ -1,3 +1,4 @@
-• Nuevo plan anual: ahorra un 50 % frente al pago mensual
-• La pantalla de suscripción ahora muestra el precio mensual de cada plan
-• Pequeñas mejoras de diseño y textos
+• Llaves de acceso: créalas e inicia sesión con ellas en iPhone, iPad y Mac
+• Importa todo directamente desde Contraseñas de Apple, llaves de acceso incluidas
+• La pestaña Bóveda ahora se llama Contraseñas
+• Pequeñas correcciones y mejoras

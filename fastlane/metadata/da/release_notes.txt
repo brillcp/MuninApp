@@ -1,3 +1,4 @@
-• Nyt årsabonnement: spar 50 % i forhold til at betale månedligt
-• Abonnementsvisningen viser nu hver plans pris pr. måned
-• Mindre forbedringer af design og tekst
+• Adgangsnøgler: opret dem, og log ind med dem på iPhone, iPad og Mac
+• Importér alt direkte fra Apple Adgangskoder, også adgangsnøgler
+• Fanen Boks hedder nu Adgangskoder
+• Mindre rettelser og forbedringer

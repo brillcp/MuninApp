@@ -1,3 +1,4 @@
-• Nieuw jaarabonnement: bespaar 50% ten opzichte van maandelijks betalen
-• Het abonnementsscherm toont nu de prijs per maand van elk abonnement
-• Kleine verbeteringen in ontwerp en teksten
+• Toegangssleutels: maak ze aan en log ermee in op iPhone, iPad en Mac
+• Importeer alles rechtstreeks uit Apple Wachtwoorden, ook toegangssleutels
+• Het tabblad Kluis heet nu Wachtwoorden
+• Kleine verbeteringen en reparaties

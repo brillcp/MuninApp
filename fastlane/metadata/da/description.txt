@@ -14,8 +14,13 @@ TOFAKTORKODER
 KORT
 • Gem betalingskort med kortholder, nummer, udløbsdato, sikkerhedskode og noter
 
+ADGANGSNØGLER
+• Opret adgangsnøgler, når et websted tilbyder det, og log ind med Face ID eller Touch ID
+• Adgangsnøglerne er end-to-end-krypteret i din boks og findes på alle dine enheder
+• Importér dine adgangsnøgler fra Apple Adgangskoder
+
 AUTOUDFYLD
-• Udfyld adgangskoder og engangskoder i Safari og andre apps
+• Udfyld adgangskoder, adgangsnøgler og engangskoder i Safari og andre apps
 
 END-TO-END-KRYPTERET
 • Din boks krypteres med AES-256-GCM med en nøgle, der aldrig forlader dine enheder ukrypteret
@@ -25,6 +30,7 @@ END-TO-END-KRYPTERET
 • Open source, så alle kan se, hvordan dine data beskyttes
 
 FLYT IND, FLYT UD
+• Importér adgangskoder, tofaktorkoder, kort og adgangsnøgler direkte fra Apple Adgangskoder
 • Importér fra Apple Adgangskoder, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox og andre CSV-eksporter
 • Eksportér dine adgangskoder som CSV og dine 2FA-konti som otpauth-links når som helst
 

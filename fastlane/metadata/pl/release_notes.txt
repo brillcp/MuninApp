@@ -1,3 +1,4 @@
-• Nowy plan roczny: oszczędzasz 50% w porównaniu z płatnością miesięczną
-• Ekran subskrypcji pokazuje teraz cenę miesięczną każdego planu
-• Drobne poprawki wyglądu i tekstów
+• Klucze dostępu: twórz je i loguj się nimi na iPhonie, iPadzie i Macu
+• Importuj wszystko prosto z Haseł Apple, także klucze dostępu
+• Karta Sejf nazywa się teraz Hasła
+• Drobne poprawki i ulepszenia

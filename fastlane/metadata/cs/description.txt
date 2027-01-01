@@ -14,8 +14,13 @@ DVOUFÁZOVÉ KÓDY
 KARTY
 • Ukládejte platební karty s držitelem, číslem, platností, bezpečnostním kódem a poznámkami
 
+PŘÍSTUPOVÉ KLÍČE
+• Vytvářejte přístupové klíče, když je web nabízí, a přihlašujte se pomocí Face ID nebo Touch ID
+• Přístupové klíče jsou v trezoru šifrované end-to-end a máte je na všech zařízeních
+• Importujte přístupové klíče z Hesel od Applu
+
 AUTOMATICKÉ VYPLŇOVÁNÍ
-• Vyplňujte hesla a jednorázové kódy v Safari a dalších aplikacích
+• Vyplňujte hesla, přístupové klíče a jednorázové kódy v Safari a dalších aplikacích
 
 ŠIFROVÁNÍ END-TO-END
 • Váš trezor je šifrovaný pomocí AES-256-GCM klíčem, který nikdy neopustí vaše zařízení nezašifrovaný
@@ -25,6 +30,7 @@ AUTOMATICKÉ VYPLŇOVÁNÍ
 • Open source, takže kdokoli může ověřit, jak jsou vaše data chráněna
 
 PŘECHOD SEM I JINAM
+• Importujte hesla, dvoufázové kódy, karty a přístupové klíče přímo z Hesel od Applu
 • Importujte z Hesel od Applu, Chromu, 1Passwordu, Bitwardenu, LastPassu, Proton Passu, NordPassu, Firefoxu a dalších exportů CSV
 • Exportujte hesla jako CSV a účty 2FA jako odkazy otpauth kdykoli
 

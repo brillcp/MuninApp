@@ -1,3 +1,4 @@
-• Neues Jahresabo: 50 % günstiger als monatlich
-• Das Abo-Fenster zeigt jetzt den Monatspreis jedes Abos
-• Kleinere Design- und Textverbesserungen
+• Passkeys: erstellen und damit anmelden auf iPhone, iPad und Mac
+• Alles direkt aus Apple Passwörter importieren, auch Passkeys
+• Der Tab „Tresor“ heißt jetzt „Passwörter“
+• Kleinere Korrekturen und Verbesserungen

@@ -14,8 +14,13 @@ CODICI A DUE FATTORI
 CARTE
 • Salva carte di pagamento con titolare, numero, scadenza, codice di sicurezza e note
 
+PASSKEY
+• Crea passkey quando un sito le offre e accedi con Face ID o Touch ID
+• Le passkey sono crittografate end-to-end nella tua cassaforte e disponibili su tutti i tuoi dispositivi
+• Importa le tue passkey da Password di Apple
+
 RIEMPIMENTO AUTOMATICO
-• Inserisci password e codici monouso in Safari e in altre app
+• Inserisci password, passkey e codici monouso in Safari e in altre app
 
 CRITTOGRAFIA END-TO-END
 • La tua cassaforte è crittografata con AES-256-GCM tramite una chiave che non lascia mai i tuoi dispositivi in chiaro
@@ -25,6 +30,7 @@ CRITTOGRAFIA END-TO-END
 • Open source, così chiunque può verificare come sono protetti i tuoi dati
 
 ENTRA ED ESCI QUANDO VUOI
+• Importa password, codici a due fattori, carte e passkey direttamente da Password di Apple
 • Importa da Password di Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox e altre esportazioni CSV
 • Esporta in qualsiasi momento le password in CSV e gli account 2FA come link otpauth
 

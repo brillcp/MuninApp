@@ -14,8 +14,13 @@ CÓDIGOS DE DOBLE FACTOR
 TARJETAS
 • Guarda tarjetas de pago con titular, número, fecha de vencimiento, código de seguridad y notas
 
+LLAVES DE ACCESO
+• Crea llaves de acceso cuando un sitio las ofrezca e inicia sesión con Face ID o Touch ID
+• Las llaves de acceso están cifradas de extremo a extremo en tu bóveda y disponibles en todos tus dispositivos
+• Importa tus llaves de acceso desde Contraseñas de Apple
+
 AUTOCOMPLETAR
-• Completa contraseñas y códigos de un solo uso en Safari y otras apps
+• Completa contraseñas, llaves de acceso y códigos de un solo uso en Safari y otras apps
 
 CIFRADO DE EXTREMO A EXTREMO
 • Tu bóveda se cifra con AES-256-GCM mediante una clave que nunca sale de tus dispositivos sin cifrar
@@ -25,6 +30,7 @@ CIFRADO DE EXTREMO A EXTREMO
 • Código abierto, para que cualquiera pueda revisar cómo se protegen tus datos
 
 ENTRA Y SAL CUANDO QUIERAS
+• Importa contraseñas, códigos de doble factor, tarjetas y llaves de acceso directamente desde Contraseñas de Apple
 • Importa desde Contraseñas de Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox y otras exportaciones CSV
 • Exporta tus contraseñas en CSV y tus cuentas 2FA como enlaces otpauth cuando quieras
 

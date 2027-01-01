@@ -14,8 +14,13 @@ TVÅFAKTORSKODER
 KORT
 • Spara betalkort med kortinnehavare, nummer, utgångsdatum, säkerhetskod och anteckningar
 
+LÖSENNYCKLAR
+• Skapa lösennycklar när en webbplats erbjuder det och logga in med Face ID eller Touch ID
+• Lösennycklarna är end-to-end-krypterade i ditt valv och finns på alla dina enheter
+• Importera dina lösennycklar från Apple Lösenord
+
 AUTOFYLL
-• Fyll i lösenord och engångskoder i Safari och andra appar
+• Fyll i lösenord, lösennycklar och engångskoder i Safari och andra appar
 
 END-TO-END-KRYPTERAT
 • Ditt valv krypteras med AES-256-GCM med en nyckel som aldrig lämnar dina enheter okrypterad
@@ -25,6 +30,7 @@ END-TO-END-KRYPTERAT
 • Öppen källkod, så att vem som helst kan granska hur dina data skyddas
 
 FLYTTA IN, FLYTTA UT
+• Importera lösenord, tvåfaktorskoder, kort och lösennycklar direkt från Apple Lösenord
 • Importera från Apple Lösenord, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox och andra CSV-exporter
 • Exportera dina lösenord som CSV och dina 2FA-konton som otpauth-länkar när du vill
 

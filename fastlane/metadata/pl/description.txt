@@ -14,8 +14,13 @@ KODY DWUSKŁADNIKOWE
 KARTY
 • Zapisuj karty płatnicze z posiadaczem, numerem, datą ważności, kodem zabezpieczającym i notatkami
 
+KLUCZE DOSTĘPU
+• Twórz klucze dostępu, gdy strona je oferuje, i loguj się za pomocą Face ID lub Touch ID
+• Klucze dostępu są szyfrowane end-to-end w Twoim sejfie i dostępne na wszystkich Twoich urządzeniach
+• Importuj swoje klucze dostępu z Haseł Apple
+
 AUTOUZUPEŁNIANIE
-• Wypełniaj hasła i kody jednorazowe w Safari i innych aplikacjach
+• Wypełniaj hasła, klucze dostępu i kody jednorazowe w Safari i innych aplikacjach
 
 SZYFROWANIE END-TO-END
 • Sejf jest szyfrowany algorytmem AES-256-GCM kluczem, który nigdy nie opuszcza Twoich urządzeń w postaci niezaszyfrowanej
@@ -25,6 +30,7 @@ SZYFROWANIE END-TO-END
 • Otwarty kod źródłowy, więc każdy może sprawdzić, jak chronione są Twoje dane
 
 PRZEPROWADZKA W OBIE STRONY
+• Importuj hasła, kody dwuskładnikowe, karty i klucze dostępu prosto z Haseł Apple
 • Importuj z Haseł Apple, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefoksa i innych eksportów CSV
 • Eksportuj hasła jako CSV, a konta 2FA jako linki otpauth w dowolnej chwili
 

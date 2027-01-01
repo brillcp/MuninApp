@@ -14,8 +14,13 @@ ZWEI-FAKTOR-CODES
 KARTEN
 • Zahlungskarten mit Karteninhaber, Nummer, Ablaufdatum, Sicherheitscode und Notizen speichern
 
+PASSKEYS
+• Passkeys erstellen, wenn eine Website sie anbietet, und mit Face ID oder Touch ID anmelden
+• Passkeys sind Ende-zu-Ende-verschlüsselt in deinem Tresor und auf all deinen Geräten verfügbar
+• Passkeys aus Apple Passwörter importieren
+
 AUTOFILL
-• Passwörter und Einmalcodes in Safari und anderen Apps ausfüllen
+• Passwörter, Passkeys und Einmalcodes in Safari und anderen Apps ausfüllen
 
 ENDE-ZU-ENDE-VERSCHLÜSSELT
 • Dein Tresor wird mit AES-256-GCM verschlüsselt, mit einem Schlüssel, der deine Geräte nie unverschlüsselt verlässt
@@ -25,6 +30,7 @@ ENDE-ZU-ENDE-VERSCHLÜSSELT
 • Open Source, damit jeder prüfen kann, wie deine Daten geschützt sind
 
 UMZIEHEN UND MITNEHMEN
+• Passwörter, Zwei-Faktor-Codes, Karten und Passkeys direkt aus Apple Passwörter importieren
 • Import aus Apple Passwörter, Chrome, 1Password, Bitwarden, LastPass, Proton Pass, NordPass, Firefox und anderen CSV-Exporten
 • Passwörter jederzeit als CSV und 2FA-Konten als otpauth-Links exportieren
 
