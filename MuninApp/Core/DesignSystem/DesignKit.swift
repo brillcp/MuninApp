@@ -216,11 +216,14 @@ nonisolated enum DesignKit {
 
     /// Image names in the asset catalog.
     enum Asset {
-        /// The app icon, shown on the lock screen and the paywall.
+        /// The app icon, shown on the lock screen and the paywall. Debug builds show the beta
+        /// icon, except in App Store screenshots, where fastlane snapshot sets `-FASTLANE_SNAPSHOT`.
         #if DEBUG
-        static let appIcon = "icon-512-beta"
+        static let appIcon = isSnapshot ? "icon-512" : "icon-512-beta"
         /// The app icon's dark variant.
-        static let appIconDark = "icon-dark-512-beta"
+        static let appIconDark = isSnapshot ? "icon-dark-512" : "icon-dark-512-beta"
+        /// A Boolean value that indicates whether the app runs for fastlane snapshot.
+        private static let isSnapshot = ProcessInfo.processInfo.arguments.contains("-FASTLANE_SNAPSHOT")
         #else
         static let appIcon = "icon-512"
         /// The app icon's dark variant.
