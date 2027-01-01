@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Die Datei konnte nicht gelesen werden. Exportiere sie als UTF-8-CSV.";
 "import.progress" = "%lld von %lld werden importiert";
 "import.title" = "Importieren";
+"exchange.confirm.title" = "Aus einer anderen App importieren?";
+"exchange.confirm.message" = "%lld neue Passwörter, %lld 2FA-Konten, %lld Karten und %lld Passkeys werden verschlüsselt und hinzugefügt. %lld Objekte sind bereits in Munin oder können nicht in Munin gespeichert werden und werden übersprungen.";
+"exchange.done.message" = "%lld Passwörter, %lld 2FA-Konten, %lld Karten und %lld Passkeys importiert.";
+"exchange.error" = "Die Objekte aus der anderen App konnten nicht empfangen werden.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "Nach 15 Minuten";

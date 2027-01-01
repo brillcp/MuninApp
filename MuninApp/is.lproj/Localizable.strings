@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Ekki tókst að lesa skrána. Flyttu hana út sem UTF-8 CSV.";
 "import.progress" = "Flytur inn %lld af %lld";
 "import.title" = "Flytja inn";
+"exchange.confirm.title" = "Flytja inn úr öðru forriti?";
+"exchange.confirm.message" = "Ný aðgangsorð: %lld, 2FA-aðgangar: %lld, kort: %lld og aðgangslyklar: %lld verða dulkóðuð og bætt við. Atriði sem eru þegar í Munin eða ekki er hægt að geyma og verður sleppt: %lld.";
+"exchange.done.message" = "Innflutt aðgangsorð: %lld, 2FA-aðgangar: %lld, kort: %lld, aðgangslyklar: %lld.";
+"exchange.error" = "Ekki tókst að taka við atriðunum úr hinu forritinu.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "Eftir 15 mínútur";

@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Kan het bestand niet lezen. Exporteer het als UTF-8-CSV.";
 "import.progress" = "%lld van %lld importeren";
 "import.title" = "Importeer";
+"exchange.confirm.title" = "Importeren uit een andere app?";
+"exchange.confirm.message" = "%lld nieuwe wachtwoorden, %lld 2FA-accounts, %lld kaarten en %lld toegangssleutels worden versleuteld en toegevoegd. %lld onderdelen staan al in Munin of kunnen niet in Munin worden bewaard en worden overgeslagen.";
+"exchange.done.message" = "%lld wachtwoorden, %lld 2FA-accounts, %lld kaarten en %lld toegangssleutels geïmporteerd.";
+"exchange.error" = "Kan de onderdelen uit de andere app niet ontvangen.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "Na 15 minuten";

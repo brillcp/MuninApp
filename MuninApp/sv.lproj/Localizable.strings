@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Kunde inte läsa filen. Exportera den som UTF-8-CSV.";
 "import.progress" = "Importerar %lld av %lld";
 "import.title" = "Importera";
+"exchange.confirm.title" = "Importera från en annan app?";
+"exchange.confirm.message" = "%lld nya lösenord, %lld 2FA-konton, %lld kort och %lld lösennycklar krypteras och läggs till. %lld objekt finns redan i Munin eller kan inte sparas i Munin och hoppas över.";
+"exchange.done.message" = "%lld lösenord, %lld 2FA-konton, %lld kort och %lld lösennycklar importerades.";
+"exchange.error" = "Det gick inte att ta emot objekten från den andra appen.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "Efter 15 minuter";

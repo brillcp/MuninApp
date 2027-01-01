@@ -252,6 +252,10 @@
 "import.error.unreadable" = "ファイルを読み取れませんでした。UTF-8 の CSV として書き出してください。";
 "import.progress" = "%lld / %lld 件を読み込み中";
 "import.title" = "読み込む";
+"exchange.confirm.title" = "別のアプリから読み込みますか？";
+"exchange.confirm.message" = "新しいパスワード %lld 件、2FA アカウント %lld 件、カード %lld 件、パスキー %lld 件を暗号化して追加します。%lld 件の項目はすでに Munin にあるか Munin に保存できないため、スキップします。";
+"exchange.done.message" = "パスワード %lld 件、2FA アカウント %lld 件、カード %lld 件、パスキー %lld 件を読み込みました。";
+"exchange.error" = "別のアプリから項目を受け取れませんでした。";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "15 分後";

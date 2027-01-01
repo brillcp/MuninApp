@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Soubor nelze přečíst. Exportujte ho jako CSV v kódování UTF-8.";
 "import.progress" = "Import %lld z %lld";
 "import.title" = "Import";
+"exchange.confirm.title" = "Importovat z jiné aplikace?";
+"exchange.confirm.message" = "Nová hesla: %lld, účty 2FA: %lld, karty: %lld a přístupové klíče: %lld budou zašifrovány a přidány. Položky, které už v Muninu jsou nebo je v něm nelze uložit (budou přeskočeny): %lld.";
+"exchange.done.message" = "Importovaná hesla: %lld, účty 2FA: %lld, karty: %lld, přístupové klíče: %lld.";
+"exchange.error" = "Položky z jiné aplikace se nepodařilo přijmout.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "Po 15 minutách";

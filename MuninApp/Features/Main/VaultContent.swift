@@ -13,13 +13,15 @@ struct VaultContent: View {
 
     /// A pending two-factor setup link, passed to the main view.
     @Binding var pendingCodeLink: URL?
+    /// The token of a pending credential exchange, passed to the main view.
+    @Binding var pendingImportToken: UUID?
 
     var body: some View {
         @Bindable var session = session
         if session.state == .needsMasterPassword {
             MasterPasswordSetupView()
         } else {
-            MainView(pendingCodeLink: $pendingCodeLink)
+            MainView(pendingCodeLink: $pendingCodeLink, pendingImportToken: $pendingImportToken)
                 .sheet(item: $session.newRecoveryKey) { item in
                     RecoveryKeyView(recoveryKey: item.key)
                 }

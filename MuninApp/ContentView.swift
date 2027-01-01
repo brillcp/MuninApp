@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Playgrounds
 import SwiftUI
 
@@ -45,6 +46,8 @@ struct ContentView: View {
     /// The app handles `otpauth` and `otpauth-migration` links, for example
     /// when chosen under "Set Up Codes In" in the system settings.
     @State private var pendingCodeLink: URL?
+    /// The pending credential exchange from another app, such as Apple Passwords.
+    @State private var exchangeInbox = CredentialExchangeInbox.shared
     /// A Boolean value that indicates whether the welcome sheet is presented.
     @State private var isWelcomePresented = false
     /// A Boolean value that indicates whether the welcome sheet was closed
@@ -58,7 +61,7 @@ struct ContentView: View {
                 if showsLockScreen {
                     LockView()
                 } else {
-                    VaultContent(pendingCodeLink: $pendingCodeLink)
+                    VaultContent(pendingCodeLink: $pendingCodeLink, pendingImportToken: $exchangeInbox.token)
                 }
             }
             .transition(.opacity.combined(with: .scale(1.1)))
@@ -71,6 +74,7 @@ struct ContentView: View {
         .resolvesAppLayout()
         .task(id: auth.userID, prepare)
         .onOpenURL(perform: handleURL)
+        .onContinueUserActivity(ASCredentialExchangeActivity, perform: exchangeInbox.receive)
         .task(updateChecker.check)
         .alert("update.title", isPresented: $updateChecker.isAlertPresented) {
             Button("update.now", action: openStore)

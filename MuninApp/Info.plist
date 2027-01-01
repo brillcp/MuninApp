@@ -10,6 +10,12 @@
 		<true/>
 		<key>ProvidesPasswords</key>
 		<true/>
+		<key>SupportedCredentialExchangeVersions</key>
+		<array>
+			<string>1.0</string>
+		</array>
+		<key>SupportsCredentialExchange</key>
+		<true/>
 	</dict>
 	<key>CFBundleURLTypes</key>
 	<array>
@@ -29,6 +35,10 @@
 	<string>$(MUNIN_API_HOST)</string>
 	<key>MuninKeychainGroup</key>
 	<string>$(AppIdentifierPrefix)$(APP_BUNDLE_ID).shared</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>ASCredentialExchangeActivity</string>
+	</array>
 	<key>SupabaseHost</key>
 	<string>$(SUPABASE_HOST)</string>
 	<key>SupabasePublishableKey</key>

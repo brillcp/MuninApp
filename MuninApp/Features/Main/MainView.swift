@@ -33,9 +33,13 @@ struct MainView: View {
     @State private var linkedAccounts: LinkedAccounts?
     /// The reason a 2FA setup link couldn't be added, shown in an alert.
     @State private var linkError: String?
+    /// The import of items that another app sent through credential exchange.
+    @State private var exchangeImporter = CredentialExchangeImporter()
 
     /// A 2FA setup link that opened the app, cleared once handled.
     @Binding var pendingCodeLink: URL?
+    /// The token of a credential exchange that opened the app, cleared once handled.
+    @Binding var pendingImportToken: UUID?
 
     var body: some View {
         @Bindable var subscriptions = subscriptions
@@ -44,6 +48,7 @@ struct MainView: View {
         @Bindable var passkeysModel = passkeysModel
         @Bindable var autoFill = autoFill
         @Bindable var gate = gate
+        @Bindable var exchangeImporter = exchangeImporter
         sections
             .task(id: session.state == .unlocked, startSubscriptions)
             .task(id: session.state == .unlocked, loadPasskeys)
@@ -73,6 +78,25 @@ struct MainView: View {
                 Text(message)
             }
             .onChange(of: pendingCodeLink, initial: true, openPendingCodeLink)
+            .onChange(of: pendingImportToken, initial: true, openPendingImport)
+            .confirmationDialog("exchange.confirm.title", item: $exchangeImporter.plan, titleVisibility: .visible) { plan in
+                Button("import.confirm.buttonAll") { runExchangeImport(plan) }
+                    .disabled(plan.isEmpty)
+            } message: { plan in
+                Text(LocalizedKey(
+                    "exchange.confirm.message",
+                    plan.passwords.newItems.count,
+                    plan.passwords.twoFactorAccounts.count,
+                    plan.cards.count,
+                    plan.passkeys.count,
+                    plan.skippedCount
+                ))
+            }
+            .alert("import.title", item: $exchangeImporter.message) { _ in
+                Button("global.done") {}
+            } message: { message in
+                Text(message)
+            }
             .onChange(of: canPresentAutoFillGuide, initial: true, presentAutoFillGuide)
             .confirmationDialog("codes.link.title", item: $linkedAccounts, titleVisibility: .visible) { linked in
                 Button("codes.link.add") { addLinkedAccounts(linked.accounts) }
@@ -211,6 +235,28 @@ private extension MainView {
     func presentAutoFillGuide() {
         guard canPresentAutoFillGuide else { return }
         autoFill.presentGuideIfNeeded()
+    }
+
+    /// Handles a pending credential exchange by switching to the vault and
+    /// receiving its items, after the gate when the user can't make changes
+    /// yet, the same as an import from a file.
+    func openPendingImport() {
+        guard let token = pendingImportToken else { return }
+        pendingImportToken = nil
+        selection = .vault
+        gate.perform {
+            Task { await exchangeImporter.prepare(token: token, models: exchangeModels) }
+        }
+    }
+
+    /// Imports the confirmed items from another app.
+    func runExchangeImport(_ plan: CredentialExchangeImporter.Plan) {
+        Task { await exchangeImporter.run(plan, models: exchangeModels) }
+    }
+
+    /// The models a credential exchange import compares with and stores into.
+    var exchangeModels: CredentialExchangeImporter.Models {
+        CredentialExchangeImporter.Models(vault: vaultModel, twoFactor: twoFactorModel, cards: cardsModel, passkeys: passkeysModel)
     }
 
     /// Handles a pending 2FA setup link by switching to the 2FA tab and asking

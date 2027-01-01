@@ -83,6 +83,7 @@
 			membershipExceptions = (
 				"/Localized: Localizable.strings",
 				"/Localized: Localizable.stringsdict",
+				Core/CredentialExchange/ImportedPasskey.swift,
 				Core/DesignSystem/AccentSpinner.swift,
 				Core/DesignSystem/DesignKit.swift,
 				Core/DesignSystem/WebsiteIcon.swift,

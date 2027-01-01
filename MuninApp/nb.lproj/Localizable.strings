@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Kunne ikke lese filen. Eksporter den som UTF-8-CSV.";
 "import.progress" = "Importerer %lld av %lld";
 "import.title" = "Importer";
+"exchange.confirm.title" = "Importere fra en annen app?";
+"exchange.confirm.message" = "%lld nye passord, %lld 2FA-kontoer, %lld kort og %lld passnøkler krypteres og legges til. %lld elementer finnes allerede i Munin eller kan ikke lagres i Munin og hoppes over.";
+"exchange.done.message" = "Importerte %lld passord, %lld 2FA-kontoer, %lld kort og %lld passnøkler.";
+"exchange.error" = "Kunne ikke motta elementene fra den andre appen.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "Etter 15 minutter";

@@ -9,8 +9,10 @@ CURRENT_PROJECT_VERSION = 2545.1053
 DEVELOPMENT_TEAM = V39999UVRP
 
 // The app's bundle identifier. The AutoFill extension appends `.AutoFill`, and
-// the shared keychain group appends `.shared`.
+// the shared keychain group appends `.shared`. Debug builds are Munin Beta, a
+// separate app that can be installed next to the App Store version.
 APP_BUNDLE_ID = dev.gidlof.Munin
+APP_BUNDLE_ID[config=Debug] = dev.gidlof.Munin.debug
 
 // The host of the Munin API.
 MUNIN_API_HOST = munin-baemyjv7oq-ew.a.run.app

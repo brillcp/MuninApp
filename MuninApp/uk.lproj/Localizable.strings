@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Не вдалося прочитати файл. Експортуйте його як CSV у кодуванні UTF-8.";
 "import.progress" = "Імпорт: %lld з %lld";
 "import.title" = "Імпорт";
+"exchange.confirm.title" = "Імпортувати з іншої програми?";
+"exchange.confirm.message" = "Нових паролів: %lld, облікових записів 2FA: %lld, карток: %lld і ключів входу: %lld — їх буде зашифровано й додано. Об’єктів, які вже є в Munin або не можуть у ньому зберігатися: %lld — їх буде пропущено.";
+"exchange.done.message" = "Імпортовано паролів: %lld, облікових записів 2FA: %lld, карток: %lld, ключів входу: %lld.";
+"exchange.error" = "Не вдалося отримати об’єкти з іншої програми.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "Через 15 хвилин";

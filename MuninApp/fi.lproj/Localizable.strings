@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Tiedostoa ei voitu lukea. Vie se UTF-8-muotoisena CSV-tiedostona.";
 "import.progress" = "Tuodaan %lld/%lld";
 "import.title" = "Tuo";
+"exchange.confirm.title" = "Tuodaanko toisesta apista?";
+"exchange.confirm.message" = "%lld uutta salasanaa, %lld 2FA-tiliä, %lld korttia ja %lld pääsyavainta salataan ja lisätään. %lld kohdetta on jo Muninissa tai niitä ei voi tallentaa Muniniin, ja ne ohitetaan.";
+"exchange.done.message" = "%lld salasanaa, %lld 2FA-tiliä, %lld korttia ja %lld pääsyavainta tuotiin.";
+"exchange.error" = "Kohteita ei voitu vastaanottaa toisesta apista.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "15 minuutin jälkeen";

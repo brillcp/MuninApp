@@ -9,6 +9,10 @@ import SwiftUI
 /// model once, passes each its dependencies, and puts the models in the
 /// environment of all scenes.
 @main struct MyApp: App {
+    #if os(macOS)
+    /// The app delegate, which receives credential exchanges on macOS.
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    #endif
     @State private var auth: AuthManager
     @State private var session: VaultSession
     /// The password list, shared by the main window and the Mac menu bar.

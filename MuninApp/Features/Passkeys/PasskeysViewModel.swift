@@ -133,6 +133,35 @@ extension PasskeysViewModel {
         }
     }
 
+    /// Returns the passkeys that aren't stored yet, comparing credential identifiers.
+    func newPasskeys(in passkeys: [ImportedPasskey]) -> [ImportedPasskey] {
+        var seen = Set(items.map(\.credentialID))
+        return passkeys.filter { seen.insert($0.credentialID).inserted }
+    }
+
+    /// Encrypts and stores passkeys received from another app, then reloads
+    /// the list and its AutoFill suggestions.
+    ///
+    /// Stops at the first passkey that can't be saved; the ones before it stay saved.
+    ///
+    /// - Returns: The number of passkeys added.
+    func add(_ passkeys: [ImportedPasskey]) async throws -> Int {
+        guard !passkeys.isEmpty else { return 0 }
+        let vault = try session.unlockedVault()
+        var added = 0
+        do {
+            for passkey in passkeys {
+                _ = try await api.createPasskey(try PasskeyDecoder.seal(passkey, vault: vault))
+                added += 1
+            }
+        } catch {
+            await refresh()
+            throw error
+        }
+        await refresh()
+        return added
+    }
+
     /// Removes all decrypted data and cancels deletes in flight, for example
     /// when the vault locks or the user signs out.
     func clear() {

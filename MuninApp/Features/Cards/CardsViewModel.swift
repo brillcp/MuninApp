@@ -192,6 +192,17 @@ extension CardsViewModel {
         }
     }
 
+    /// Returns the cards that aren't stored yet, comparing name and last
+    /// four digits, case-insensitively.
+    func newCards(in cards: [CardFields]) -> [CardFields] {
+        /// A key for duplicate checks.
+        func key(_ name: String, _ lastDigits: String) -> String {
+            name.trimmingCharacters(in: .whitespaces).lowercased() + "\u{1F}" + lastDigits
+        }
+        var seen = Set(items.map { key($0.name, $0.lastDigits) })
+        return cards.filter { seen.insert(key($0.name, $0.lastDigits)).inserted }
+    }
+
     /// Returns the card with every field decrypted for editing.
     ///
     /// - Returns: The draft, or `nil` if the fields can't be decrypted, for

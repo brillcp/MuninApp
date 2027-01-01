@@ -252,6 +252,10 @@
 "import.error.unreadable" = "无法读取文件。请将其导出为 UTF-8 CSV。";
 "import.progress" = "正在导入第 %lld 个，共 %lld 个";
 "import.title" = "导入";
+"exchange.confirm.title" = "要从其他 App 导入吗？";
+"exchange.confirm.message" = "将加密并添加 %lld 个新密码、%lld 个 2FA 账户、%lld 张卡片和 %lld 个通行密钥。%lld 个项目已在 Munin 中或无法存储在 Munin 中，将被跳过。";
+"exchange.done.message" = "已导入 %lld 个密码、%lld 个 2FA 账户、%lld 张卡片和 %lld 个通行密钥。";
+"exchange.error" = "无法从其他 App 接收项目。";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "15 分钟后";

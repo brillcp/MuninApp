@@ -252,6 +252,10 @@
 "import.error.unreadable" = "Nie można odczytać pliku. Wyeksportuj go jako CSV w kodowaniu UTF-8.";
 "import.progress" = "Importowanie %lld z %lld";
 "import.title" = "Importuj";
+"exchange.confirm.title" = "Zaimportować z innej aplikacji?";
+"exchange.confirm.message" = "Nowe hasła: %lld, konta 2FA: %lld, karty: %lld i klucze dostępu: %lld zostaną zaszyfrowane i dodane. Elementy, które już są w Munin lub nie mogą być w nim przechowywane (zostaną pominięte): %lld.";
+"exchange.done.message" = "Zaimportowane hasła: %lld, konta 2FA: %lld, karty: %lld, klucze dostępu: %lld.";
+"exchange.error" = "Nie udało się odebrać elementów z innej aplikacji.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "Po 15 minutach";

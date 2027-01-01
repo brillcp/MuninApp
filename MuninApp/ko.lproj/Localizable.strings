@@ -252,6 +252,10 @@
 "import.error.unreadable" = "파일을 읽을 수 없습니다. UTF-8 CSV로 내보내십시오.";
 "import.progress" = "%lld/%lld 가져오는 중";
 "import.title" = "가져오기";
+"exchange.confirm.title" = "다른 앱에서 가져오겠습니까?";
+"exchange.confirm.message" = "새 암호 %lld개, 2FA 계정 %lld개, 카드 %lld개, 패스키 %lld개가 암호화되어 추가됩니다. 항목 %lld개는 이미 Munin에 있거나 Munin에 저장할 수 없으므로 건너뜁니다.";
+"exchange.done.message" = "암호 %lld개, 2FA 계정 %lld개, 카드 %lld개, 패스키 %lld개를 가져왔습니다.";
+"exchange.error" = "다른 앱에서 항목을 받을 수 없습니다.";
 
 /** Auto-lock **/
 "autoLock.fifteenMinutes" = "15분 후";

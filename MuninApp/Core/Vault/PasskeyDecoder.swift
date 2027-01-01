@@ -53,15 +53,31 @@ nonisolated enum PasskeyDecoder {
         userHandle: Data,
         vault: UnlockedVault
     ) throws -> PasskeyFieldsBody {
+        try seal(ImportedPasskey(
+            relyingParty: relyingParty,
+            userName: userName,
+            userHandle: userHandle,
+            credentialID: registration.credentialID,
+            privateKey: registration.privateKey
+        ), vault: vault)
+    }
+
+    /// Encrypts a passkey's fields separately, binding each ciphertext to its field.
+    ///
+    /// - Parameters:
+    ///   - passkey: The passkey, such as one received from another app.
+    ///   - vault: The unlocked vault.
+    /// - Returns: The request body with every field encrypted.
+    static func seal(_ passkey: ImportedPasskey, vault: UnlockedVault) throws -> PasskeyFieldsBody {
         func seal(_ value: Data, _ field: PasskeyField) throws -> String {
             try VaultCrypto.seal(value, passkeyField: field, key: vault.key, userID: vault.userID)
         }
         return PasskeyFieldsBody(
-            relyingParty: try seal(Data(relyingParty.utf8), .relyingParty),
-            userName: try seal(Data(userName.utf8), .userName),
-            userHandle: try seal(userHandle, .userHandle),
-            credentialID: try seal(registration.credentialID, .credentialID),
-            privateKey: try seal(registration.privateKey, .privateKey)
+            relyingParty: try seal(Data(passkey.relyingParty.utf8), .relyingParty),
+            userName: try seal(Data(passkey.userName.utf8), .userName),
+            userHandle: try seal(passkey.userHandle, .userHandle),
+            credentialID: try seal(passkey.credentialID, .credentialID),
+            privateKey: try seal(passkey.privateKey, .privateKey)
         )
     }
 
