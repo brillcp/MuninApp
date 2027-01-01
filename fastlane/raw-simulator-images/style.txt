@@ -1,0 +1,2 @@
+background: #1F5C45, #2E7D5E
+text-color: #FFFFFF
