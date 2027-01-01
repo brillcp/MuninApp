@@ -18,7 +18,7 @@ enum TestUser {
     static let id = "00000000-0000-4000-8000-000000000001"
     /// The user's email, the same as in the demo vault used for App Store
     /// screenshots, since the lock screen shows it.
-    static let email = "alex.morgan@example.com"
+    static let email = "victor.gidlow@email.com"
 
     /// Clears what earlier runs left on this device, so the app starts as a
     /// first launch: every Keychain item, such as the session, a vault created
