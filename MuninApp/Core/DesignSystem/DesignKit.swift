@@ -217,9 +217,15 @@ nonisolated enum DesignKit {
     /// Image names in the asset catalog.
     enum Asset {
         /// The app icon, shown on the lock screen and the paywall.
+        #if DEBUG
+        static let appIcon = "icon-512-beta"
+        /// The app icon's dark variant.
+        static let appIconDark = "icon-dark-512-beta"
+        #else
         static let appIcon = "icon-512"
         /// The app icon's dark variant.
         static let appIconDark = "icon-dark-512"
+        #endif
         /// The raven artwork behind the lock screen.
         static let lockArtwork = "corpus"
         static let lockArtworkDark = "corpus-dark-2"
