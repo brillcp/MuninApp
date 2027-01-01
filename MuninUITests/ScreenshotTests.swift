@@ -22,8 +22,8 @@ final class ScreenshotTests: XCTestCase {
         snapshot("1-lock")
     }
 
-    /// The passwords, 2FA, passkeys, and cards, in one launch. On iPad, the
-    /// password list shows a password beside it.
+    /// The passwords, 2FA, passkeys, and cards, in one launch. On iPad, each
+    /// list shows its first item beside it.
     func testMainScreens() {
         let app = launch(demo: "vault")
         unlock(app)
@@ -40,11 +40,15 @@ final class ScreenshotTests: XCTestCase {
         snapshot("3-codes")
 
         open("passkeys", tabIndex: 2, in: app)
-        XCTAssertTrue(app.staticTexts["github.com"].waitForExistence(timeout: 30))
+        let passkeyRow = app.staticTexts["github.com"].firstMatch
+        XCTAssertTrue(passkeyRow.waitForExistence(timeout: 30))
+        if isPad { passkeyRow.tap() }
         snapshot("4-passkeys")
 
         open("cards", tabIndex: 3, in: app)
-        XCTAssertTrue(app.staticTexts["Everyday Visa"].waitForExistence(timeout: 30))
+        let cardRow = app.staticTexts["Everyday Visa"].firstMatch
+        XCTAssertTrue(cardRow.waitForExistence(timeout: 30))
+        if isPad { cardRow.tap() }
         snapshot("5-cards")
     }
 

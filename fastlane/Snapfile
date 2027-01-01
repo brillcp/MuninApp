@@ -1,6 +1,6 @@
 # Settings for fastlane snapshot, which runs ScreenshotTests in MuninUITests.
 # Run it through `bundle exec fastlane screenshots`, which also picks the
-# simulators and moves the images into AppScreens' folders.
+# simulators and moves the images into their device folders next to the captions.
 
 project("MuninApp.xcodeproj")
 scheme("MuninScreenshots")
@@ -12,8 +12,9 @@ languages([
   "ja", "ko", "nl-NL", "nb-NO", "pl", "pt-BR", "ru", "sv", "uk", "zh-Hans"
 ])
 
-output_directory("fastlane/snapshots")
-clear_previous_screenshots(true)
+output_directory("fastlane/raw-simulator-images")
+# Keeps the captions, and the screenshots a run with languages:, tests: or devices: doesn't retake.
+clear_previous_screenshots(false)
 # The screenshots lane sets the 9:41 status bar once with simctl. snapshot's own
 # override relaunches both simulators for every language.
 override_status_bar(false)

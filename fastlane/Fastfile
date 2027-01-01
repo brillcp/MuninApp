@@ -98,35 +98,18 @@ def attach_to_app_store_version(platform:)
 end
 
 # AppScreens' input: <device>/<language>/ with the screenshots, captions and style.txt files.
-# The iPhone and iPad screenshots come from the screenshots lane and are ignored by git.
-APPSCREENS_INPUT = File.expand_path("appscreens", __dir__)
+# snapshot writes the iPhone and iPad screenshots straight in here; they're ignored by git.
+RAW_SIMULATOR_IMAGES = File.expand_path("raw-simulator-images", __dir__)
 
-# The App Store images AppScreens makes, in folders by device and App Store language, such as
-# iphone/de-DE. build/ is ignored by git.
-APPSCREENS_OUTPUT = File.expand_path("../build/appscreens", __dir__)
+# The App Store images AppScreens makes, in the folders deliver uploads from: ios/<language>/ for
+# iPhone and iPad, mac/<language>/ for Mac. Each file has its device first, such as
+# ios/de-DE/ipad-5-cards.png, so the images stay in their order per device. Ignored by git.
+FINAL_ASC_IMAGES = File.expand_path("final-asc-images", __dir__)
 
 # Makes the App Store images with AppScreens (`make install` in the AppScreens repo). Images that
 # are up to date are skipped.
 def design_screenshots
-  sh("appscreens", APPSCREENS_INPUT, "--appstore", APPSCREENS_OUTPUT)
-end
-
-# Copies the AppScreens images into the folders deliver uploads from: iPhone and iPad into
-# fastlane/screenshots/<language>/, Mac into fastlane/screenshots_mac/<language>/. Each file
-# gets its device as a prefix, so the images stay in their order per device.
-def collect_screenshots
-  { "screenshots" => %w[iphone ipad], "screenshots_mac" => %w[mac] }.each do |folder, devices|
-    target = File.expand_path(folder, __dir__)
-    FileUtils.rm_rf(target)
-    devices.each do |device|
-      Dir.glob(File.join(APPSCREENS_OUTPUT, device, "*", "*.png")).sort.each do |image|
-        destination = File.join(target, File.basename(File.dirname(image)))
-        FileUtils.mkdir_p(destination)
-        FileUtils.cp(image, File.join(destination, "#{device}-#{File.basename(image)}"))
-      end
-    end
-    UI.message("#{folder}: #{Dir.glob(File.join(target, '*', '*.png')).count} images")
-  end
+  sh("appscreens", RAW_SIMULATOR_IMAGES, "--appstore", FINAL_ASC_IMAGES, "--deliver")
 end
 
 # The simulators the screenshots are taken on, by their names in `xcrun simctl list devices`: a
@@ -144,8 +127,8 @@ SCREENSHOT_DERIVED_DATA = File.expand_path("../build/screenshots", __dir__)
 APP_STORE_LANGUAGES = { "nb-NO" => "no" }
 
 desc "Takes the iPhone and iPad screenshots in every language with fastlane snapshot (see Snapfile),"
-desc "copies them into fastlane/appscreens and makes the App Store images with AppScreens into"
-desc "build/appscreens. Upload them with the listing lane."
+desc "into fastlane/raw-simulator-images and makes the App Store images with AppScreens into"
+desc "fastlane/final-asc-images. Upload them with the listing lane."
 desc "With languages:en-US,sv, captures only those languages. With tests:testMasterPassword, runs only"
 desc "those ScreenshotTests tests, on the iPhone only if they're iPhone-only; the other screenshots"
 desc "stay as they are. With devices:iPad26, captures only on that simulator (iOS26 or iPad26)."
@@ -173,7 +156,7 @@ lane :screenshots do |options|
      "-destination", "generic/platform=iOS Simulator",
      "-derivedDataPath", SCREENSHOT_DERIVED_DATA)
 
-  # A failing test in one language shouldn't throw away the others: copy and design what was
+  # A failing test in one language shouldn't throw away the others: move and design what was
   # captured, then fail the lane.
   capture_error = nil
   begin
@@ -187,8 +170,10 @@ lane :screenshots do |options|
   rescue => error
     capture_error = error
   end
-  copied = 0
-  Dir.glob(File.expand_path("snapshots/*/*.png", __dir__)).sort.each do |image|
+  # snapshot writes <simulator language>/<simulator>-<name>.png; each image moves to
+  # <device>/<App Store language>/<name>.png in the same folder, next to its caption.
+  moved = 0
+  Dir.glob(File.join(RAW_SIMULATOR_IMAGES, "*", "*.png")).sort.each do |image|
     file = File.basename(image)
     device_name = SCREENSHOT_DEVICES.find { |name| file.start_with?("#{name}-") }
     next unless device_name
@@ -197,12 +182,16 @@ lane :screenshots do |options|
     device = device_name.include?("iPad") ? "ipad" : "iphone"
     simulator_language = File.basename(File.dirname(image))
     language = APP_STORE_LANGUAGES.fetch(simulator_language, simulator_language)
-    destination = File.join(APPSCREENS_INPUT, device, language)
+    destination = File.join(RAW_SIMULATOR_IMAGES, device, language)
     FileUtils.mkdir_p(destination)
-    FileUtils.cp(image, File.join(destination, file.delete_prefix("#{device_name}-")))
-    copied += 1
+    FileUtils.mv(image, File.join(destination, file.delete_prefix("#{device_name}-")))
+    moved += 1
   end
-  UI.success("Copied #{copied} screenshots into #{APPSCREENS_INPUT}")
+  # What's left of snapshot's output: its language folders, with any images that weren't
+  # ScreenshotTests', and its summary page. Only the device folders and style.txt stay.
+  leftovers = Dir.glob(File.join(RAW_SIMULATOR_IMAGES, "*/")).reject { |folder| %w[iphone ipad mac].include?(File.basename(folder)) }
+  FileUtils.rm_rf(leftovers + [File.join(RAW_SIMULATOR_IMAGES, "screenshots.html")])
+  UI.success("Moved #{moved} screenshots into #{RAW_SIMULATOR_IMAGES}")
   design_screenshots
   raise capture_error if capture_error
 end
@@ -235,13 +224,12 @@ lane :listing do |options|
   only_changed = options[:changed].to_s == "true"
   ENV["FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS"] = "true" if only_changed
   key = api_key
-  collect_screenshots if upload_screenshots
-  [%w[ios screenshots], %w[osx screenshots_mac]].each do |platform, screenshots|
+  [%w[ios ios], %w[osx mac]].each do |platform, images|
     # No images for a platform (such as no Mac screenshots yet) keeps the ones already in
     # App Store Connect instead of clearing them.
-    folder = File.expand_path(screenshots, __dir__)
+    folder = File.join(FINAL_ASC_IMAGES, images)
     replace_screenshots = upload_screenshots && Dir.glob(File.join(folder, "*", "*.png")).any?
-    UI.important("No #{platform} screenshots in #{screenshots}/; keeping the ones in App Store Connect") if upload_screenshots && !replace_screenshots
+    UI.important("No #{platform} screenshots in final-asc-images/#{images}/; keeping the ones in App Store Connect") if upload_screenshots && !replace_screenshots
     deliver(
       api_key: key,
       app_identifier: APP_ID,
