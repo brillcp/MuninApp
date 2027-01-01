@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Logowanie nie powiodło się. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Kopiuj nazwę użytkownika";
-"vault.copyPassword" = "Kopiuj hasło";
-"vault.createItem" = "Utwórz element";
+"passwords.copyUsername" = "Kopiuj nazwę użytkownika";
+"passwords.copyPassword" = "Kopiuj hasło";
+"passwords.createItem" = "Utwórz element";
 "vault.delete.button" = "Usuń %@";
 "vault.saveFailed.title" = "Nie można zachować zmiany";
 "vault.delete.message" = "%@ zostanie usunięte ze wszystkich Twoich urządzeń. Tej operacji nie można cofnąć.";
-"vault.delete.title" = "Usunąć hasło?";
-"vault.empty.title" = "Brak elementów";
-"vault.search.prompt" = "Szukaj we wszystkich elementach";
-"vault.sort" = "Sortuj";
-"vault.sort.ascending" = "Rosnąco";
-"vault.sort.dateEdited" = "Data edycji";
-"vault.sort.descending" = "Malejąco";
-"vault.sort.direction" = "Kolejność";
-"vault.sort.title" = "Tytuł";
+"passwords.delete.title" = "Usunąć hasło?";
+"passwords.empty.title" = "Brak elementów";
+"passwords.search.prompt" = "Szukaj we wszystkich elementach";
+"passwords.sort" = "Sortuj";
+"passwords.sort.ascending" = "Rosnąco";
+"passwords.sort.dateEdited" = "Data edycji";
+"passwords.sort.descending" = "Malejąco";
+"passwords.sort.direction" = "Kolejność";
+"passwords.sort.title" = "Tytuł";
 "passwords.title" = "Hasła";
 
 /** Vault Key **/

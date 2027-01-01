@@ -7,13 +7,13 @@ import Foundation
 /// `-demoVault <mode>`. The app then starts signed in as the test user, with
 /// the vault locked and Face ID offered, and the in-memory server holds the
 /// vault the mode asks for:
-/// - `vault`: the demo logins, 2FA accounts, and cards, with an active subscription.
+/// - `vault`: the demo logins, 2FA accounts, cards, and passkeys, with an active subscription.
 /// - `import`: an empty vault with an active subscription, and the demo
 ///   logins and 2FA accounts waiting to be imported once it's unlocked.
 enum DemoVault {
     /// The vault a screenshot needs.
     enum Mode: String {
-        /// The demo logins, 2FA accounts, and cards.
+        /// The demo logins, 2FA accounts, cards, and passkeys.
         case vault
         /// An empty vault, with the demo data waiting to be imported.
         case importFile = "import"
@@ -70,6 +70,16 @@ Zoom,https://zoom.us,alex@northwind.studio,5#BoOpi#bp9SnWl#WBSD,,
         CardFields(name: "Everyday Visa", holder: "Alex Morgan", number: "4242 4242 4242 4242", expiry: "08/29", cvv: "123"),
         CardFields(name: "Travel Mastercard", holder: "Alex Morgan", number: "5555 5555 5555 4444", expiry: "03/28", cvv: "456"),
         CardFields(name: "Work Amex", holder: "Alex Morgan", number: "3782 822463 10005", expiry: "11/27", cvv: "7890"),
+    ]
+
+    /// The demo passkeys' sites and user names; their keys are made when the
+    /// demo vault is filled in.
+    static let passkeys = [
+        ("github.com", "alexmorgan"),
+        ("google.com", "alex.morgan@example.com"),
+        ("linkedin.com", "alex.morgan@example.com"),
+        ("paypal.com", "alex.morgan@example.com"),
+        ("shopify.com", "alex@northwind.studio"),
     ]
 
     /// Prepares the app for the demo vault: signs in as the test user, offers

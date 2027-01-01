@@ -9,6 +9,9 @@ protocol CardImporting: AnyObject {
     func newCards(in cards: [CardFields]) -> [CardFields]
     /// Encrypts and stores cards.
     ///
-    /// - Returns: The number of cards added.
-    func add(_ cards: [CardFields]) throws -> Int
+    /// - Parameters:
+    ///   - cards: The cards to save.
+    ///   - progress: Called with the number saved so far after each one.
+    /// - Returns: The number of cards saved.
+    func add(_ cards: [CardFields], progress: (Int) -> Void) async throws -> Int
 }

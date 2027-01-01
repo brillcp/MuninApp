@@ -32,20 +32,6 @@ struct PasswordDetail: View {
     var isInSheet = false
 
     var body: some View {
-        if isInSheet {
-            NavigationStack { detail }
-                .presentationDetents([.medium, .large])
-                .presentationBackground(.background)
-                .scrollEdgeEffectStyle(.soft, for: .top)
-        } else {
-            detail
-        }
-    }
-}
-
-private extension PasswordDetail {
-    /// The inspector with its toolbar, edit sheet, and delete confirmation.
-    var detail: some View {
         Group {
             if let item {
                 PasswordInspector(item: item, decrypt: decrypt, onCopyPassword: copyPassword, onDelete: confirmDeletion)
@@ -53,7 +39,11 @@ private extension PasswordDetail {
             }
         }
         #if os(iOS)
-        .leadingNavigationTitle(title, onCancel: cancelAction) { titleIcon }
+        .leadingNavigationTitle(title, onCancel: cancelAction) {
+            if let item {
+                WebsiteIcon(url: item.url, size: DesignKit.Spacing.Primitive.s32)
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("global.edit", systemImage: DesignKit.Icon.edit, action: startEditing)
@@ -84,7 +74,7 @@ private extension PasswordDetail {
                 try viewModel.update(draft.item, with: fields)
             }
         }
-        .confirmationDialog("vault.delete.title", item: $pendingDeletion, titleVisibility: .visible) { item in
+        .confirmationDialog("passwords.delete.title", item: $pendingDeletion, titleVisibility: .visible) { item in
             Button(LocalizedKey("vault.delete.button", item.name), role: .destructive) {
                 viewModel.delete(item)
             }
@@ -92,20 +82,16 @@ private extension PasswordDetail {
             Text(LocalizedKey("vault.delete.message", item.name))
         }
         .onChange(of: item == nil, itemRemoved)
+        .detailSheetPresentation(isInSheet)
     }
+}
+
+private extension PasswordDetail {
 
     #if os(iOS)
     /// The item's name, the navigation title.
     var title: Text {
         Text(verbatim: item?.name ?? "")
-    }
-
-    /// The item's website icon, beside the title.
-    @ViewBuilder
-    var titleIcon: some View {
-        if let item {
-            WebsiteIcon(url: item.url, size: DesignKit.Spacing.Primitive.s32)
-        }
     }
 
     /// The Close button's action in a sheet, or `nil` for no Close button.

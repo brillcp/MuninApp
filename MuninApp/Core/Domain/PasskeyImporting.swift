@@ -9,6 +9,9 @@ protocol PasskeyImporting: AnyObject {
     func newPasskeys(in passkeys: [ImportedPasskey]) -> [ImportedPasskey]
     /// Encrypts and stores passkeys.
     ///
-    /// - Returns: The number of passkeys added.
-    func add(_ passkeys: [ImportedPasskey]) async throws -> Int
+    /// - Parameters:
+    ///   - passkeys: The passkeys to save.
+    ///   - progress: Called with the number saved so far after each one.
+    /// - Returns: The number of passkeys saved.
+    func add(_ passkeys: [ImportedPasskey], progress: (Int) -> Void) async throws -> Int
 }

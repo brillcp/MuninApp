@@ -25,20 +25,6 @@ struct PasskeyDetail: View {
     var isInSheet = false
 
     var body: some View {
-        if isInSheet {
-            NavigationStack { detail }
-                .presentationDetents([.medium, .large])
-                .presentationBackground(.background)
-                .scrollEdgeEffectStyle(.soft, for: .top)
-        } else {
-            detail
-        }
-    }
-}
-
-private extension PasskeyDetail {
-    /// The inspector with its toolbar and delete confirmation.
-    var detail: some View {
         Group {
             if let item {
                 PasskeyInspector(item: item, onDelete: confirmDeletion)
@@ -46,7 +32,11 @@ private extension PasskeyDetail {
             }
         }
         #if os(iOS)
-        .leadingNavigationTitle(title, onCancel: cancelAction) { titleIcon }
+        .leadingNavigationTitle(title, onCancel: cancelAction) {
+            if let item {
+                WebsiteIcon(url: item.relyingParty, size: DesignKit.Spacing.Primitive.s32)
+            }
+        }
         .tint(.primary)
         #else
         .safeAreaInset(edge: .top, spacing: DesignKit.Spacing.Primitive.s0) {
@@ -64,6 +54,7 @@ private extension PasskeyDetail {
         #endif
         .passkeyDeleteConfirmation(item: $pendingDeletion, perform: viewModel.delete)
         .onChange(of: item == nil, itemRemoved)
+        .detailSheetPresentation(isInSheet)
     }
 }
 
@@ -72,14 +63,6 @@ private extension PasskeyDetail {
     /// The passkey's site, the navigation title.
     var title: Text {
         Text(verbatim: item?.relyingParty ?? "")
-    }
-
-    /// The site's icon, beside the title.
-    @ViewBuilder
-    var titleIcon: some View {
-        if let item {
-            WebsiteIcon(url: item.relyingParty, size: DesignKit.Spacing.Primitive.s32)
-        }
     }
 
     /// The Close button's action in a sheet, or `nil` for no Close button.

@@ -1,0 +1,10 @@
+{
+  "aaguid": "66071211-e653-4e5d-91da-21b9a096b6c8",
+  "description": "Munin: passwords, 2FA codes, and passkeys on iPhone, iPad, and Mac",
+  "friendlyNames": {
+    "en-us": "Munin"
+  },
+  "authenticationAlgorithms": [
+    "secp256r1_ecdsa_sha256_raw"
+  ]
+}

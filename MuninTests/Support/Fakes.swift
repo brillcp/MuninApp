@@ -258,8 +258,9 @@ final class FakePasswords: PasswordImporting {
     func newItems(in rows: [PasswordFields]) -> [PasswordFields] {
         rows.filter { row in !stored.contains { $0.name == row.name } }
     }
-    func add(_ rows: [PasswordFields]) async -> Int {
+    func add(_ rows: [PasswordFields], progress: (Int) -> Void) async -> Int {
         stored += rows
+        progress(rows.count)
         return rows.count
     }
 }
@@ -290,8 +291,9 @@ final class FakeCards: CardImporting {
     func newCards(in cards: [CardFields]) -> [CardFields] {
         cards.filter { card in !stored.contains { $0.number == card.number } }
     }
-    func add(_ cards: [CardFields]) throws -> Int {
+    func add(_ cards: [CardFields], progress: (Int) -> Void) async throws -> Int {
         stored += cards
+        progress(cards.count)
         return cards.count
     }
 }
@@ -308,9 +310,10 @@ final class FakePasskeys: PasskeyImporting {
     func newPasskeys(in passkeys: [ImportedPasskey]) -> [ImportedPasskey] {
         passkeys.filter { passkey in !stored.contains { $0.credentialID == passkey.credentialID } }
     }
-    func add(_ passkeys: [ImportedPasskey]) async throws -> Int {
+    func add(_ passkeys: [ImportedPasskey], progress: (Int) -> Void) async throws -> Int {
         if let addError { throw addError }
         stored += passkeys
+        progress(passkeys.count)
         return passkeys.count
     }
 }

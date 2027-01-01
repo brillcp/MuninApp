@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Přihlášení se nezdařilo. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Kopírovat uživatelské jméno";
-"vault.copyPassword" = "Kopírovat heslo";
-"vault.createItem" = "Vytvořit položku";
+"passwords.copyUsername" = "Kopírovat uživatelské jméno";
+"passwords.copyPassword" = "Kopírovat heslo";
+"passwords.createItem" = "Vytvořit položku";
 "vault.delete.button" = "Smazat %@";
 "vault.saveFailed.title" = "Změnu nelze uložit";
 "vault.delete.message" = "%@ bude smazáno ze všech vašich zařízení. Tuto akci nelze vrátit.";
-"vault.delete.title" = "Smazat heslo?";
-"vault.empty.title" = "Žádné položky";
-"vault.search.prompt" = "Hledat ve všech položkách";
-"vault.sort" = "Řadit";
-"vault.sort.ascending" = "Vzestupně";
-"vault.sort.dateEdited" = "Datum úpravy";
-"vault.sort.descending" = "Sestupně";
-"vault.sort.direction" = "Pořadí";
-"vault.sort.title" = "Název";
+"passwords.delete.title" = "Smazat heslo?";
+"passwords.empty.title" = "Žádné položky";
+"passwords.search.prompt" = "Hledat ve všech položkách";
+"passwords.sort" = "Řadit";
+"passwords.sort.ascending" = "Vzestupně";
+"passwords.sort.dateEdited" = "Datum úpravy";
+"passwords.sort.descending" = "Sestupně";
+"passwords.sort.direction" = "Pořadí";
+"passwords.sort.title" = "Název";
 "passwords.title" = "Hesla";
 
 /** Vault Key **/

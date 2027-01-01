@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Η σύνδεση απέτυχε. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Αντιγραφή ονόματος χρήστη";
-"vault.copyPassword" = "Αντιγραφή κωδικού";
-"vault.createItem" = "Δημιουργία στοιχείου";
+"passwords.copyUsername" = "Αντιγραφή ονόματος χρήστη";
+"passwords.copyPassword" = "Αντιγραφή κωδικού";
+"passwords.createItem" = "Δημιουργία στοιχείου";
 "vault.delete.button" = "Διαγραφή %@";
 "vault.saveFailed.title" = "Δεν ήταν δυνατή η αποθήκευση της αλλαγής";
 "vault.delete.message" = "Το %@ θα διαγραφεί από όλες τις συσκευές σας. Αυτό δεν αναιρείται.";
-"vault.delete.title" = "Διαγραφή κωδικού;";
-"vault.empty.title" = "Κανένα στοιχείο";
-"vault.search.prompt" = "Αναζήτηση σε όλα τα στοιχεία";
-"vault.sort" = "Ταξινόμηση";
-"vault.sort.ascending" = "Αύξουσα";
-"vault.sort.dateEdited" = "Ημερομηνία επεξεργασίας";
-"vault.sort.descending" = "Φθίνουσα";
-"vault.sort.direction" = "Σειρά";
-"vault.sort.title" = "Τίτλος";
+"passwords.delete.title" = "Διαγραφή κωδικού;";
+"passwords.empty.title" = "Κανένα στοιχείο";
+"passwords.search.prompt" = "Αναζήτηση σε όλα τα στοιχεία";
+"passwords.sort" = "Ταξινόμηση";
+"passwords.sort.ascending" = "Αύξουσα";
+"passwords.sort.dateEdited" = "Ημερομηνία επεξεργασίας";
+"passwords.sort.descending" = "Φθίνουσα";
+"passwords.sort.direction" = "Σειρά";
+"passwords.sort.title" = "Τίτλος";
 "passwords.title" = "Κωδικοί";
 
 /** Vault Key **/

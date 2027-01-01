@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Kirjautuminen epäonnistui. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Kopioi käyttäjänimi";
-"vault.copyPassword" = "Kopioi salasana";
-"vault.createItem" = "Luo kohde";
+"passwords.copyUsername" = "Kopioi käyttäjänimi";
+"passwords.copyPassword" = "Kopioi salasana";
+"passwords.createItem" = "Luo kohde";
 "vault.delete.button" = "Poista %@";
 "vault.saveFailed.title" = "Muutosta ei voitu tallentaa";
 "vault.delete.message" = "%@ poistetaan kaikilta laitteiltasi. Tätä ei voi kumota.";
-"vault.delete.title" = "Poistetaanko salasana?";
-"vault.empty.title" = "Ei kohteita";
-"vault.search.prompt" = "Hae kaikista kohteista";
-"vault.sort" = "Järjestä";
-"vault.sort.ascending" = "Nouseva";
-"vault.sort.dateEdited" = "Muokkauspäivä";
-"vault.sort.descending" = "Laskeva";
-"vault.sort.direction" = "Järjestys";
-"vault.sort.title" = "Otsikko";
+"passwords.delete.title" = "Poistetaanko salasana?";
+"passwords.empty.title" = "Ei kohteita";
+"passwords.search.prompt" = "Hae kaikista kohteista";
+"passwords.sort" = "Järjestä";
+"passwords.sort.ascending" = "Nouseva";
+"passwords.sort.dateEdited" = "Muokkauspäivä";
+"passwords.sort.descending" = "Laskeva";
+"passwords.sort.direction" = "Järjestys";
+"passwords.sort.title" = "Otsikko";
 "passwords.title" = "Salasanat";
 
 /** Vault Key **/

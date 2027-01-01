@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Не удалось войти. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Скопировать имя пользователя";
-"vault.copyPassword" = "Скопировать пароль";
-"vault.createItem" = "Создать объект";
+"passwords.copyUsername" = "Скопировать имя пользователя";
+"passwords.copyPassword" = "Скопировать пароль";
+"passwords.createItem" = "Создать объект";
 "vault.delete.button" = "Удалить %@";
 "vault.saveFailed.title" = "Не удалось сохранить изменение";
 "vault.delete.message" = "%@ будет удален со всех ваших устройств. Это действие нельзя отменить.";
-"vault.delete.title" = "Удалить пароль?";
-"vault.empty.title" = "Нет объектов";
-"vault.search.prompt" = "Поиск по всем объектам";
-"vault.sort" = "Сортировка";
-"vault.sort.ascending" = "По возрастанию";
-"vault.sort.dateEdited" = "Дата изменения";
-"vault.sort.descending" = "По убыванию";
-"vault.sort.direction" = "Порядок";
-"vault.sort.title" = "Название";
+"passwords.delete.title" = "Удалить пароль?";
+"passwords.empty.title" = "Нет объектов";
+"passwords.search.prompt" = "Поиск по всем объектам";
+"passwords.sort" = "Сортировка";
+"passwords.sort.ascending" = "По возрастанию";
+"passwords.sort.dateEdited" = "Дата изменения";
+"passwords.sort.descending" = "По убыванию";
+"passwords.sort.direction" = "Порядок";
+"passwords.sort.title" = "Название";
 "passwords.title" = "Пароли";
 
 /** Vault Key **/

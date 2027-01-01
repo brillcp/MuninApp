@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Sign-in failed. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Copy Username";
-"vault.copyPassword" = "Copy Password";
-"vault.createItem" = "Create Item";
+"passwords.copyUsername" = "Copy Username";
+"passwords.copyPassword" = "Copy Password";
+"passwords.createItem" = "Create Item";
 "vault.delete.button" = "Delete %@";
 "vault.saveFailed.title" = "Couldn't Save Change";
 "vault.delete.message" = "%@ will be removed from all of your devices. This can't be undone.";
-"vault.delete.title" = "Delete Password?";
-"vault.empty.title" = "No items";
-"vault.search.prompt" = "Search all items";
-"vault.sort" = "Sort";
-"vault.sort.ascending" = "Ascending";
-"vault.sort.dateEdited" = "Date Edited";
-"vault.sort.descending" = "Descending";
-"vault.sort.direction" = "Order";
-"vault.sort.title" = "Title";
+"passwords.delete.title" = "Delete Password?";
+"passwords.empty.title" = "No items";
+"passwords.search.prompt" = "Search all items";
+"passwords.sort" = "Sort";
+"passwords.sort.ascending" = "Ascending";
+"passwords.sort.dateEdited" = "Date Edited";
+"passwords.sort.descending" = "Descending";
+"passwords.sort.direction" = "Order";
+"passwords.sort.title" = "Title";
 "passwords.title" = "Passwords";
 
 /** Vault Key **/

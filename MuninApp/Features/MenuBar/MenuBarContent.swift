@@ -78,7 +78,7 @@ private extension MenuBarContent {
         /// The search field's prompt for the section.
         var searchPrompt: LocalizedStringKey {
             switch self {
-            case .vault: "vault.search.prompt"
+            case .vault: "passwords.search.prompt"
             case .codes: "codes.search.prompt"
             case .cards: "cards.search.prompt"
             }

@@ -39,12 +39,13 @@ struct ViewModelTests {
         let newRows = model.newItems(in: rows + [rows[0]])
         #expect(newRows.count == 10)
 
-        #expect(await model.add(newRows) == 10)
+        var reported: [Int] = []
+        let saved = await model.add(newRows) { reported.append($0) }
+        #expect(saved == 10)
+        #expect(reported.last == 10)
         #expect(model.newItems(in: rows).isEmpty)
         #expect(model.items.count == 10)
         #expect(api.storedPasswords.count == 10)
-        let isFinished = model.importProgress == nil
-        #expect(isFinished)
     }
 
     @Test("A failed import keeps the items saved before the error")
@@ -52,7 +53,8 @@ struct ViewModelTests {
         let (session, api, user) = try await makeUnlockedSession()
         let model = PasswordsViewModel(session: session, api: api, user: user, autoFill: FakeAutoFillSuggestions(), defaults: UserDefaults(suiteName: UUID().uuidString)!)
         api.writeError = URLError(.notConnectedToInternet)
-        #expect(await model.add([PasswordFields(name: "A"), PasswordFields(name: "B")]) == 0)
+        let saved = await model.add([PasswordFields(name: "A"), PasswordFields(name: "B")]) { _ in }
+        #expect(saved == 0)
         #expect(model.errorMessage != nil)
     }
 
@@ -104,18 +106,21 @@ struct ViewModelTests {
             credentialID: registration.credentialID, privateKey: registration.privateKey
         )
 
-        #expect(try await model.add([passkey]) == 1)
+        let added = try await model.add([passkey]) { _ in }
+        #expect(added == 1)
         #expect(api.storedPasskeys.count == 1)
         #expect(model.items.map(\.userName) == ["ada"])
         #expect(model.newPasskeys(in: [passkey]).isEmpty)
     }
 
-    @Test("Cards already stored, by name and last four digits, aren't imported again")
+    @Test("Imported cards are saved, and ones already stored aren't imported again")
     func newCards() async throws {
         let (session, api, user) = try await makeUnlockedSession()
         let model = CardsViewModel(session: session, api: api, user: user)
         let visa = CardFields(name: "Visa", number: "4111 1111 1111 1111")
-        #expect(try model.add([visa]) == 1)
+        let added = try await model.add([visa]) { _ in }
+        #expect(added == 1)
+        #expect(api.storedCards.count == 1)
 
         let other = CardFields(name: "Visa", number: "4000 0000 0000 0002")
         #expect(model.newCards(in: [visa, other, other]).map(\.number) == [other.number])

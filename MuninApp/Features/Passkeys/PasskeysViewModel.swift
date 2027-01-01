@@ -146,8 +146,11 @@ extension PasskeysViewModel {
     ///
     /// Stops at the first passkey that can't be saved; the ones before it stay saved.
     ///
+    /// - Parameters:
+    ///   - passkeys: The passkeys to save.
+    ///   - progress: Called with the number saved so far after each one.
     /// - Returns: The number of passkeys added.
-    func add(_ passkeys: [ImportedPasskey]) async throws -> Int {
+    func add(_ passkeys: [ImportedPasskey], progress: (Int) -> Void) async throws -> Int {
         guard !passkeys.isEmpty else { return 0 }
         let vault = try session.unlockedVault()
         var added = 0
@@ -155,6 +158,7 @@ extension PasskeysViewModel {
             for passkey in passkeys {
                 _ = try await api.createPasskey(try PasskeyDecoder.seal(passkey, vault: vault))
                 added += 1
+                progress(added)
             }
         } catch {
             await refresh()

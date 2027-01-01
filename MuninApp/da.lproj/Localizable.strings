@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Login mislykkedes. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Kopiér brugernavn";
-"vault.copyPassword" = "Kopiér adgangskode";
-"vault.createItem" = "Opret emne";
+"passwords.copyUsername" = "Kopiér brugernavn";
+"passwords.copyPassword" = "Kopiér adgangskode";
+"passwords.createItem" = "Opret emne";
 "vault.delete.button" = "Slet %@";
 "vault.saveFailed.title" = "Ændringen kunne ikke gemmes";
 "vault.delete.message" = "%@ slettes fra alle dine enheder. Det kan ikke fortrydes.";
-"vault.delete.title" = "Slet adgangskode?";
-"vault.empty.title" = "Ingen emner";
-"vault.search.prompt" = "Søg i alle emner";
-"vault.sort" = "Sortér";
-"vault.sort.ascending" = "Stigende";
-"vault.sort.dateEdited" = "Redigeringsdato";
-"vault.sort.descending" = "Faldende";
-"vault.sort.direction" = "Rækkefølge";
-"vault.sort.title" = "Titel";
+"passwords.delete.title" = "Slet adgangskode?";
+"passwords.empty.title" = "Ingen emner";
+"passwords.search.prompt" = "Søg i alle emner";
+"passwords.sort" = "Sortér";
+"passwords.sort.ascending" = "Stigende";
+"passwords.sort.dateEdited" = "Redigeringsdato";
+"passwords.sort.descending" = "Faldende";
+"passwords.sort.direction" = "Rækkefølge";
+"passwords.sort.title" = "Titel";
 "passwords.title" = "Adgangskoder";
 
 /** Vault Key **/

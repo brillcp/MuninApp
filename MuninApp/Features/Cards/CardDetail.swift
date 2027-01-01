@@ -33,20 +33,6 @@ struct CardDetail: View {
     var isInSheet = false
 
     var body: some View {
-        if isInSheet {
-            NavigationStack { detail }
-                .presentationDetents([.medium, .large])
-                .presentationBackground(.background)
-                .scrollEdgeEffectStyle(.soft, for: .top)
-        } else {
-            detail
-        }
-    }
-}
-
-private extension CardDetail {
-    /// The inspector with its toolbar, edit sheet, and delete confirmation.
-    var detail: some View {
         Group {
             if let item {
                 CardInspector(item: item, decrypt: decrypt, onCopySensitive: viewModel.copySensitive, onDelete: confirmDeletion)
@@ -54,7 +40,13 @@ private extension CardDetail {
             }
         }
         #if os(iOS)
-        .leadingNavigationTitle(title, onCancel: cancelAction) { titleIcon }
+        .leadingNavigationTitle(title, onCancel: cancelAction) {
+            if item != nil {
+                Image(systemName: DesignKit.Icon.cards)
+                    .font(.title3)
+                    .foregroundStyle(.tint)
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button("global.edit", systemImage: DesignKit.Icon.edit, action: startEditing)
@@ -93,6 +85,7 @@ private extension CardDetail {
             Text(LocalizedKey("vault.delete.message", item.name))
         }
         .onChange(of: item == nil, itemRemoved)
+        .detailSheetPresentation(isInSheet)
     }
 }
 
@@ -101,16 +94,6 @@ private extension CardDetail {
     /// The card's name, the navigation title.
     var title: Text {
         Text(verbatim: item?.name ?? "")
-    }
-
-    /// The card symbol, beside the title.
-    @ViewBuilder
-    var titleIcon: some View {
-        if item != nil {
-            Image(systemName: DesignKit.Icon.cards)
-                .font(.title3)
-                .foregroundStyle(.tint)
-        }
     }
 
     /// The Close button's action in a sheet, or `nil` for no Close button.

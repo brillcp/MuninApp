@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Innskráning mistókst. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Afrita notandanafn";
-"vault.copyPassword" = "Afrita aðgangsorð";
-"vault.createItem" = "Búa til atriði";
+"passwords.copyUsername" = "Afrita notandanafn";
+"passwords.copyPassword" = "Afrita aðgangsorð";
+"passwords.createItem" = "Búa til atriði";
 "vault.delete.button" = "Eyða %@";
 "vault.saveFailed.title" = "Ekki tókst að vista breytinguna";
 "vault.delete.message" = "%@ verður fjarlægt úr öllum tækjunum þínum. Ekki er hægt að afturkalla þetta.";
-"vault.delete.title" = "Eyða aðgangsorði?";
-"vault.empty.title" = "Engin atriði";
-"vault.search.prompt" = "Leita í öllum atriðum";
-"vault.sort" = "Raða";
-"vault.sort.ascending" = "Hækkandi";
-"vault.sort.dateEdited" = "Breytingardagur";
-"vault.sort.descending" = "Lækkandi";
-"vault.sort.direction" = "Röð";
-"vault.sort.title" = "Heiti";
+"passwords.delete.title" = "Eyða aðgangsorði?";
+"passwords.empty.title" = "Engin atriði";
+"passwords.search.prompt" = "Leita í öllum atriðum";
+"passwords.sort" = "Raða";
+"passwords.sort.ascending" = "Hækkandi";
+"passwords.sort.dateEdited" = "Breytingardagur";
+"passwords.sort.descending" = "Lækkandi";
+"passwords.sort.direction" = "Röð";
+"passwords.sort.title" = "Heiti";
 "passwords.title" = "Aðgangsorð";
 
 /** Vault Key **/

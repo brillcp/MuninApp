@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Не вдалося увійти. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Копіювати імʼя користувача";
-"vault.copyPassword" = "Копіювати пароль";
-"vault.createItem" = "Створити елемент";
+"passwords.copyUsername" = "Копіювати імʼя користувача";
+"passwords.copyPassword" = "Копіювати пароль";
+"passwords.createItem" = "Створити елемент";
 "vault.delete.button" = "Видалити %@";
 "vault.saveFailed.title" = "Не вдалося зберегти зміну";
 "vault.delete.message" = "%@ буде видалено з усіх ваших пристроїв. Цю дію не можна скасувати.";
-"vault.delete.title" = "Видалити пароль?";
-"vault.empty.title" = "Немає елементів";
-"vault.search.prompt" = "Шукати в усіх елементах";
-"vault.sort" = "Сортування";
-"vault.sort.ascending" = "За зростанням";
-"vault.sort.dateEdited" = "Дата зміни";
-"vault.sort.descending" = "За спаданням";
-"vault.sort.direction" = "Порядок";
-"vault.sort.title" = "Назва";
+"passwords.delete.title" = "Видалити пароль?";
+"passwords.empty.title" = "Немає елементів";
+"passwords.search.prompt" = "Шукати в усіх елементах";
+"passwords.sort" = "Сортування";
+"passwords.sort.ascending" = "За зростанням";
+"passwords.sort.dateEdited" = "Дата зміни";
+"passwords.sort.descending" = "За спаданням";
+"passwords.sort.direction" = "Порядок";
+"passwords.sort.title" = "Назва";
 "passwords.title" = "Паролі";
 
 /** Vault Key **/

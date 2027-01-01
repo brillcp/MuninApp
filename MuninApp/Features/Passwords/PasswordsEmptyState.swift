@@ -18,7 +18,7 @@ struct PasswordsEmptyState: View {
             LoadErrorView(message: errorMessage, systemImage: DesignKit.Icon.warning, onRetry: onRetry)
         } else if isEmpty {
             if hasLoaded {
-                ContentUnavailableView("vault.empty.title", systemImage: DesignKit.Icon.passwords)
+                ContentUnavailableView("passwords.empty.title", systemImage: DesignKit.Icon.passwords)
             } else {
                 AccentSpinner(size: DesignKit.Spacing.Primitive.s24)
             }

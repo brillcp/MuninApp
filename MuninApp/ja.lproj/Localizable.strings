@@ -160,21 +160,21 @@
 "signIn.error.failed" = "サインインに失敗しました。%@";
 
 /** Vault **/
-"vault.copyUsername" = "ユーザ名をコピー";
-"vault.copyPassword" = "パスワードをコピー";
-"vault.createItem" = "項目を作成";
+"passwords.copyUsername" = "ユーザ名をコピー";
+"passwords.copyPassword" = "パスワードをコピー";
+"passwords.createItem" = "項目を作成";
 "vault.delete.button" = "%@ を削除";
 "vault.saveFailed.title" = "変更を保存できませんでした";
 "vault.delete.message" = "%@ はすべてのデバイスから削除されます。この操作は取り消せません。";
-"vault.delete.title" = "パスワードを削除しますか？";
-"vault.empty.title" = "項目がありません";
-"vault.search.prompt" = "すべての項目を検索";
-"vault.sort" = "並べ替え";
-"vault.sort.ascending" = "昇順";
-"vault.sort.dateEdited" = "編集日";
-"vault.sort.descending" = "降順";
-"vault.sort.direction" = "順序";
-"vault.sort.title" = "タイトル";
+"passwords.delete.title" = "パスワードを削除しますか？";
+"passwords.empty.title" = "項目がありません";
+"passwords.search.prompt" = "すべての項目を検索";
+"passwords.sort" = "並べ替え";
+"passwords.sort.ascending" = "昇順";
+"passwords.sort.dateEdited" = "編集日";
+"passwords.sort.descending" = "降順";
+"passwords.sort.direction" = "順序";
+"passwords.sort.title" = "タイトル";
 "passwords.title" = "パスワード";
 
 /** Vault Key **/

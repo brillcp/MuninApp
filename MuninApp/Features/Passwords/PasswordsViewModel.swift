@@ -52,8 +52,6 @@ final class PasswordsViewModel {
     private(set) var sections: [LetterSection] = []
     /// The item matching ``selection``, if it still exists.
     private(set) var selectedItem: PasswordItem?
-    /// The progress of a running import.
-    private(set) var importProgress: ImportProgress?
     /// A description of why a create, edit, or delete couldn't be saved to the server.
     ///
     /// The change, already shown in the list, is reverted when this is set.
@@ -112,14 +110,6 @@ extension PasswordsViewModel: PasswordImporting {}
 extension PasswordsViewModel {
     /// A column the list can be sorted by.
     typealias SortColumn = PasswordListOrder.Column
-
-    /// The progress of a running import.
-    struct ImportProgress: Equatable {
-        /// The number of items saved so far.
-        let done: Int
-        /// The number of items being imported.
-        let total: Int
-    }
 
     /// An item being edited, paired with its decrypted fields.
     struct EditDraft: Identifiable {
@@ -273,17 +263,15 @@ extension PasswordsViewModel {
     /// is sorted once rather than after every item. Stops at the first
     /// failure and reports it in ``errorMessage``.
     ///
+    /// - Parameters:
+    ///   - rows: The rows to save.
+    ///   - progress: Called with the number saved so far after each one.
     /// - Returns: The number of items saved.
-    func add(_ rows: [PasswordFields]) async -> Int {
-        let total = rows.count
-        importProgress = ImportProgress(done: 0, total: total)
-        defer { importProgress = nil }
+    func add(_ rows: [PasswordFields], progress: (Int) -> Void) async -> Int {
         let saved: [PasswordItem]
         do {
             let uploader = PasswordUploader(api: api)
-            saved = try await uploader.upload(rows, vault: try session.unlockedVault()) { done in
-                importProgress = ImportProgress(done: done, total: total)
-            }
+            saved = try await uploader.upload(rows, vault: try session.unlockedVault(), progress: progress)
         } catch let failure as PasswordUploader.Failure {
             saved = failure.saved
             errorMessage = failure.error.muninDescription

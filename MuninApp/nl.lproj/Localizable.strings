@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Inloggen mislukt. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Kopieer gebruikersnaam";
-"vault.copyPassword" = "Kopieer wachtwoord";
-"vault.createItem" = "Maak item aan";
+"passwords.copyUsername" = "Kopieer gebruikersnaam";
+"passwords.copyPassword" = "Kopieer wachtwoord";
+"passwords.createItem" = "Maak item aan";
 "vault.delete.button" = "Verwijder %@";
 "vault.saveFailed.title" = "Kan de wijziging niet bewaren";
 "vault.delete.message" = "%@ wordt van al je apparaten verwijderd. Dit kan niet ongedaan worden gemaakt.";
-"vault.delete.title" = "Wachtwoord verwijderen?";
-"vault.empty.title" = "Geen items";
-"vault.search.prompt" = "Zoek in alle items";
-"vault.sort" = "Sorteer";
-"vault.sort.ascending" = "Oplopend";
-"vault.sort.dateEdited" = "Wijzigingsdatum";
-"vault.sort.descending" = "Aflopend";
-"vault.sort.direction" = "Volgorde";
-"vault.sort.title" = "Titel";
+"passwords.delete.title" = "Wachtwoord verwijderen?";
+"passwords.empty.title" = "Geen items";
+"passwords.search.prompt" = "Zoek in alle items";
+"passwords.sort" = "Sorteer";
+"passwords.sort.ascending" = "Oplopend";
+"passwords.sort.dateEdited" = "Wijzigingsdatum";
+"passwords.sort.descending" = "Aflopend";
+"passwords.sort.direction" = "Volgorde";
+"passwords.sort.title" = "Titel";
 "passwords.title" = "Wachtwoorden";
 
 /** Vault Key **/

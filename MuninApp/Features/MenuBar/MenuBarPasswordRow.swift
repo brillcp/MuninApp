@@ -35,8 +35,8 @@ struct MenuBarPasswordRow: View {
             Button("menuBar.copyUsername", systemImage: DesignKit.Icon.username, action: onCopyUsername)
                 .help(Text("menuBar.copyUsername"))
                 .disabled(item.username.isEmpty)
-            Button("vault.copyPassword", systemImage: DesignKit.Icon.password, action: onCopyPassword)
-                .help(Text("vault.copyPassword"))
+            Button("passwords.copyPassword", systemImage: DesignKit.Icon.password, action: onCopyPassword)
+                .help(Text("passwords.copyPassword"))
         }
         .labelStyle(.iconOnly)
         .buttonStyle(.borderless)

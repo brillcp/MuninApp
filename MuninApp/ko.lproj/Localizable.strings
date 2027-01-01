@@ -160,21 +160,21 @@
 "signIn.error.failed" = "로그인에 실패했습니다. %@";
 
 /** Vault **/
-"vault.copyUsername" = "사용자 이름 복사";
-"vault.copyPassword" = "암호 복사";
-"vault.createItem" = "항목 생성";
+"passwords.copyUsername" = "사용자 이름 복사";
+"passwords.copyPassword" = "암호 복사";
+"passwords.createItem" = "항목 생성";
 "vault.delete.button" = "%@ 삭제";
 "vault.saveFailed.title" = "변경 사항을 저장할 수 없음";
 "vault.delete.message" = "%@ 항목이 모든 기기에서 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.";
-"vault.delete.title" = "암호를 삭제하겠습니까?";
-"vault.empty.title" = "항목 없음";
-"vault.search.prompt" = "모든 항목 검색";
-"vault.sort" = "정렬";
-"vault.sort.ascending" = "오름차순";
-"vault.sort.dateEdited" = "편집일";
-"vault.sort.descending" = "내림차순";
-"vault.sort.direction" = "순서";
-"vault.sort.title" = "제목";
+"passwords.delete.title" = "암호를 삭제하겠습니까?";
+"passwords.empty.title" = "항목 없음";
+"passwords.search.prompt" = "모든 항목 검색";
+"passwords.sort" = "정렬";
+"passwords.sort.ascending" = "오름차순";
+"passwords.sort.dateEdited" = "편집일";
+"passwords.sort.descending" = "내림차순";
+"passwords.sort.direction" = "순서";
+"passwords.sort.title" = "제목";
 "passwords.title" = "암호";
 
 /** Vault Key **/

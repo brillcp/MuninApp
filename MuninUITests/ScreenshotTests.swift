@@ -5,7 +5,7 @@ import XCTest
 /// Each test launches the app as the test user with the demo vault (see
 /// `DemoVault` in the app) and saves screens under the names AppScreens
 /// expects, such as `3-codes`, numbered in App Store order. The iPad set stops
-/// at `4-cards`. Run them with `bundle exec fastlane screenshots`.
+/// at `5-cards`. Run them with `bundle exec fastlane screenshots`.
 @MainActor
 final class ScreenshotTests: XCTestCase {
     /// The demo vault's master password. Digits and dashes type the same with
@@ -22,13 +22,13 @@ final class ScreenshotTests: XCTestCase {
         snapshot("1-lock")
     }
 
-    /// The vault, 2FA, and cards, in one launch. On iPad, the vault shows a
-    /// password beside the list.
+    /// The passwords, 2FA, passkeys, and cards, in one launch. On iPad, the
+    /// password list shows a password beside it.
     func testMainScreens() {
         let app = launch(demo: "vault")
         unlock(app)
 
-        let passwordRow = app.descendants(matching: .any)["vault.row"].firstMatch
+        let passwordRow = app.descendants(matching: .any)["passwords.row"].firstMatch
         XCTAssertTrue(passwordRow.waitForExistence(timeout: 30))
         if isPad { passwordRow.tap() }
         snapshot("2-vault")
@@ -39,9 +39,13 @@ final class ScreenshotTests: XCTestCase {
         codeRow.tap()
         snapshot("3-codes")
 
-        open("cards", tabIndex: 2, in: app)
+        open("passkeys", tabIndex: 2, in: app)
+        XCTAssertTrue(app.staticTexts["github.com"].waitForExistence(timeout: 30))
+        snapshot("4-passkeys")
+
+        open("cards", tabIndex: 3, in: app)
         XCTAssertTrue(app.staticTexts["Everyday Visa"].waitForExistence(timeout: 30))
-        snapshot("4-cards")
+        snapshot("5-cards")
     }
 
     /// Choosing a master password during onboarding, with every requirement met.
@@ -55,7 +59,7 @@ final class ScreenshotTests: XCTestCase {
         type(newMasterPassword, into: app.secureTextFields["masterPassword.confirm"])
         app.scrollViews["masterPassword.form"].swipeDown()
         XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 10))
-        snapshot("5-encrypted")
+        snapshot("6-encrypted")
     }
 
     /// The confirmation before importing the demo vault into an empty one.
@@ -65,7 +69,7 @@ final class ScreenshotTests: XCTestCase {
         unlock(app)
         let message = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "22")).firstMatch
         XCTAssertTrue(message.waitForExistence(timeout: 30))
-        snapshot("6-import")
+        snapshot("7-import")
     }
 }
 

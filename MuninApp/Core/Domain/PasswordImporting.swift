@@ -10,6 +10,9 @@ protocol PasswordImporting: AnyObject {
     func newItems(in rows: [PasswordFields]) -> [PasswordFields]
     /// Encrypts and stores rows, a few at a time.
     ///
+    /// - Parameters:
+    ///   - rows: The rows to save.
+    ///   - progress: Called with the number saved so far after each one.
     /// - Returns: The number of rows saved.
-    func add(_ rows: [PasswordFields]) async -> Int
+    func add(_ rows: [PasswordFields], progress: (Int) -> Void) async -> Int
 }

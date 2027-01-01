@@ -160,21 +160,21 @@
 "signIn.error.failed" = "登录失败。%@";
 
 /** Vault **/
-"vault.copyUsername" = "拷贝用户名";
-"vault.copyPassword" = "拷贝密码";
-"vault.createItem" = "创建项目";
+"passwords.copyUsername" = "拷贝用户名";
+"passwords.copyPassword" = "拷贝密码";
+"passwords.createItem" = "创建项目";
 "vault.delete.button" = "删除 %@";
 "vault.saveFailed.title" = "无法存储更改";
 "vault.delete.message" = "%@ 将从你的所有设备中删除。此操作无法撤销。";
-"vault.delete.title" = "要删除密码吗？";
-"vault.empty.title" = "无项目";
-"vault.search.prompt" = "搜索所有项目";
-"vault.sort" = "排序";
-"vault.sort.ascending" = "升序";
-"vault.sort.dateEdited" = "编辑日期";
-"vault.sort.descending" = "降序";
-"vault.sort.direction" = "顺序";
-"vault.sort.title" = "标题";
+"passwords.delete.title" = "要删除密码吗？";
+"passwords.empty.title" = "无项目";
+"passwords.search.prompt" = "搜索所有项目";
+"passwords.sort" = "排序";
+"passwords.sort.ascending" = "升序";
+"passwords.sort.dateEdited" = "编辑日期";
+"passwords.sort.descending" = "降序";
+"passwords.sort.direction" = "顺序";
+"passwords.sort.title" = "标题";
 "passwords.title" = "密码";
 
 /** Vault Key **/

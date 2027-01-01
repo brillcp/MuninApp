@@ -209,7 +209,7 @@ private extension TestMuninAPI {
 
     /// Saves a vault key under the demo master password, activates the
     /// subscription, and, in the vault mode, stores the demo logins, 2FA
-    /// accounts, and cards encrypted with that key.
+    /// accounts, cards, and passkeys encrypted with that key.
     func seedDemo(_ mode: DemoVault.Mode) async throws {
         let key = SymmetricKey(size: .bits256)
         let (body, proof) = try await VaultKeyCrypto.makeVaultKeyBody(
@@ -223,6 +223,11 @@ private extension TestMuninAPI {
         storedPasswords = try demoData.passwords.map { password(id: UUID(), try VaultDecoder.seal($0, vault: vault)) }
         storedEntries = try demoData.twoFactorAccounts.map { EncryptedEntry(id: UUID(), ciphertext: try VaultDecoder.seal($0, vault: vault)) }
         storedCards = try DemoVault.cards.map { card(id: UUID(), try CardDecoder.seal($0, vault: vault)) }
+        storedPasskeys = try DemoVault.passkeys.map { site, userName in
+            let registration = PasskeyAuthenticator.register(relyingPartyID: site)
+            let body = try PasskeyDecoder.seal(registration, relyingParty: site, userName: userName, userHandle: Data(userName.utf8), vault: vault)
+            return passkey(id: UUID(), body, createdAt: .now)
+        }
     }
 
     /// Returns a password item with the given ID and fields, modified now.

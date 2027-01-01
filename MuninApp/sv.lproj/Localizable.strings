@@ -160,21 +160,21 @@
 "signIn.error.failed" = "Inloggningen misslyckades. %@";
 
 /** Vault **/
-"vault.copyUsername" = "Kopiera användarnamn";
-"vault.copyPassword" = "Kopiera lösenord";
-"vault.createItem" = "Skapa objekt";
+"passwords.copyUsername" = "Kopiera användarnamn";
+"passwords.copyPassword" = "Kopiera lösenord";
+"passwords.createItem" = "Skapa objekt";
 "vault.delete.button" = "Radera %@";
 "vault.saveFailed.title" = "Kunde inte spara ändringen";
 "vault.delete.message" = "%@ tas bort från alla dina enheter. Det går inte att ångra.";
-"vault.delete.title" = "Radera lösenord?";
-"vault.empty.title" = "Inga objekt";
-"vault.search.prompt" = "Sök bland alla objekt";
-"vault.sort" = "Sortera";
-"vault.sort.ascending" = "Stigande";
-"vault.sort.dateEdited" = "Senast ändrad";
-"vault.sort.descending" = "Fallande";
-"vault.sort.direction" = "Ordning";
-"vault.sort.title" = "Titel";
+"passwords.delete.title" = "Radera lösenord?";
+"passwords.empty.title" = "Inga objekt";
+"passwords.search.prompt" = "Sök bland alla objekt";
+"passwords.sort" = "Sortera";
+"passwords.sort.ascending" = "Stigande";
+"passwords.sort.dateEdited" = "Senast ändrad";
+"passwords.sort.descending" = "Fallande";
+"passwords.sort.direction" = "Ordning";
+"passwords.sort.title" = "Titel";
 "passwords.title" = "Lösenord";
 
 /** Vault Key **/

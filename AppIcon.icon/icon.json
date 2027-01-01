@@ -5,7 +5,24 @@
       "blur-material" : null,
       "layers" : [
         {
-          "image-name" : "munin-icon 2.png",
+          "glass-specializations" : [
+            {
+              "value" : false
+            },
+            {
+              "appearance" : "dark",
+              "value" : false
+            }
+          ],
+          "image-name-specializations" : [
+            {
+              "value" : "munin-icon 2.png"
+            },
+            {
+              "appearance" : "dark",
+              "value" : "icon-light.png"
+            }
+          ],
           "name" : "munin"
         }
       ],

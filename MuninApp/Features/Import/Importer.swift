@@ -21,6 +21,8 @@ final class Importer {
     var plan: Plan?
     /// The result: how many items were added, or why they couldn't be read.
     var message: String?
+    /// The progress of a running import, or `nil` when none is running.
+    private(set) var progress: Progress?
 
     /// Creates an importer.
     ///
@@ -69,6 +71,14 @@ extension Importer {
         }
     }
 
+    /// The progress of a running import, over every kind of item.
+    struct Progress: Equatable {
+        /// The number of items saved so far.
+        let done: Int
+        /// The number of items being imported.
+        let total: Int
+    }
+
     /// The stores that imported items are compared with and added to.
     struct Models {
         /// The passwords.
@@ -109,22 +119,36 @@ extension Importer {
         }
     }
 
-    /// Adds the plan's passwords, 2FA accounts, cards, and passkeys, and
-    /// reports how many of each were added, followed by any errors.
+    /// Adds the plan's passwords, 2FA accounts, cards, and passkeys, updating
+    /// ``progress`` as each is saved, and reports how many of each were
+    /// added, followed by any errors.
     func run(_ plan: Plan) async {
+        let total = plan.passwords.count + plan.twoFactorAccounts.count + plan.cards.count + plan.passkeys.count
+        var offset = 0
+        progress = Progress(done: 0, total: total)
+        defer { progress = nil }
+        /// Reports the items saved so far in the current step.
+        func report(_ done: Int) {
+            progress = Progress(done: offset + done, total: total)
+        }
         var failures: [String] = []
-        let passwords = await models.passwords.add(plan.passwords)
+
+        let passwords = await models.passwords.add(plan.passwords, progress: report)
+        offset += plan.passwords.count
         var codes = 0
         if !plan.twoFactorAccounts.isEmpty {
             do { codes = try await models.twoFactor.add(plan.twoFactorAccounts) } catch { failures.append(error.muninDescription) }
+            report(plan.twoFactorAccounts.count)
+            offset += plan.twoFactorAccounts.count
         }
         var cards = 0
         if !plan.cards.isEmpty {
-            do { cards = try models.cards.add(plan.cards) } catch { failures.append(error.muninDescription) }
+            do { cards = try await models.cards.add(plan.cards, progress: report) } catch { failures.append(error.muninDescription) }
+            offset += plan.cards.count
         }
         var passkeys = 0
         if !plan.passkeys.isEmpty {
-            do { passkeys = try await models.passkeys.add(plan.passkeys) } catch { failures.append(error.muninDescription) }
+            do { passkeys = try await models.passkeys.add(plan.passkeys, progress: report) } catch { failures.append(error.muninDescription) }
         }
         let summary = switch plan.source {
         case .file where plan.twoFactorAccounts.isEmpty:

@@ -205,17 +205,25 @@ extension CardsViewModel {
         return cards.filter { seen.insert(key($0.name, $0.lastDigits)).inserted }
     }
 
-    /// Adds imported cards to the list immediately and saves them to the server
-    /// in the background, the same as ``create(_:)``.
+    /// Encrypts and saves imported cards one at a time, adding each to the
+    /// list once the server has stored it.
     ///
-    /// - Returns: The number of cards added.
-    /// - Throws: An error if the cards can't be encrypted, for example while
-    ///   the vault is locked.
-    func add(_ cards: [CardFields]) throws -> Int {
-        for card in cards {
-            try create(card)
+    /// Stops at the first card that can't be saved; the ones before it stay saved.
+    ///
+    /// - Parameters:
+    ///   - cards: The cards to save.
+    ///   - progress: Called with the number saved so far after each one.
+    /// - Returns: The number of cards saved.
+    func add(_ cards: [CardFields], progress: (Int) -> Void) async throws -> Int {
+        let vault = try session.unlockedVault()
+        var added = 0
+        for fields in cards {
+            let stored = try await api.createCard(try CardDecoder.seal(fields, vault: vault))
+            items.append(CardDecoder.item(from: stored, fields: fields))
+            added += 1
+            progress(added)
         }
-        return cards.count
+        return added
     }
 
     /// Returns the card with every field decrypted for editing.

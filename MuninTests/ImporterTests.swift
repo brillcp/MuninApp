@@ -66,6 +66,7 @@ struct ImporterTests {
         #expect(cards.stored.count == 1)
         #expect(passkeys.stored.map(\.privateKey) == [key.rawRepresentation])
         #expect(importer.message != nil)
+        #expect(importer.progress == nil)
     }
 
     @Test("A failure is reported, and the other kinds are still added")
