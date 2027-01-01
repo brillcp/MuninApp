@@ -15,11 +15,9 @@ _to_delete/
 # fastlane
 fastlane/report.xml
 fastlane/README.md
-fastlane/screenshots/
-fastlane/screenshots_mac/
-fastlane/snapshots/
+fastlane/final-asc-images/
 # Raw screenshots from the screenshots lane; the captions and style.txt files are tracked.
-fastlane/appscreens/iphone/**/*.png
-fastlane/appscreens/ipad/**/*.png
+fastlane/raw-simulator-images/iphone/**/*.png
+fastlane/raw-simulator-images/ipad/**/*.png
 build/
 *.p8
